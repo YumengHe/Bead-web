@@ -60,7 +60,7 @@
 .card .acts { display: flex; gap: 6px; flex: none; }
 .card .acts button { font: inherit; font-size: 16px; width: 34px; height: 34px; cursor: pointer; background: var(--surface); color: var(--ink); border: 2px solid var(--line); box-shadow: 2px 2px 0 var(--shadow-c); padding: 0; }
 .card .acts button:active { transform: translate(2px, 2px); box-shadow: none; }
-.card .acts button[aria-pressed="true"].star { background: var(--yellow); color: #1f1b2e; }
+.card .acts button[aria-pressed="true"].star { background: var(--yellow); color: #4a2810; }
 .card .acts button[aria-pressed="true"].rd { background: var(--green); color: var(--on-color); }
 .tags { display: flex; flex-wrap: wrap; gap: 6px; }
 .tag { font-size: 12px; padding: 1px 8px; border: 2px solid var(--line); display: inline-flex; align-items: center; gap: 5px; }
@@ -78,11 +78,11 @@
 .fields { display: grid; grid-template-columns: max-content 1fr; gap: 8px 14px; margin: 10px 0 0; }
 .fields dt { font-family: var(--pixel); font-weight: 600; font-size: 14px; }
 .fields dd { margin: 0; font-size: 14px; min-width: 0; overflow-wrap: anywhere; }
-.fields dt.v { color: #2f7d4c; }
+.fields dt.v { color: #3f7a1f; }
 :root[data-theme="dark"] .fields dt.v { color: var(--green); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .fields dt.v { color: var(--green); } }
 .fields dt.d { color: var(--accent-ink); }
-mark { background: var(--yellow); color: #1f1b2e; padding: 0 1px; }
+mark { background: var(--yellow); color: #3b1d08; padding: 0 1px; }
 
 .empty { text-align: center; color: var(--muted); }
 .summary p { max-width: 80ch; }

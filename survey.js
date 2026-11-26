@@ -241,16 +241,8 @@
       ['tierchips', 'catchips', 'stagechips'].forEach(function (id) { document.getElementById(id).replaceChildren(); });
       renderChips(); syncChips(); render();
     });
-    var tb = document.getElementById('themeBtn');
-    tb.addEventListener('click', function () {
-      var root = document.documentElement;
-      var dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
-      root.dataset.theme = dark ? 'light' : 'dark';
-      try { localStorage.setItem('beadweb.theme', root.dataset.theme); } catch (e) { /* ignore */ }
-    });
   }
 
-  try { var th = localStorage.getItem('beadweb.theme'); if (th) document.documentElement.dataset.theme = th; } catch (e) { /* ignore */ }
   renderStats(); renderPipeline(); renderTools(); renderChips(); wire(); render();
   document.getElementById('summary').appendChild(html('p', '', D.summary));
 })();

@@ -3,11 +3,95 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bead 研究记录</title>
-<meta http-equiv="refresh" content="0; url=survey.html">
+<title>Bead 周汇报</title>
+<meta name="description" content="拼豆（fuse bead）计算制造项目的每周汇报：从图片到熨烫后的拼豆作品。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Pixelify+Sans:wght@500;600;700&family=VT323&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<p class="wrap" style="padding-top:40px">正在跳转到 <a href="survey.html">文献库 Survey</a>…</p>
+<a class="skip" href="#content">跳转到正文</a>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Bead 研究记录首页">
+      <svg viewBox="0 0 8 8" aria-hidden="true" shape-rendering="crispEdges">
+        <rect x="2" y="0" width="4" height="1" fill="#e05a5f"/><rect x="1" y="1" width="6" height="1" fill="#f0a04b"/>
+        <rect x="0" y="2" width="3" height="4" fill="#f5cd5b"/><rect x="5" y="2" width="3" height="4" fill="#5aa877"/>
+        <rect x="3" y="2" width="2" height="1" fill="#f0a04b"/><rect x="3" y="5" width="2" height="1" fill="#4a7fd4"/>
+        <rect x="1" y="6" width="6" height="1" fill="#4a7fd4"/><rect x="2" y="7" width="4" height="1" fill="#9573d6"/>
+      </svg>
+      BEAD <small>/ 研究记录</small>
+    </a>
+    <nav class="nav" aria-label="主导航">
+      <a href="index.html" aria-current="page">Overview</a>
+      <a href="week1.html">Week 1</a>
+      <a href="survey.html">Survey</a>
+      <a href="measurement.html">测量</a>
+      <button type="button" class="px-btn theme-btn" id="themeBtn" aria-label="切换明暗主题">☀/☾</button>
+    </nav>
+  </div>
+</header>
+<div class="beads" role="presentation"></div>
+
+<div class="wrap" id="content">
+  <header class="masthead">
+    <span class="eyebrow">PixelMelt · Weekly Report</span>
+    <h1>拼豆：从图片到熨烫后的作品</h1>
+    <p class="lede">拼豆（fuse bead）是把一颗颗塑料豆摆在钉板上、再用熨斗加热熔合成整体的手工艺。已有的工具和论文都只做到「把图片变成限色的豆子网格」，没有考虑熨烫会让豆子膨胀、闭孔、晕染、粘合或断开。这个项目要把熨烫的物理变化测出来、建成模型，再用它来设计更少豆子、连得住、熨完更像原图的拼豆图纸。</p>
+    <p class="en-sum">PixelMelt: optimizing discrete bead layouts for thermal fusion. The project calibrates how ironing changes fuse beads, then uses that model to design layouts that stay connected, use fewer beads, and look right after ironing.</p>
+  </header>
+
+  <main class="content">
+    <section id="weeks" aria-labelledby="weeks-h">
+      <h2 id="weeks-h">每周进度 <span class="en">progress</span></h2>
+      <div class="weeks">
+        <a class="week-card" href="week1.html" style="--c: var(--tier-s)">
+          <div class="wk"><b>1</b><span>11/11–11/26</span></div>
+          <div class="wb">
+            <h3>调研、Proposal 与 Pipeline</h3>
+            <div class="tags"><span class="tag stage">SURVEY</span><span class="tag stage">PROPOSAL</span><span class="tag stage">PIPELINE</span><span class="tag stage">测量计划</span></div>
+            <p>调研了 38 篇论文和 8 个拼豆工具，结论是「图片 → 豆子网格」已被做过，熨烫后的外观和结构没人建模。写出 ICCV 模板的 1 页 proposal <i>PixelMelt</i>，理清 Stage 0 标定加三段 pipeline，说明 Stage 1 为什么基于 SD-πXL，并列出搭 sim 之前要测的数据。</p>
+          </div>
+        </a>
+        <div class="week-card soon" aria-disabled="true">
+          <div class="wk"><b>2</b><span>即将开始</span></div>
+          <div class="wb">
+            <h3>SD-πXL 实测与预实验板</h3>
+            <p>在拼豆分辨率下对比 SD-πXL、Pixelated Abstraction 和 Bitbead；材料到货后做第一块预实验板。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pipeline" aria-labelledby="pipe-h">
+      <h2 id="pipe-h">Pipeline 总览 <span class="en">pipeline</span></h2>
+      <p>Stage 0 用实物实验测出熨烫带来的变化，给后面三个计算 stage 提供参数。</p>
+      <div class="flow" role="list">
+        <div class="stage" role="listitem" style="--c: var(--yellow)"><span class="no">STAGE 0</span><span class="nm">熔合模型标定</span><span class="io">测膨胀、闭孔、颈部、晕染和连接强度</span></div>
+        <div class="stage" role="listitem" style="--c: var(--red)"><span class="no">STAGE 1</span><span class="nm">Layout：大小与颜色</span><span class="io">图片 → 限色、定大小的豆子排布</span></div>
+        <div class="stage" role="listitem" style="--c: var(--green)"><span class="no">STAGE 2</span><span class="nm">结构分析与减豆</span><span class="io">连通、牢固，同时少用豆子</span></div>
+        <div class="stage" role="listitem" style="--c: var(--blue)"><span class="no">STAGE 3</span><span class="nm">熨烫效果优化</span><span class="io">预测熨烫结果、选参数，可反推 layout</span></div>
+      </div>
+      <p><a href="week1.html#pipeline">每个 stage 的输入输出和借鉴文献 →</a></p>
+    </section>
+
+    <section id="resources" aria-labelledby="res-h">
+      <h2 id="res-h">资料 <span class="en">resources</span></h2>
+      <div class="cards" style="--min: 220px">
+        <a class="card-b" href="survey.html" style="--c: var(--red); text-decoration:none; color:inherit"><h4>Survey 文献库 →</h4><p>38 篇相关工作和 8 个现有工具，可搜索筛选，附英文 abstract。</p></a>
+        <a class="card-b" href="measurement.html" style="--c: var(--green); text-decoration:none; color:inherit"><h4>测量计划 →</h4><p>搭 sim 之前要测的尺寸、粘合、闭孔数据，测试板布局和记录表。</p></a>
+        <a class="card-b" href="assets/week1/proposal.pdf" style="--c: var(--blue); text-decoration:none; color:inherit"><h4>Proposal PDF ↓</h4><p><i>PixelMelt: Optimizing Discrete Bead Layouts for Thermal Fusion</i>，ICCV 模板，1 页 + 参考文献。</p></a>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="beads" role="presentation"></div>
+<footer class="wrap foot">
+  <p>Bead 项目周汇报。每次修改都会 commit 并 push 到 GitHub 仓库 Bead-web。</p>
+</footer>
+<script src="site.js"></script>
 </body>
 </html>

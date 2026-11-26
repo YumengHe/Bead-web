@@ -14,9 +14,10 @@
 ```
 style.css            全站共用的像素风样式（颜色变量、字体、按钮、拼豆分隔线）
 survey.css / .js     survey 页面专用样式和逻辑
-data/survey.js       由 survey markdown 生成的文献数据
+bead_survey.md       survey 原文（markdown）
+data/survey.js       由 bead_survey.md 生成的文献数据
 data/abstracts.js    英文 abstract（本地 PDF / arXiv / Semantic Scholar），手动维护
-tools/parse_survey.py  从 ../startup/survey/bead_survey.md 重新生成 data/survey.js
+tools/parse_survey.py  从仓库根目录的 bead_survey.md 重新生成 data/survey.js
 assets/              图片等资源
 ```
 

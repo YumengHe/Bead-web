@@ -1,12 +1,12 @@
 """Regenerate data/survey.js from the survey markdown.
 
 Usage (from beadweb/):
-    python3 tools/parse_survey.py [path/to/bead_survey.md] [data/survey.js]
+    python3 tools/parse_survey.py [bead_survey.md] [data/survey.js]
 
 Abstracts live separately in data/abstracts.js and are not touched by this script.
 """
 import re, json, sys
-SRC = sys.argv[1] if len(sys.argv) > 1 else '../startup/survey/bead_survey.md'
+SRC = sys.argv[1] if len(sys.argv) > 1 else 'bead_survey.md'
 OUT = sys.argv[2] if len(sys.argv) > 2 else 'data/survey.js'
 src = open(SRC, encoding='utf-8').read()
 src = src.replace('\\.', '.').replace('\\#','#').replace('\\=','=').replace('\\&','&').replace('\\_','_')

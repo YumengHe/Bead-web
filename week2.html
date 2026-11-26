@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 2 周 · Bead 周汇报</title>
+<meta name="description" content="拼豆项目第 2 周汇报。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Pixelify+Sans:wght@500;600;700&family=VT323&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#content">跳转到正文</a>
+
+<header class="topbar">
+  <div class="wrap wide">
+    <a class="brand" href="index.html" aria-label="Bead 研究记录首页">
+      <svg viewBox="0 0 8 8" aria-hidden="true" shape-rendering="crispEdges">
+        <rect x="2" y="0" width="4" height="1" fill="#c8402a"/><rect x="1" y="1" width="6" height="1" fill="#e0892b"/>
+        <rect x="0" y="2" width="3" height="4" fill="#f2c230"/><rect x="5" y="2" width="3" height="4" fill="#5e9c34"/>
+        <rect x="3" y="2" width="2" height="1" fill="#e0892b"/><rect x="3" y="5" width="2" height="1" fill="#3f86c4"/>
+        <rect x="1" y="6" width="6" height="1" fill="#3f86c4"/><rect x="2" y="7" width="4" height="1" fill="#8a58a8"/>
+      </svg>
+      BEAD <small>/ 研究记录</small>
+    </a>
+    <nav class="nav" aria-label="主导航">
+      <a href="index.html">Overview</a>
+      <a href="week1.html">Week 1</a>
+      <a href="week2.html" aria-current="page">Week 2</a>
+      <a href="survey.html">Survey</a>
+      <a href="measurement.html">测量</a>
+      <button type="button" class="px-btn theme-btn" id="themeBtn" aria-label="切换明暗主题">☀/☾</button>
+    </nav>
+  </div>
+</header>
+<div class="beads" role="presentation"></div>
+
+<div class="wrap wide" id="content">
+  <header class="masthead">
+    <span class="eyebrow">Week 2</span>
+    <h1>第 2 周</h1>
+    <p class="lede">下面按 TODO 的顺序逐项列出第 2 周的内容。</p>
+  </header>
+
+  <div class="report">
+    <details class="toc" open id="contents">
+      <summary>目录</summary>
+      <ol>
+        <li><a href="#todo"><span class="k">00</span>TODO 清单</a></li>
+        <li><a href="#proposal"><span class="k">01</span>proposal</a></li>
+        <li><a href="#web"><span class="k">02</span>web</a></li>
+        <li><a href="#code"><span class="k">03</span>跑代码</a></li>
+      </ol>
+    </details>
+
+    <div class="content">
+
+      <section id="todo" aria-labelledby="todo-h">
+        <h2 id="todo-h"><span class="k">00</span> TODO 清单 <span class="en">checklist</span></h2>
+        <div class="tbl-wrap">
+          <table class="tbl">
+            <thead><tr><th>#</th><th>任务</th><th>状态</th></tr></thead>
+            <tbody>
+              <tr><td class="n">1</td><td><a href="#proposal">proposal</a></td><td><span class="st-pill done">DONE</span></td></tr>
+              <tr><td class="n">2</td><td><a href="#web">web</a></td><td><span class="st-pill todo">TODO</span></td></tr>
+              <tr><td class="n">3</td><td><a href="#code">跑代码</a></td><td><span class="st-pill todo">TODO</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="proposal" aria-labelledby="p-h">
+        <h2 id="p-h"><span class="k">01</span> proposal</h2>
+        <div class="tbl-wrap">
+          <table class="tbl">
+            <tbody>
+              <tr><td class="n">1.1</td><td>一页</td></tr>
+              <tr><td class="n">1.2</td><td>改 title</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><span class="st-pill done">DONE</span></p>
+      </section>
+
+      <section id="web" aria-labelledby="w-h">
+        <h2 id="w-h"><span class="k">02</span> web</h2>
+        <p>参考：</p>
+        <ul>
+          <li><a href="https://heyumeng.com/AgenticGRAIL-web/">heyumeng.com/AgenticGRAIL-web/</a></li>
+          <li><a href="https://heyumeng.com/NeuralIPC-web/index.html">heyumeng.com/NeuralIPC-web/index.html</a></li>
+          <li><a href="https://heyumeng.com/Hand-web/">heyumeng.com/Hand-web/</a></li>
+        </ul>
+      </section>
+
+      <section id="code" aria-labelledby="c-h">
+        <h2 id="c-h"><span class="k">03</span> 跑代码</h2>
+        <div class="tbl-wrap">
+          <table class="tbl">
+            <thead><tr><th>#</th><th>任务</th><th>状态</th></tr></thead>
+            <tbody>
+              <tr><td class="n">3.1</td><td>找 5 图片（黑白，彩色，人，动物，没有背景的小物件，室内场景？）</td><td><span class="st-pill todo">TODO</span></td></tr>
+              <tr><td class="n">3.2</td><td>图片转 pixel：5 个</td><td><span class="st-pill todo">TODO</span></td></tr>
+              <tr><td class="n">3.3</td><td>结果更新到网站上</td><td><span class="st-pill todo">TODO</span></td></tr>
+              <tr><td class="n">3.4</td><td>让 claude 画一个拼豆的示意图，放到 proposal 里（不需要包含我们的 stage，只是在给别人看的时候可能有些人反应不过来拼豆是什么）（放在最前面，算 1 page 里，可以压缩一下 pipeline，甚至 pipeline 也可以画一个图）</td><td><span class="st-pill todo">TODO</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <nav class="pager" aria-label="翻页">
+          <a class="px-btn" href="week1.html">← Week 1</a>
+          <a class="px-btn" href="index.html">Overview →</a>
+        </nav>
+      </section>
+    </div>
+  </div>
+</div>
+
+<div class="beads" role="presentation"></div>
+<footer class="wrap wide foot"></footer>
+<script src="site.js"></script>
+</body>
+</html>

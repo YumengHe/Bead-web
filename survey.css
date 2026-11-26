@@ -4,8 +4,8 @@
 .pipeline li { position: relative; }
 .pipeline button {
   width: 100%; height: 100%; text-align: left; font: inherit; color: var(--ink); cursor: pointer;
-  background: var(--surface); border: 3px solid var(--line); box-shadow: var(--shadow); padding: 12px 14px;
-  display: flex; flex-direction: column; gap: 4px; border-top: 10px solid var(--c);
+  background: var(--surface); border: 2px solid var(--line); box-shadow: var(--shadow); padding: 12px 14px;
+  display: flex; flex-direction: column; gap: 4px; border-top: 6px solid var(--c);
 }
 .pipeline button:hover { background: var(--bg); }
 .pipeline button:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--shadow-c); }
@@ -20,7 +20,7 @@
 }
 
 .tools { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
-.tool { background: var(--surface); border: 3px solid var(--line); box-shadow: var(--shadow); padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; text-decoration: none; color: var(--ink); }
+.tool { background: var(--surface); border: 2px solid var(--line); box-shadow: var(--shadow); padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; text-decoration: none; color: var(--ink); }
 .tool:hover { background: var(--bg); color: var(--ink); }
 .tool:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--shadow-c); }
 .tool .tn { font-family: var(--pixel); font-weight: 700; font-size: 17px; display: flex; align-items: center; gap: 8px; }
@@ -32,7 +32,7 @@
 .filters { display: flex; flex-direction: column; gap: 10px; }
 .controls { display: flex; gap: 10px; flex-wrap: wrap; }
 .controls input, .controls select {
-  font: inherit; color: var(--ink); background: var(--bg); border: 3px solid var(--line); border-radius: 0; padding: 6px 10px; min-height: 42px;
+  font: inherit; color: var(--ink); background: var(--bg); border: 2px solid var(--line); border-radius: 0; padding: 6px 10px; min-height: 42px;
 }
 .controls input { flex: 1 1 260px; min-width: 0; }
 .controls select { flex: 0 1 auto; }
@@ -45,7 +45,7 @@
 .count { font-family: var(--mono); font-size: 20px; margin-left: auto; }
 
 .list { display: flex; flex-direction: column; gap: 16px; }
-.card { background: var(--surface); border: 3px solid var(--line); box-shadow: var(--shadow); display: grid; grid-template-columns: 10px 1fr; }
+.card { background: var(--surface); border: 2px solid var(--line); box-shadow: var(--shadow); display: grid; grid-template-columns: 10px 1fr; }
 .card .stripe { background: var(--c); border-right: 3px solid var(--line); }
 .card .body { padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .card.read .body > :not(.head) { opacity: .62; }
@@ -60,7 +60,7 @@
 .card .acts { display: flex; gap: 6px; flex: none; }
 .card .acts button { font: inherit; font-size: 16px; width: 34px; height: 34px; cursor: pointer; background: var(--surface); color: var(--ink); border: 2px solid var(--line); box-shadow: 2px 2px 0 var(--shadow-c); padding: 0; }
 .card .acts button:active { transform: translate(2px, 2px); box-shadow: none; }
-.card .acts button[aria-pressed="true"].star { background: var(--yellow); color: #4a2810; }
+.card .acts button[aria-pressed="true"].star { background: var(--yellow); color: #1d1d21; }
 .card .acts button[aria-pressed="true"].rd { background: var(--green); color: var(--on-color); }
 .tags { display: flex; flex-wrap: wrap; gap: 6px; }
 .tag { font-size: 12px; padding: 1px 8px; border: 2px solid var(--line); display: inline-flex; align-items: center; gap: 5px; }
@@ -78,11 +78,11 @@
 .fields { display: grid; grid-template-columns: max-content 1fr; gap: 8px 14px; margin: 10px 0 0; }
 .fields dt { font-family: var(--pixel); font-weight: 600; font-size: 14px; }
 .fields dd { margin: 0; font-size: 14px; min-width: 0; overflow-wrap: anywhere; }
-.fields dt.v { color: #3f7a1f; }
+.fields dt.v { color: var(--green); }
 :root[data-theme="dark"] .fields dt.v { color: var(--green); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .fields dt.v { color: var(--green); } }
 .fields dt.d { color: var(--accent-ink); }
-mark { background: var(--yellow); color: #3b1d08; padding: 0 1px; }
+mark { background: var(--yellow); color: #1d1d21; padding: 0 1px; }
 
 .empty { text-align: center; color: var(--muted); }
 .summary p { max-width: 80ch; }

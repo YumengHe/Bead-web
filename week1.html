@@ -288,11 +288,67 @@
       <section id="shopping" aria-labelledby="shop-h">
         <h2 id="shop-h"><span class="k">07</span> 整理基础的采买清单</h2>
         <p>整理在 Notion page「采买清单」里。</p>
-        <div class="cards" style="--min: 180px">
-          <div class="card-b" style="--c: var(--red)"><h4>1. 豆子</h4></div>
-          <div class="card-b" style="--c: var(--orange)"><h4>2. 板子</h4></div>
-          <div class="card-b" style="--c: var(--purple)"><h4>3. 熨烫机</h4></div>
-          <div class="card-b" style="--c: var(--blue)"><h4>4. 熨烫纸</h4></div>
+        <div class="tbl-wrap">
+          <table class="tbl">
+            <thead><tr><th>物品</th><th>金额</th><th>链接</th><th>为什么需要</th><th>日期</th></tr></thead>
+            <tbody>
+              <tr>
+                <td>拼豆（其他 research 没有强调品牌，但是我们的考虑了 ironing，所以我们是否需要做对照，或者统一都用 perler）同时拼豆自身大小直径也有不同，可以买不同的大小</td>
+                <td class="nowrap">$3.69/color（1000 beads）<br>$44.99（48 colors）</td>
+                <td>1. perler<br><a href="https://perler.com/collections/shop-by-color?filter.v.price.gte=&amp;filter.v.price.lte=&amp;sort_by=best-selling">perler.com（单色）</a><br><a href="https://perler.com/products/triple-perler-bead-tray?pr_prod_strat=e5_desc&amp;pr_rec_id=7deefcaa6&amp;pr_rec_pid=9457846616293&amp;pr_ref_pid=9309206872293&amp;pr_request_id=f3f8fcd4-a0a3-4872-b0d7-e191ee20e579-1795136340&amp;pr_seq=uniform">perler.com（48 色）</a><br>2. hama<br><a href="https://www.hamabeads.com/">hamabeads.com</a><br>3. nabii<br><a href="https://nabbibeads.com/en">nabbibeads.com/en</a></td>
+                <td>主要实验对象，在 stage0 的时候先进行基础测试，确立 standard 以及各种 ironing condition 和 final layout，还有 physical status（拼豆之间的联合程度）的关系<br>对于不同的颜色，还可以考虑颜色直接拿的融合渲染关系</td>
+                <td></td>
+              </tr>
+              <tr>
+                <td>基板（有大有小，同时对于不同的拼豆直径也有对应不同的拼豆板）这里只考虑 perler</td>
+                <td class="nowrap">$17.54 4 ct<br>$8.29 2 ct</td>
+                <td>1. 大直径<br><a href="https://perler.com/products/large-clear-square-pegboards-4-ct">perler.com/products/large-clear-square-pegboards-4-ct</a><br>2. mini 珠子<br><a href="https://perler.com/products/mini-beads-large-pegboards-2-ct">perler.com/products/mini-beads-large-pegboards-2-ct</a></td>
+                <td>用来拼豆</td>
+                <td></td>
+              </tr>
+              <tr>
+                <td>拼豆工具</td>
+                <td class="nowrap">$6.89</td>
+                <td><a href="https://perler.com/products/perler-bead-pen">perler.com/products/perler-bead-pen</a></td>
+                <td>用来拼豆</td>
+                <td></td>
+              </tr>
+              <tr>
+                <td>熨烫纸</td>
+                <td class="nowrap">$8.69</td>
+                <td><a href="https://perler.com/products/perler-ironing-paper-roll">perler.com/products/perler-ironing-paper-roll</a></td>
+                <td>用来拼豆<br>考虑可以用不同的熨烫纸来呈现不同的熨烫效果，可以购入不同的类型的熨烫纸</td>
+                <td></td>
+              </tr>
+              <tr>
+                <td>熨烫机（可以控制温度以及压力）</td>
+                <td class="nowrap">$79</td>
+                <td><a href="https://www.walmart.com/ip/HTVRONT-H10-V2-10x10in-Heat-Press/18755809644?utm_medium=feed&amp;utm_source=chatgpt.com">walmart.com · HTVRONT H10 V2 Heat Press</a></td>
+                <td>熨烫 ironing process<br>用来分析不同程度的熨烫温度和压力对效果呈现的影响</td>
+                <td></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>拼豆品牌调研</h3>
+        <div class="tbl-wrap">
+          <table class="tbl">
+            <thead><tr><th>品牌</th><th>主要市场</th><th>常见尺寸</th><th>颜色范围（参考）</th><th>优点</th><th>缺点</th><th>材料</th></tr></thead>
+            <tbody>
+              <tr><td><b>Perler</b></td><td>美国</td><td>5 mm、2.6 mm</td><td>约 100–120 色</td><td>美国购买方便；官方产品资料和熨烫说明较完整；单色补货容易</td><td>颜色少于 Artkal；单色价格略高</td><td>LDPE</td></tr>
+              <tr><td><b>Hama</b></td><td>欧洲、丹麦</td><td>2.5、5、10 mm</td><td>约 90 色</td><td>历史悠久；尺寸系列完整；有官方色卡</td><td>美国购买不如 Perler 方便；部分用户反馈尺寸和熨烫表现存在差异</td><td>PE</td></tr>
+              <tr><td><b>Artkal</b></td><td>中国、国际市场</td><td>2.6、5 mm 等</td><td>5 mm S 系列约 175–200 色</td><td>颜色丰富；单色包装价格较低；提供不同硬度系列</td><td>美国主要依赖线上购买；不同系列不能混为同一种材料</td><td>PE / EVA</td></tr>
+              <tr><td><b>Nabbi</b></td><td>北欧</td><td>约 5 mm 等</td><td>约 30 色（常见色库）</td><td>有普通拼豆及 BioBeads 等产品线；适合研究材料差异</td><td>美国购买不便；部分系列材料不同，不适合直接混合比较</td><td>PE / Biodolomer</td></tr>
+              <tr><td><b>MARD</b></td><td>中国</td><td>2.6、5 mm（依系列）</td><td>约 221–291 色（依色库）</td><td>色彩丰富；适合复杂图像和渐变</td><td>不同系列规格需要核实；美国补货便利性有待确认</td><td>PE</td></tr>
+              <tr><td><b>IKEA PYSSLA</b></td><td>全球</td><td>约 5 mm</td><td>约 18 色（参考色库）</td><td>价格低；容易购买基础混色套装</td><td>颜色少；不适合大量单色重复实验</td><td>PE</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout ok">
+          <span class="lbl">推荐</span>
+          <p>推荐 <a href="https://www.artkalfusebeads.com/">Artkal</a>：颜色多，价格低，而且提供不同硬度（材料不同），有不同尺寸。</p>
+          <p>对于后期比较，可以用 <a href="https://perler.com/">Perler</a>：方便获取，美国流行，颜色足够。</p>
         </div>
         <div class="callout key">
           <span class="lbl">另外一个 idea</span>

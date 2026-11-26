@@ -243,3 +243,4 @@ figcaption b { color: var(--ink); }
 /* ---------- top bar ---------- */
 .topbar { box-shadow: 0 3px 0 var(--green); }
 .nav a[aria-current="page"] { background: var(--ink); color: var(--bg); }
+.tbl td a { overflow-wrap: anywhere; }

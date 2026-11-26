@@ -6,31 +6,24 @@
   var SRC_LABEL = { pdf: '来源：本地 PDF 原文', arXiv: '来源：arXiv', semanticscholar: '来源：Semantic Scholar' };
 
   var CATS = [
-    { key: 'gen', name: '限色生成与抽象', c: '--red', plain: '限色或低分辨率图像生成、分辨率变换（放大/缩小）与视觉抽象。对应把输入变成像素图纸这一步。' },
-    { key: 'design', name: '可制造性计算设计', c: '--orange', plain: '在设计阶段就加入可制造性约束（连通、受力稳定、材料用量），包括积木、线艺、string art。' },
-    { key: 'process', name: '制造过程建模', c: '--purple', plain: '对热过程、颗粒熔接、颈部生长等制造过程建模，或做自动化摆放。对应熨烫的物理模型。' },
-    { key: 'algo', name: '连通与结构算法', c: '--green', plain: '用于连通性检查、割点/桥、最小割、最坏载荷等结构分析的经典算法。' },
-    { key: 'calib', name: '外观反推与标定', c: '--blue', plain: '从照片反推外观、用测量反馈做预补偿、带模型偏差的贝叶斯标定。对应 Stage 3 的仿真与校准。' }
+    { key: 'gen', name: '限色或低分辨率图像生成、分辨率变换与视觉抽象', c: '--red' },
+    { key: 'design', name: '考虑可制造性约束的计算设计', c: '--orange' },
+    { key: 'process', name: '制造过程建模与自动化', c: '--purple' },
+    { key: 'algo', name: '用于连通性检查、断裂与结构分析的算法', c: '--green' },
+    { key: 'calib', name: '外观反推、制造反馈测量与模型校准', c: '--blue' }
   ];
   var CAT = {}; CATS.forEach(function (c) { CAT[c.key] = c; });
   var STAGES = [
-    { key: '0', name: '准备阶段', en: 'Calibration', c: '--yellow', ds: '定义标准做法，测量熨烫基线。' },
-    { key: '1', name: '像素图纸', en: 'Pixel layout', c: '--red', ds: '图片或文字 → 限色、定板子大小的像素排布。' },
-    { key: '2', name: '结构优化', en: 'Structure', c: '--green', ds: '减少豆子，同时保证连通与物理稳定。' },
-    { key: '3', name: '熨烫仿真', en: 'Ironing sim', c: '--blue', ds: '正向预测熨烫后外观；反向从成品推回图纸。' }
+    { key: '0', name: '熔合模型标定', c: '--yellow', ds: '离线实验，做一次，之后持续更新' },
+    { key: '1', name: '图纸生成', c: '--red', ds: '纯计算，只管尺寸和颜色' },
+    { key: '2', name: '结构分析与减豆', c: '--green', ds: '纯计算，管连通、强度、豆子数量' },
+    { key: '3', name: '工艺优化与实物反馈', c: '--blue', ds: '计算 + 实物实验，形成闭环' }
   ];
   var TIERS = [
-    { key: 'S', name: 'S 最接近' }, { key: 'A', name: 'A 可借鉴' }, { key: 'B', name: 'B 背景 / baseline' }
+    { key: 'S', name: 'S' }, { key: 'A', name: 'A' }, { key: 'B', name: 'B' }
   ];
   var TOOL_NOTES = {
-    Bitbead: '输入图片输出像素图；可调大小、按颜色分层、删豆、换色，也能直接画。',
-    Beadmachine: '开源 Go 实现，图片转拼豆图纸。',
-    Beads: '开源熨烫拼豆设计器。',
-    Pixelbead: '在线图片转拼豆图纸。',
-    'Perler Bead Pattern Maker': '在线图纸生成器。',
-    'Perler Pattern': 'AI agent skill，生成拼豆图纸。',
-    KP: '提供可以组装成 3D 物体的图纸。',
-    Beadify: '熨烫拼豆的操作指南。'
+    Bitbead: '可以输入 input 图片，输出对应的 pixel 画面；可以调整大小，可以根据不同颜色分层输出，可以删除不想要的拼豆，替换颜色，还可以自己直接作画。'
   };
   var TOOL_EXTRA = { Beadmachine: { label: 'git', url: 'https://github.com/cornelk/beadmachine/blob/2cba9d970c85/beadmachine.go' } };
   var BEAD_COLORS = ['--red', '--orange', '--yellow', '--green', '--blue', '--purple', '--pink'];
@@ -109,7 +102,7 @@
       var b = el('button', { type: 'button', 'aria-pressed': 'false', style: '--c:' + v(s.c), 'data-stage': s.key,
         onclick: function () { toggle(st.stages, s.key); syncChips(); render(); document.getElementById('lib-h').scrollIntoView(); } }, [
         el('span', { class: 'st', text: 'STAGE ' + s.key }),
-        el('span', { class: 'nm', text: s.name + ' · ' + s.en }),
+        el('span', { class: 'nm', text: s.name }),
         el('span', { class: 'ds', text: s.ds }),
         el('span', { class: 'ct', text: n + ' 篇 →' })
       ]);
@@ -120,17 +113,16 @@
     var box = document.getElementById('tools');
     D.tools.forEach(function (t, i) {
       var host = ''; try { host = new URL(t.url).hostname.replace(/^www\./, ''); } catch (e) { host = t.url; }
-      var kind = t.kind.split(/[:：]/)[0];
-      if (/熨烫|指南/.test(kind)) kind = 'guide';
+      var kind = t.kind;
       var a = el('a', { class: 'tool', href: t.url, target: '_blank', rel: 'noopener', style: '--c:' + v(BEAD_COLORS[i % BEAD_COLORS.length]) }, [
         el('span', { class: 'tn' }, [el('span', { class: 'bead', 'aria-hidden': 'true' }), t.name]),
-        el('span', { class: 'tk', text: kind.toUpperCase() }),
+        el('span', { class: 'tk', text: kind }),
         el('span', { class: 'td', text: TOOL_NOTES[t.name] || '' }),
         el('span', { class: 'host', text: host + ' ↗' })
       ]);
       box.appendChild(a);
       var x = TOOL_EXTRA[t.name];
-      if (x) a.querySelector('.td').appendChild(document.createTextNode(' 另有源码链接见 ' + x.url.replace('https://', '').split('/').slice(0, 3).join('/') + '。'));
+      if (x) a.querySelector('.td').appendChild(document.createTextNode(x.label + ': ' + x.url.replace('https://', '')));
     });
   }
 
@@ -147,12 +139,9 @@
     var P = D.papers;
     var tc = document.getElementById('tierchips');
     TIERS.forEach(function (t) { tc.appendChild(chip(t.name, P.filter(function (p) { return p.tier === t.key; }).length, TIER_COLOR[t.key], st.tiers, t.key)); });
-    var cc = document.getElementById('catchips'), note = document.getElementById('catnote');
+    var cc = document.getElementById('catchips');
     CATS.forEach(function (c) {
-      cc.appendChild(chip(c.name, P.filter(function (p) { return p.cats.indexOf(c.key) >= 0; }).length, c.c, st.cats, c.key, c.plain, function () {
-        var on = CATS.filter(function (x) { return st.cats[x.key]; });
-        note.hidden = !on.length; note.textContent = on.map(function (x) { return x.name + '：' + x.plain; }).join('　');
-      }));
+      cc.appendChild(chip(c.name, P.filter(function (p) { return p.cats.indexOf(c.key) >= 0; }).length, c.c, st.cats, c.key));
     });
     var sc = document.getElementById('stagechips');
     STAGES.forEach(function (s) { sc.appendChild(chip('Stage ' + s.key + ' ' + s.name, P.filter(function (p) { return p.stages.indexOf(s.key) >= 0; }).length, s.c, st.stages, s.key, s.ds)); });
@@ -174,7 +163,7 @@
       onclick: function () { toggle(store.read, p.id); save(); render(); } }, ['✓']);
     var tags = el('div', { class: 'tags' });
     p.stages.forEach(function (s) {
-      tags.appendChild(el('span', { class: 'tag stage' + (p.stageGuess ? ' guess' : ''), title: p.stageGuess ? '按类别推断' : '原文写明', text: 'STAGE ' + s }));
+      tags.appendChild(el('span', { class: 'tag stage', text: 'STAGE ' + s }));
     });
     p.cats.forEach(function (c) {
       tags.appendChild(el('span', { class: 'tag', style: '--c:' + v(CAT[c].c) }, [el('span', { class: 'bead', 'aria-hidden': 'true' }), CAT[c].name]));
@@ -236,7 +225,6 @@
     ex.addEventListener('click', function () { openAll = !openAll; ex.textContent = openAll ? '全部收起' : '全部展开'; render(); });
     document.getElementById('reset').addEventListener('click', function () {
       st.tiers = {}; st.cats = {}; st.stages = {}; st.q = ''; q.value = '';
-      document.getElementById('catnote').hidden = true;
       // chips hold references to the old objects, so rebuild them
       ['tierchips', 'catchips', 'stagechips'].forEach(function (id) { document.getElementById(id).replaceChildren(); });
       renderChips(); syncChips(); render();

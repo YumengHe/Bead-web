@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>拼豆文献库 · Bead Survey</title>
-<meta name="description" content="拼豆（fuse bead）计算设计项目的相关工作与现有工具索引。">
+<meta name="description" content="Bead 项目 survey：38 项相关工作与 8 个工具。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Pixelify+Sans:wght@500;600;700&family=VT323&display=swap">
@@ -38,23 +38,21 @@
 
 <div class="wrap" id="content">
   <header class="masthead">
-    <span class="eyebrow">Bead Project · Related Work</span>
-    <h1>拼豆文献库</h1>
-    <p class="lede">从图片到可熨烫、结构连通的拼豆图纸，本页收录这条 pipeline 每一段可以借鉴的工作，以及已有的拼豆工具。每篇都按 Input、Task、参考价值、区别 四项整理，附英文 abstract，并标了相关度与对应的 Stage。</p>
-    <p class="en-sum">A searchable index of 38 related works (with English abstracts) and 8 existing tools for the fuse-bead pipeline: pixel layout (Stage 1), structural optimization (Stage 2), and ironing simulation / calibration (Stage 3).</p>
+    <span class="eyebrow">Bead Project · Survey</span>
+    <h1>Survey</h1>
+    <p class="lede">本文收录 38 项相关工作，每项按以下 7 个字段整理：名称、链接、年份、发表期刊或会议、输入（Input）、任务（Task）、参考价值与区别。各项按与本项目的相关程度排序，分为三级：S 与本项目问题最接近，或可直接作为本项目某一模块的方法基础；A 方法或问题表述可供借鉴；B 领域背景或对比基线（baseline）。</p>
     <dl class="stats" id="stats"></dl>
   </header>
 
   <main>
     <section aria-labelledby="pipe-h">
-      <h2 id="pipe-h">Pipeline 对照 <span class="en">pipeline map</span></h2>
-      <p class="section-note">点一个 Stage 直接筛出对应的文献。没有在原文中写明 Stage 的条目，按类别推断，卡片上用虚线框标出。</p>
+      <h2 id="pipe-h">Pipeline <span class="en">stages</span></h2>
+      <p class="section-note">点一个 Stage 筛出 survey 中写到该 Stage 的文献。</p>
       <ol class="pipeline" id="pipeline"></ol>
     </section>
 
     <section aria-labelledby="tools-h">
       <h2 id="tools-h">现有工具 <span class="en">existing tools</span></h2>
-      <p class="section-note">这些是现在就能用的拼豆图纸工具，作为 Stage 1 的对照基线。</p>
       <div class="tools" id="tools"></div>
     </section>
 
@@ -70,12 +68,11 @@
             <option value="id">按编号</option>
           </select>
         </div>
-        <p class="filter-label">相关度 <small>S 最接近或可直接用作方法基础；A 方法可借鉴；B 背景或 baseline。</small></p>
+        <p class="filter-label">相关度</p>
         <div class="chips" id="tierchips" role="group" aria-label="按相关度筛选"></div>
-        <p class="filter-label">类别 <small>悬停看解释。可以和其他筛选同时用。</small></p>
+        <p class="filter-label">类别</p>
         <div class="chips" id="catchips" role="group" aria-label="按类别筛选"></div>
-        <p id="catnote" class="catnote" hidden></p>
-        <p class="filter-label">Stage <small>对应 pipeline 的哪一段。</small></p>
+                <p class="filter-label">Stage</p>
         <div class="chips" id="stagechips" role="group" aria-label="按 Stage 筛选"></div>
         <div class="toggles">
           <label><input type="checkbox" id="onlyStar"> 只看星标</label>
@@ -98,7 +95,7 @@
 
 <div class="beads" role="presentation"></div>
 <footer class="wrap foot">
-  <p>内容整理自项目 survey 文档（bead_survey.md）。中文导读为人工概括，细节以原文为准。英文 abstract 优先取自本地下载的 PDF，其余来自 arXiv 或 Semantic Scholar。星标与已读只保存在你自己的浏览器里。</p>
+  <p>英文 abstract 来自本地 PDF、arXiv 或 Semantic Scholar，每篇下方标明来源。星标与已读只保存在你自己的浏览器里。</p>
 </footer>
 
 <script src="data/survey.js"></script>

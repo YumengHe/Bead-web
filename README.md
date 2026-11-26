@@ -16,7 +16,6 @@
 ```
 style.css            全站共用的像素风样式（颜色变量、字体、按钮、拼豆分隔线、周报组件）
 site.js              主题切换、图片放大、目录高亮
-bead-demo.js         week 1 里的板子大小 / 圆环显示演示
 survey.css / .js     survey 页面专用样式和逻辑
 bead_survey.md       survey 原文（markdown）
 data/survey.js       由 bead_survey.md 生成的文献数据

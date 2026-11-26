@@ -4,18 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>第 1 周 · Bead 周汇报</title>
-<meta name="description" content="拼豆项目第 1 周：调研、proposal、pipeline、测量计划。">
+<meta name="description" content="拼豆项目第 1 周汇报。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Pixelify+Sans:wght@500;600;700&family=VT323&display=swap">
 <link rel="stylesheet" href="style.css">
-<style>
-  .demo { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: 18px; align-items: start; }
-  .demo canvas { width: 100%; height: auto; aspect-ratio: 1; border: 3px solid var(--line); box-shadow: var(--shadow); background: var(--surface); image-rendering: pixelated; }
-  .demo .ctrl { display: flex; flex-direction: column; gap: 10px; }
-  .demo .demo-info { font-family: var(--mono); font-size: 19px; line-height: 1.2; }
-  @media (max-width: 760px) { .demo { grid-template-columns: 1fr; } }
-</style>
 </head>
 <body>
 <a class="skip" href="#content">跳转到正文</a>
@@ -44,16 +37,13 @@
 
 <div class="wrap wide" id="content">
   <header class="masthead">
-    <span class="eyebrow">Week 1 · 2026-11-11 → 11-26 · 已完成</span>
-    <h1>第 1 周：调研、Proposal 与 Pipeline</h1>
-    <p class="lede">这一周从 mentor 的讨论备忘录出发，完成了文献与工具调研（38 篇论文、8 个工具），写出并按意见修改了 ICCV 模板的 1 页英文 proposal，理清了「Stage 0 标定 + 三段 pipeline」，并列出了搭建 simulation 之前要测的数据。下面按 TODO 的顺序逐项汇报。</p>
-    <p class="en-sum">Week 1: surveyed 38 papers and 8 tools, wrote and revised a one-page ICCV-template proposal (<i>PixelMelt</i>), defined the pipeline (Stage 0 calibration → layout → structure → ironing), and planned the pre-simulation measurements.</p>
+    <span class="eyebrow">Week 1 · 已完成</span>
+    <h1>第 1 周</h1>
+    <p class="lede">下面按 TODO 的顺序逐项列出第 1 周的内容。</p>
     <dl class="stats">
       <div><dt>TODO 完成</dt><dd>8 / 8</dd></div>
-      <div><dt>调研文献</dt><dd>38</dd></div>
+      <div><dt>Survey 文献</dt><dd>38</dd></div>
       <div><dt>现有工具</dt><dd>8</dd></div>
-      <div><dt>Pipeline</dt><dd>0+3</dd></div>
-      <div><dt>测试图案</dt><dd>10</dd></div>
     </dl>
   </header>
 
@@ -65,13 +55,12 @@
         <li><a href="#info"><span class="k">01</span>填写 info</a></li>
         <li><a href="#survey"><span class="k">02</span>Survey</a></li>
         <li><a href="#proposal-v1"><span class="k">03</span>1 页 proposal</a></li>
-        <li><a href="#web"><span class="k">04</span>整理到网站</a></li>
+        <li><a href="#web"><span class="k">04</span>整理到 web</a></li>
         <li><a href="#pipeline"><span class="k">05</span>理清 pipeline</a></li>
         <li><a href="#proposal-v2"><span class="k">06</span>更新 proposal</a></li>
         <li><a href="#shopping"><span class="k">07</span>采买清单</a></li>
-        <li><a href="#measure"><span class="k">08</span>测量计划</a></li>
-        <li><a href="#issues"><span class="k">09</span>待解决的问题</a></li>
-        <li><a href="#next"><span class="k">10</span>下周计划</a></li>
+        <li><a href="#measure"><span class="k">08</span>测量数据</a></li>
+        <li><a href="#issues"><span class="k">09</span>跨 Stage 的问题</a></li>
       </ol>
     </details>
 
@@ -80,19 +69,18 @@
       <!-- 00 -->
       <section id="todo" aria-labelledby="todo-h">
         <h2 id="todo-h"><span class="k">00</span> TODO 清单 <span class="en">checklist</span></h2>
-        <p>TODO 的顺序就是优先级，下面各节也按这个顺序排列。</p>
         <div class="tbl-wrap">
           <table class="tbl">
-            <thead><tr><th>#</th><th>任务</th><th>状态</th><th>产出</th></tr></thead>
+            <thead><tr><th>#</th><th>任务</th><th>状态</th></tr></thead>
             <tbody>
-              <tr><td class="n">1</td><td>填写 info</td><td><span class="st-pill done">DONE</span></td><td>—</td></tr>
-              <tr><td class="n">2</td><td>Survey：每个工作 7 个字段；覆盖备忘录里的文章、拼豆相关工作、图片转小 pixel、AI 拼豆图纸工具，以及两篇指定论文</td><td><span class="st-pill done">DONE</span></td><td><a href="survey.html">文献库</a>：38 篇 + 8 个工具</td></tr>
-              <tr><td class="n">3</td><td>写 1 页英文 proposal</td><td><span class="st-pill done">DONE</span></td><td>v1（11/16），见 <a href="#proposal-v1">§3</a></td></tr>
-              <tr><td class="n">4</td><td>把所有信息整理到网站（中文，比 proposal 更全面、更多图）</td><td><span class="st-pill done">DONE</span></td><td>本网站</td></tr>
-              <tr><td class="n">5</td><td>理清 pipeline，并说明 Stage 1 为什么基于某个 prior work</td><td><span class="st-pill done">DONE</span></td><td><a href="#pipeline">§5</a>、算法伪代码</td></tr>
-              <tr><td class="n">6</td><td>按意见更新 proposal：ICCV 模板、正式用词、reference、侧重 3-stage 流程、method 写做法</td><td><span class="st-pill done">DONE</span></td><td><a href="assets/week1/proposal.pdf">PixelMelt proposal（PDF）</a></td></tr>
-              <tr><td class="n">7</td><td>基础采买清单：豆子、板子、熨烫机、熨烫纸</td><td><span class="st-pill done">DONE</span></td><td>Notion「采买清单」，摘要见 <a href="#shopping">§7</a></td></tr>
-              <tr><td class="n">8</td><td>搭 sim 之前需要测量的数据</td><td><span class="st-pill done">DONE</span></td><td><a href="measurement.html">测量计划页</a></td></tr>
+              <tr><td class="n">1</td><td><a href="#info">填写 info</a></td><td><span class="st-pill done">DONE</span></td></tr>
+              <tr><td class="n">2</td><td><a href="#survey">survey</a></td><td><span class="st-pill done">DONE</span></td></tr>
+              <tr><td class="n">3</td><td><a href="#proposal-v1">整理所有信息，写 1 页 proposal</a></td><td><span class="st-pill done">DONE</span></td></tr>
+              <tr><td class="n">4</td><td><a href="#web">整理所有信息，放在 web 上</a></td><td><span class="st-pill done">DONE</span></td></tr>
+              <tr><td class="n">5</td><td><a href="#pipeline">理清我们的 pipeline（整理在 web 里）</a></td><td><span class="st-pill done">DONE</span></td></tr>
+              <tr><td class="n">6</td><td><a href="#proposal-v2">更新 proposal</a></td><td><span class="st-pill done">DONE</span></td></tr>
+              <tr><td class="n">7</td><td><a href="#shopping">整理基础的采买清单（整理在 Notion page 采买清单里）</a></td><td><span class="st-pill done">DONE</span></td></tr>
+              <tr><td class="n">8</td><td><a href="#measure">整理我们在搭建 sim 之前需要测量的一些数据有哪些（整理在 web 里）</a></td><td><span class="st-pill done">DONE</span></td></tr>
             </tbody>
           </table>
         </div>
@@ -100,301 +88,249 @@
 
       <!-- 01 -->
       <section id="info" aria-labelledby="info-h">
-        <h2 id="info-h"><span class="k">01</span> 填写 info <span class="en">info</span></h2>
-        <p>已完成。</p>
+        <h2 id="info-h"><span class="k">01</span> 填写 info</h2>
+        <p><span class="st-pill done">DONE</span></p>
       </section>
 
       <!-- 02 -->
       <section id="survey" aria-labelledby="survey-h">
-        <h2 id="survey-h"><span class="k">02</span> Survey <span class="en">related work &amp; tools</span></h2>
-        <p>完整的可搜索文献库在 <a href="survey.html">Survey 页面</a>，每篇都附英文 abstract。这里汇报这一周是怎么做的，以及四个调研方向各自得出了什么结论。</p>
-
-        <h3>每个工作整理成 7 个字段</h3>
+        <h2 id="survey-h"><span class="k">02</span> Survey</h2>
+        <p>每个工作都应该有：</p>
         <div class="tbl-wrap">
           <table class="tbl">
-            <thead><tr><th>#</th><th>字段</th><th>写什么</th></tr></thead>
             <tbody>
-              <tr><td class="n">1</td><td>名字</td><td>论文或产品全名，加作者与机构</td></tr>
-              <tr><td class="n">2</td><td>链接</td><td>Paper / Code / Project</td></tr>
-              <tr><td class="n">3</td><td>年份</td><td>发表年份（会议版和期刊版都写）</td></tr>
-              <tr><td class="n">4</td><td>期刊或公司</td><td>会议、期刊，或商业产品所属公司</td></tr>
-              <tr><td class="n">5</td><td>Input</td><td>方法需要什么输入</td></tr>
-              <tr><td class="n">6</td><td>Task</td><td>方法做了什么、怎么做</td></tr>
-              <tr><td class="n">7</td><td>参考价值与区别</td><td>我们能借鉴什么；和拼豆问题哪里不同</td></tr>
+              <tr><td class="n">1</td><td>名字</td></tr>
+              <tr><td class="n">2</td><td>链接</td></tr>
+              <tr><td class="n">3</td><td>年份</td></tr>
+              <tr><td class="n">4</td><td>哪个期刊或者公司的产品</td></tr>
+              <tr><td class="n">5</td><td>input 是什么</td></tr>
+              <tr><td class="n">6</td><td>task 是什么</td></tr>
+              <tr><td class="n">7</td><td>我们能参考什么内容，但是哪里和我们不同</td></tr>
             </tbody>
           </table>
         </div>
-        <p>另外给每篇标了相关度（S 最接近或可直接作为某个模块的方法基础，A 方法可借鉴，B 背景或 baseline），以及对应 pipeline 的哪个 Stage。</p>
 
-        <h3>起点：mentor 的讨论备忘录</h3>
-        <p>调研从这份 6 页备忘录开始（2026-11-11）。备忘录里提到的文章和工具全部收进了文献库：SD-πXL、String Art、机器人拼豆摆放、Bitbead 等；HueForge 这类 3D 打印方向备忘录建议不并入拼豆课题，所以没有展开。</p>
+        <h3>调研范围</h3>
+        <div class="tbl-wrap">
+          <table class="tbl">
+            <tbody>
+              <tr><td class="n">2.1</td><td>看图片里提及到的所有文章</td></tr>
+              <tr><td class="n">2.2</td><td>了解现在是否有任何关于拼豆的工作</td></tr>
+              <tr><td class="n">2.3</td><td>了解现在是否有图片转换为更小 pixel 的工作</td></tr>
+              <tr><td class="n">2.4</td><td>了解现在 AI 做拼豆图纸有哪些开源或者闭源商业化的工作</td></tr>
+              <tr><td class="n">2.5</td><td><a href="https://cragl.cs.gmu.edu/pixelate/pixelated_image_abstraction-journal.pdf">Pixelated Image Abstraction</a>（survey <a href="survey.html#p15">#15</a>）</td></tr>
+              <tr><td class="n">2.6</td><td><a href="https://igl.ethz.ch/projects/sd-pixl/sd-pixl-generating-low-resolution-quantized-imagery-via-score-distillation-siggraph-asia-2024-binninger-and-sorkine-hornung.pdf">SD-πXL</a>（survey <a href="survey.html#p1">#1</a>）</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>2.1 图片</h3>
         <div class="grid-figs" style="--min: 150px">
-          <figure><img src="assets/week1/memo-1.jpg" alt="备忘录第 1 页：拼豆作为可计算制造的艺术媒介" loading="lazy"><figcaption><b>1</b> 核心判断：价值在熨烫后的外观与结构</figcaption></figure>
-          <figure><img src="assets/week1/memo-2.jpg" alt="备忘录第 2 页：已有工作" loading="lazy"><figcaption><b>2</b> 什么已经有人做过</figcaption></figure>
-          <figure><img src="assets/week1/memo-3.jpg" alt="备忘录第 3 页：热熔后的物理性质" loading="lazy"><figcaption><b>3</b> 熨烫前后的物理变化</figcaption></figure>
-          <figure><img src="assets/week1/memo-4.jpg" alt="备忘录第 4 页：研究问题与目标函数" loading="lazy"><figcaption><b>4</b> 研究问题与概念化目标函数</figcaption></figure>
-          <figure><img src="assets/week1/memo-5.jpg" alt="备忘录第 5 页：最小实验" loading="lazy"><figcaption><b>5</b> 先用最小实验判断</figcaption></figure>
-          <figure><img src="assets/week1/memo-6.jpg" alt="备忘录第 6 页：采购与参考来源" loading="lazy"><figcaption><b>6</b> 采购与参考来源</figcaption></figure>
+          <figure><img src="assets/week1/memo-1.jpg" alt="拼豆作为一种可计算制造的艺术媒介" loading="lazy"><figcaption><b>1/6</b> 拼豆作为一种可计算制造的艺术媒介</figcaption></figure>
+          <figure><img src="assets/week1/memo-2.jpg" alt="什么已经有人做过了？" loading="lazy"><figcaption><b>2/6</b> 什么已经有人做过了？</figcaption></figure>
+          <figure><img src="assets/week1/memo-3.jpg" alt="真正有意思的是热熔后的物理性质" loading="lazy"><figcaption><b>3/6</b> 真正有意思的是热熔后的物理性质</figcaption></figure>
+          <figure><img src="assets/week1/memo-4.jpg" alt="把媒介特性变成可发表的算法问题" loading="lazy"><figcaption><b>4/6</b> 把媒介特性变成可发表的算法问题</figcaption></figure>
+          <figure><img src="assets/week1/memo-5.jpg" alt="先用最小实验判断：值不值得写算法？" loading="lazy"><figcaption><b>5/6</b> 先用最小实验判断：值不值得写算法？</figcaption></figure>
+          <figure><img src="assets/week1/memo-6.jpg" alt="北美采购、3D 打印备选与下一步" loading="lazy"><figcaption><b>6/6</b> 北美采购、3D 打印备选与下一步</figcaption></figure>
         </div>
 
-        <h3>四个调研方向的结论</h3>
-        <div class="cards" style="--min: 260px">
-          <div class="card-b" style="--c: var(--red)">
-            <span class="meta">方向 A</span>
-            <h4>有没有关于拼豆的工作？</h4>
-            <p>有，但都不处理熨烫。<a href="survey.html#p14">#14</a> 用机器人自动摆放拼豆，只解决摆放；<a href="survey.html#p7">#7</a> 修正串珠、十字绣中的人为摆放错误；<a href="survey.html#p1">#1 SD-πXL</a> 把拼豆当作生成结果的实物展示。<b>没有任何工作对熨烫带来的膨胀、熔合、晕染和连接强度建模。</b></p>
-          </div>
-          <div class="card-b" style="--c: var(--orange)">
-            <span class="meta">方向 B</span>
-            <h4>图片转成更小的 pixel</h4>
-            <p>缩小有 <a href="survey.html#p16">#16 内容自适应</a>（保持线条连通）和 <a href="survey.html#p17">#17 感知缩小</a>（闭式解、快）；放大有 <a href="survey.html#p18">#18 去像素化</a>和 <a href="survey.html#p19">#19 Real-ESRGAN</a>；同时求像素和调色板的有 <a href="survey.html#p15">#15</a>。它们都输出连续颜色或自选调色板，<b>不受真实拼豆色卡约束，也不知道豆子是圆环</b>。</p>
-          </div>
-          <div class="card-b" style="--c: var(--yellow)">
-            <span class="meta">方向 C</span>
-            <h4>AI 做拼豆图纸的产品</h4>
-            <p>8 个工具：Bitbead、Beadmachine（开源）、iron-beads-designer（开源）、Pixelbead、Perler Pattern Maker、Perler Pattern（AI agent skill）、Kandipad（3D 图纸）、Beadify（熨烫指南）。它们都能做「图片 → 限色网格」，有的支持去背景、换色和删豆，<b>但都按像素独立选色，不考虑连通和熨烫</b>。</p>
-          </div>
-          <div class="card-b" style="--c: var(--green)">
-            <span class="meta">方向 D</span>
-            <h4>两篇指定论文</h4>
-            <p><a href="survey.html#p15">Pixelated Image Abstraction</a>：用 SLIC 超像素和退火交替优化像素划分与调色板，经典的优化基线，但没有语义先验。<a href="survey.html#p1">SD-πXL</a>：用 Gumbel-softmax 和 score distillation 直接生成限色低分辨率图，是目前最接近 Stage 1 的方法。两者对比见 <a href="#why-sdpixl">§5 为什么选 SD-πXL</a>。</p>
-          </div>
-        </div>
-
-        <h3>实测：Bitbead 能做什么</h3>
-        <p>用一张小狗照片实际跑了 Bitbead：可以调板子大小、切换圆形或方形显示、按颜色分层、删掉某种颜色、替换颜色。这代表了现有工具的上限：颜色和尺寸处理得很好，导出时还给出 58×86 颗、24 种颜色的用料清单。但删掉背景色后，左上角剩下一块和主体不相连的豆子，工具既不提示也不修复。</p>
-        <div class="grid-figs" style="--min: 140px">
-          <figure><img src="assets/week1/bitbead-input.jpg" alt="Bitbead 输入照片：小狗" loading="lazy"><figcaption><b>Input</b> 原图（Unsplash）</figcaption></figure>
-          <figure><img src="assets/week1/bitbead-round.jpg" alt="Bitbead 中号圆形显示" loading="lazy"><figcaption><b>Medium · 圆形</b> 按豆子形状显示</figcaption></figure>
-          <figure><img src="assets/week1/bitbead-square.jpg" alt="Bitbead 中号方形显示" loading="lazy"><figcaption><b>Medium · 方形</b> 普通像素</figcaption></figure>
-          <figure><img src="assets/week1/bitbead-small.jpg" alt="Bitbead 小号方形显示" loading="lazy"><figcaption><b>Small · 方形</b> 板子变小，细节丢失</figcaption></figure>
-          <figure><img src="assets/week1/bitbead-remove.jpg" alt="Bitbead 去除颜色" loading="lazy"><figcaption><b>去除颜色</b> 删掉背景色后，左上角剩下一块孤立的豆子</figcaption></figure>
-          <figure><img src="assets/week1/bitbead-replace.jpg" alt="Bitbead 替换颜色" loading="lazy"><figcaption><b>替换颜色</b></figcaption></figure>
-        </div>
-
+        <h3>Survey 结果</h3>
+        <p>本文收录 38 项相关工作，每项按以下 7 个字段整理：名称、链接、年份、发表期刊或会议、输入（Input）、任务（Task）、参考价值与区别。各项按与本项目的相关程度排序，分为三级：</p>
+        <ul>
+          <li><b>S</b>：与本项目问题最接近，或可直接作为本项目某一模块的方法基础。</li>
+          <li><b>A</b>：方法或问题表述可供借鉴。</li>
+          <li><b>B</b>：领域背景或对比基线（baseline）。</li>
+        </ul>
+        <p>全部 38 项和 8 个工具见 <a href="survey.html">Survey 页面</a>。</p>
         <div class="callout key">
-          <span class="lbl">调研结论 / Takeaway</span>
-          <p>「图片 → 限色拼豆网格」已经有成熟的产品和论文（SD-πXL 甚至已经用拼豆做展示），这一步本身不够新。真正空白的是：<b>离散排布经过熨烫热熔之后，外观和结构会变成什么样</b>，以及如何反过来设计排布。</p>
-          <p class="en-sum">Image-to-bead quantization is solved; what nobody models is how ironing changes the fused appearance and structure, and how to design layouts for it.</p>
+          <span class="lbl">小结 / Summary</span>
+          <p id="surveySummary"></p>
         </div>
+
+        <h3>Bitbead</h3>
+        <p><a href="https://www.bitbead.app/en/generator">Bitbead</a>：可以输入 input 图片，输出对应的 pixel 画面；可以调整大小，可以根据不同颜色分层输出，可以删除不想要的拼豆，替换颜色，还可以自己直接作画。</p>
+        <div class="grid-figs" style="--min: 140px">
+          <figure><img src="assets/week1/bitbead-input.jpg" alt="Bitbead input" loading="lazy"><figcaption><b>input</b></figcaption></figure>
+          <figure><img src="assets/week1/bitbead-round.jpg" alt="Bitbead medium 圆形" loading="lazy"><figcaption><b>medium 圆形</b></figcaption></figure>
+          <figure><img src="assets/week1/bitbead-square.jpg" alt="Bitbead medium 方形" loading="lazy"><figcaption><b>medium 方形</b></figcaption></figure>
+          <figure><img src="assets/week1/bitbead-remove.jpg" alt="Bitbead 去除颜色" loading="lazy"><figcaption><b>去除颜色</b></figcaption></figure>
+          <figure><img src="assets/week1/bitbead-replace.jpg" alt="Bitbead 替换颜色" loading="lazy"><figcaption><b>替换颜色</b></figcaption></figure>
+          <figure><img src="assets/week1/bitbead-small.jpg" alt="Bitbead small 方形" loading="lazy"><figcaption><b>small 方形</b></figcaption></figure>
+        </div>
+        <p class="section-note">图片来源：<a href="https://unsplash.com/photos/short-coated-brown-and-white-puppy-eoqnr8ikwFE">unsplash.com/photos/short-coated-brown-and-white-puppy-eoqnr8ikwFE</a></p>
       </section>
 
       <!-- 03 -->
       <section id="proposal-v1" aria-labelledby="pv1-h">
-        <h2 id="pv1-h"><span class="k">03</span> 1 页 proposal <span class="en">first draft</span></h2>
-        <p>要求：英文，不超过一页。第一版（v1，11/16）基于调研整理出动机、相关工作和初步 pipeline，写在 Overleaf 上。mentor 看过后提出了 5 条修改意见，修改后的版本见 <a href="#proposal-v2">§6</a>。</p>
+        <h2 id="pv1-h"><span class="k">03</span> 整理所有信息，写 1 页 proposal</h2>
+        <p>要求：英文，不超过一页。</p>
+        <p><span class="st-pill done">DONE</span> 更新后的版本见 <a href="#proposal-v2">06 更新 proposal</a>。</p>
       </section>
 
       <!-- 04 -->
       <section id="web" aria-labelledby="web-h">
-        <h2 id="web-h"><span class="k">04</span> 整理到网站 <span class="en">this site</span></h2>
-        <p>网站用中文，内容覆盖 proposal 的全部要点，但比 proposal 更完整、配更多图。目前包含：</p>
-        <div class="cards" style="--min: 200px">
-          <a class="card-b" href="survey.html" style="--c: var(--red); text-decoration:none; color:inherit"><h4>Survey 文献库 →</h4><p>38 篇文献、8 个工具，可搜索、按相关度、类别和 Stage 筛选，附英文 abstract。</p></a>
-          <a class="card-b" href="#pipeline" style="--c: var(--blue); text-decoration:none; color:inherit"><h4>Pipeline →</h4><p>Stage 0–3 的输入输出、每一步借鉴的文献，以及 Stage 1 为什么基于 SD-πXL。</p></a>
-          <a class="card-b" href="measurement.html" style="--c: var(--green); text-decoration:none; color:inherit"><h4>测量计划 →</h4><p>熨烫前后要测的尺寸、粘合、闭孔数据，以及测试板布局和记录表。</p></a>
-        </div>
+        <h2 id="web-h"><span class="k">04</span> 整理所有信息，放在 web 上</h2>
+        <p>中文。web 里应该包含 proposal 的所有内容，但是应该更全面，有更多的图片可以去展示。</p>
         <div class="callout mentor">
-          <span class="lbl">Mentor 意见</span>
-          <p>所有 TODO 都应该按顺序写，TODO 的顺序就是优先级。每次编辑后都要 commit + push。</p>
-          <p>→ 本页各节按 TODO 1–8 的顺序排列；网站放在 GitHub 仓库 Bead-web，每次修改都会 commit 并 push。</p>
+          <span class="lbl">Comment</span>
+          <p>所有的 TODO 都应该按照顺序，写的 TODO 是有优先级的。</p>
         </div>
       </section>
 
       <!-- 05 -->
       <section id="pipeline" aria-labelledby="pipe-h">
-        <h2 id="pipe-h"><span class="k">05</span> 理清 pipeline <span class="en">pipeline</span></h2>
-        <p>最初的想法是两段：<b>input image → 豆子排布 → 熨烫后的成品</b>。整理之后拆成了「Stage 0 实物标定」加三个计算 stage。Stage 0 不属于 pipeline 本身，它用实验给后面的 stage 提供参数。</p>
-
-        <div class="flow" role="list">
-          <div class="stage" role="listitem" style="--c: var(--yellow)">
-            <span class="no">STAGE 0</span><span class="nm">熔合模型标定</span>
-            <span class="io">实物实验：不同熨烫条件下测膨胀、闭孔、颈部、晕染和连接强度</span>
-          </div>
-          <div class="stage" role="listitem" style="--c: var(--red)">
-            <span class="no">STAGE 1</span><span class="nm">Layout：大小与颜色</span>
-            <span class="io">图片 + 板子大小 + 色卡 → 每个钉位放什么颜色或留空</span>
-          </div>
-          <div class="stage" role="listitem" style="--c: var(--green)">
-            <span class="no">STAGE 2</span><span class="nm">结构分析与减豆</span>
-            <span class="io">保证连通、拿着挂着都不断，同时尽量少用豆子</span>
-          </div>
-          <div class="stage" role="listitem" style="--c: var(--blue)">
-            <span class="no">STAGE 3</span><span class="nm">熨烫效果优化</span>
-            <span class="io">预测熨烫后的样子，选熨烫参数；可由实物结果反推修改 layout</span>
-          </div>
-        </div>
-        <div class="loops">
-          <div class="loop"><b>循环 1 · 仿真</b>（Stage 2 ⇄ 3）：熨烫参数改变连接强度，图纸随之调整，直到两者稳定。不需要真的熨。</div>
-          <div class="loop"><b>循环 2 · 实物</b>（Stage 3 → 2 和 0）：真的熨 n 份，反复出现的缺陷交给 Stage 2 改图纸，模型不准的地方交给 Stage 0 改模型。</div>
-        </div>
-
-        <h3>每个 Stage 做什么</h3>
-        <div class="tbl-wrap">
-          <table class="tbl">
-            <thead><tr><th>Stage</th><th>输入</th><th>输出</th><th>怎么做</th><th>借鉴</th></tr></thead>
-            <tbody>
-              <tr><td class="nowrap"><b>0</b> 标定</td><td>熨烫条件（时间、温度、方式、熨烫纸），标准测试板</td><td>熔合模型 𝓕、连接强度表 σ、邻接规则（4 / 8 邻接）</td><td>按条件熨测试板，和色卡一起拍照、对齐到网格；拟合膨胀、闭孔、颈部和晕染；拉伸测试测强度；看对角能不能粘上</td><td><a href="survey.html#p5">#5</a> <a href="survey.html#p27">#27</a> <a href="survey.html#p30">#30</a> <a href="survey.html#p28">#28</a></td></tr>
-              <tr><td class="nowrap"><b>1</b> Layout</td><td>图片或文字，板子大小 W×H，色卡</td><td>初始图纸 L₀（每格一种颜色或留空）</td><td>去背景；图大于板子就内容自适应或感知缩小，小于板子就去像素化或超分放大；按色卡选色，不做抖动；文本输入或细节不足时用 SD-πXL</td><td><a href="survey.html#p1">#1</a> <a href="survey.html#p16">#16</a> <a href="survey.html#p17">#17</a> <a href="survey.html#p18">#18</a> <a href="survey.html#p19">#19</a></td></tr>
-              <tr><td class="nowrap"><b>2</b> 结构</td><td>L₀、σ、邻接规则、识别阈值、目标载荷</td><td>优化后的图纸 L</td><td>先把分开的块连起来；算重要性（CLIPasso）和薄弱处（割点、最小割、受力分析）；删不重要的豆、在薄弱处加桥接豆，每步都检查连通和可识别</td><td><a href="survey.html#p20">#20</a> <a href="survey.html#p22">#22</a> <a href="survey.html#p23">#23</a> <a href="survey.html#p4">#4</a> <a href="survey.html#p25">#25</a> <a href="survey.html#p24">#24</a> <a href="survey.html#p26">#26</a></td></tr>
-              <tr><td class="nowrap"><b>3</b> 熨烫</td><td>L、𝓕、σ、目标图、目标载荷</td><td>最终图纸 L*、熨烫参数 θ*、预测效果</td><td>用 𝓕 预测颈部和强度，程序化渲染熨烫后外观；贝叶斯优化选熨烫参数；熨出实物、拍照配准，找系统性缺陷，反馈给 Stage 2 和 0</td><td><a href="survey.html#p31">#31</a> <a href="survey.html#p34">#34</a> <a href="survey.html#p36">#36</a> <a href="survey.html#p35">#35</a> <a href="survey.html#p37">#37</a> <a href="survey.html#p38">#38</a></td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <h3>算法伪代码</h3>
-        <p>四个 stage 写成了伪代码（Algorithm 1–4），逐行解读与每一步借鉴的文献整理在 pipeline 说明文档里。</p>
-        <div class="grid-figs" style="--min: 200px">
-          <figure><img src="assets/week1/algorithm-p1.jpg" alt="Algorithm 1–2：Stage 0 标定与 Stage 1 layout 生成" loading="lazy"><figcaption><b>Alg. 1–2</b> Stage 0 标定、Stage 1 layout</figcaption></figure>
-          <figure><img src="assets/week1/algorithm-p2.jpg" alt="Algorithm 3：Stage 2 结构分析与减豆" loading="lazy"><figcaption><b>Alg. 3</b> Stage 2 结构与减豆</figcaption></figure>
-          <figure><img src="assets/week1/algorithm-p3.jpg" alt="Algorithm 4：Stage 3 工艺优化，第一部分" loading="lazy"><figcaption><b>Alg. 4</b> Stage 3 工艺优化</figcaption></figure>
-          <figure><img src="assets/week1/algorithm-p4.jpg" alt="Algorithm 4：Stage 3 工艺优化，第二部分" loading="lazy"><figcaption><b>Alg. 4（续）</b> 目标函数与实物反馈</figcaption></figure>
-        </div>
-
-        <h3 id="why-sdpixl">Stage 1 为什么基于 SD-πXL</h3>
+        <h2 id="pipe-h"><span class="k">05</span> 理清我们的 pipeline</h2>
         <div class="callout mentor">
-          <span class="lbl">Mentor 的问题</span>
-          <p>input image → 豆子这一步可以基于某个 prior work，但要说明：为什么基于它？它是不是这个方向目前最好的？有没有测试过其他工作？我们需要改什么（比如 pixel 显示成圆环、和豆子对齐；pixel 形状不同导致优化需要修改）？</p>
+          <span class="lbl">TODO</span>
+          <p><b>5.1 初始 idea：</b>应该是一个 2 stage 的工作，input image → 豆子 → 熨烫后的成果。</p>
+          <p><b>5.2 input image → 豆子：</b>这一步可以基于某一个 prior work，但是要阐明：为什么我们要基于这一个 prior work，他是否是目前这个方向最好的，是否测试过其他的工作，我们有哪些需要修改的（可能我们需要每个 pixel 展示的时候是圆环，尽量和豆子 align）（可能有一些优化需要被修改，因为 pixel 的形状不一样，又或者我们的工作不一样）。</p>
+          <p><b>Comment：</b>每次编辑后都应该 commit + push。</p>
         </div>
 
-        <p><b>为什么是它。</b>在调研范围内，SD-πXL 是唯一同时满足下面三点的方法：颜色严格取自给定调色板；空间和颜色一起优化，而不是先缩小再逐格选色；有语义先验（SDXL + ControlNet），在很低的分辨率下仍能保持可识别。它的论文和代码都展示了拼豆实物，代码开源。</p>
-
-        <p><b>和其他方法比。</b></p>
+        <h3>总览</h3>
+        <div class="flow" role="list">
+          <div class="stage" role="listitem" style="--c: var(--yellow)"><span class="no">STAGE 0</span><span class="nm">熔合模型标定</span><span class="io">离线实验，做一次，之后持续更新</span></div>
+          <div class="stage" role="listitem" style="--c: var(--red)"><span class="no">STAGE 1</span><span class="nm">图纸生成</span><span class="io">纯计算，只管尺寸和颜色</span></div>
+          <div class="stage" role="listitem" style="--c: var(--green)"><span class="no">STAGE 2</span><span class="nm">结构分析与减豆</span><span class="io">纯计算，管连通、强度、豆子数量</span></div>
+          <div class="stage" role="listitem" style="--c: var(--blue)"><span class="no">STAGE 3</span><span class="nm">工艺优化与实物反馈</span><span class="io">计算 + 实物实验，形成闭环</span></div>
+        </div>
         <div class="tbl-wrap">
           <table class="tbl">
-            <thead><tr><th>方法</th><th>限真实色卡</th><th>空间 + 颜色联合</th><th>语义先验</th><th>留空</th><th>测过吗</th></tr></thead>
+            <thead><tr><th>Stage</th><th>名称</th><th>输入</th><th>输出</th><th>性质</th></tr></thead>
             <tbody>
-              <tr><td><a href="survey.html#p1">#1 SD-πXL</a> (2024)</td><td>✓</td><td>✓</td><td>✓</td><td>✗</td><td><span class="st-pill todo">下周跑</span></td></tr>
-              <tr><td><a href="survey.html#p15">#15 Pixelated Abstraction</a> (2013)</td><td>✗ 自求调色板</td><td>✓</td><td>✗</td><td>✗</td><td>只读论文</td></tr>
-              <tr><td><a href="survey.html#p16">#16</a> / <a href="survey.html#p17">#17</a> 缩小</td><td>✗ 后处理</td><td>✗</td><td>✗</td><td>✗</td><td>只读论文</td></tr>
-              <tr><td><a href="survey.html#p3">#3 Diceplay</a> (2026)</td><td>✓ 离散 tile</td><td>✓</td><td>✓</td><td>✗</td><td>只读论文</td></tr>
-              <tr><td>Bitbead 等工具</td><td>✓</td><td>✗ 逐格选色</td><td>✗</td><td>✓ 去背景</td><td><span class="st-pill done">实测</span></td></tr>
+              <tr><td class="n">0</td><td>熔合模型标定</td><td>熨烫条件集合 Θ、标准测试板</td><td>熔合模型 𝓕、连接强度表 σ(θ, κ)、邻接规则 𝓝</td><td>离线实验，做一次，之后持续更新</td></tr>
+              <tr><td class="n">1</td><td>图纸生成</td><td>板子尺寸 W×H、调色板 P、图像 I 或文本 T</td><td>初始图纸 L₀</td><td>纯计算，只管尺寸和颜色</td></tr>
+              <tr><td class="n">2</td><td>结构分析与减豆</td><td>L₀、𝓝、σ、识别阈值 τ、目标载荷</td><td>优化后的图纸 L</td><td>纯计算，管连通、强度、豆子数量</td></tr>
+              <tr><td class="n">3</td><td>工艺优化与实物反馈</td><td>L、𝓕、σ、目标图像 I*、目标载荷</td><td>最终图纸 L*、熨烫参数 θ*、预测结果 Î</td><td>计算 + 实物实验，形成闭环</td></tr>
             </tbody>
           </table>
         </div>
+        <p>一句话概括：<b>Stage 0 测出「熨烫会怎样改变拼豆」，Stage 1 把图片变成图纸，Stage 2 让图纸在少用豆子的同时连成一体、足够结实，Stage 3 选出最合适的熨烫方式，并用真实熨烫结果反过来修正图纸和模型。</b></p>
+        <div class="loops">
+          <div class="loop"><b>循环 1（仿真，Stage 2 ⇄ Stage 3）</b>：不需要熨任何东西，在计算中让图纸和熨烫参数相互适应。原因是两者互相依赖：熨得越久连接越牢，图纸可以少用豆子；但熨得越久变形越大，外观越差。</div>
+          <div class="loop"><b>循环 2（实物，Stage 3 → Stage 2 和 Stage 0）</b>：真的熨出来，把预测和实物的差异分成两类处理。图纸上反复出问题的地方，交给 Stage 2 改图纸；模型本身预测不准的地方，交给 Stage 0 改模型。</div>
+        </div>
 
-        <p><b>是不是最好的？还不能下结论。</b>Diceplay（<a href="survey.html#p3">#3</a>）报告 Gumbel-softmax 松弛在极低分辨率（5×5）下会失效，而拼豆板通常在 29×29 到 100×100 之间。SD-πXL 在这个尺度上效果如何，必须实际跑过才知道。下周会用同一组输入，对比 SD-πXL、Pixelated Abstraction 和 Bitbead。</p>
-
-        <p><b>需要改什么。</b></p>
-        <ol class="list">
-          <li><b>按圆环渲染再算损失。</b>SD-πXL 把每格当成实心方块渲染，再交给扩散模型打分。真实豆子是带孔的圆环，相邻豆子之间有缝。应该先把 layout 渲染成圆环（之后换成 Stage 0 测出的熨烫后形状），再计算损失。</li>
-          <li><b>加一个「留空」类别。</b>调色板之外加 ⌀，让留空也能被优化，而不只来自去背景。</li>
-          <li><b>平滑正则要重新考虑。</b>原方法用 FFT 平滑项抑制方形像素的噪点；换成圆环之后，相邻关系和视觉上的「噪点」都不同，这一项需要重新设计或调整权重。</li>
-          <li><b>用真实品牌色卡。</b>调色板取实际买到的豆子颜色，之后换成 Stage 0 测出的熨烫后颜色。</li>
-          <li><b>不做抖动。</b>零散的单颗杂色豆熨烫后会晕染，也会削弱连接。</li>
-          <li><b>不管连通。</b>SD-πXL 不知道哪些豆子连在一起，这交给 Stage 2。</li>
-        </ol>
-
-        <h3>板子大小怎么选</h3>
-        <p>用户可以选拼的大小，比如 29×29（一块标准板）、50×50、100×100、200×200。可以预见的问题是：<b>用户选的板子比输入图片的像素还多</b>。这时不能直接放大（会出现锯齿或模糊），算法按输入类型分开处理：像素画用去像素化（<a href="survey.html#p18">#18</a>）后重新栅格化，照片用 Real-ESRGAN（<a href="survey.html#p19">#19</a>）放大；放大后仍然缺少细节，就用 SD-πXL 的扩散先验在色卡内补细节。</p>
-        <p>下面这个小演示可以直接看板子大小和像素形状的影响。它只做了平均缩小和最近色匹配（16 色），不是我们的算法：</p>
-        <div class="demo panel" id="beadDemo" data-src="assets/week1/bitbead-input.jpg">
-          <canvas width="840" height="840" aria-label="拼豆排布预览"></canvas>
-          <div class="ctrl">
-            <p class="filter-label" style="margin:0">板子大小</p>
-            <div class="chips">
-              <button type="button" class="chip" data-size="29" aria-pressed="true">29×29</button>
-              <button type="button" class="chip" data-size="50" aria-pressed="false">50×50</button>
-              <button type="button" class="chip" data-size="100" aria-pressed="false">100×100</button>
-              <button type="button" class="chip" data-size="200" aria-pressed="false">200×200</button>
-            </div>
-            <p class="filter-label" style="margin:0">显示方式</p>
-            <div class="chips">
-              <button type="button" class="chip" data-mode="ring" aria-pressed="true">圆环（豆子）</button>
-              <button type="button" class="chip" data-mode="square" aria-pressed="false">方块（像素）</button>
-            </div>
-            <p class="demo-info" aria-live="polite"></p>
-            <p class="section-note">同样的颜色，圆环之间的缝和中间的孔会让整体看起来更暗、更碎；板子越小，这个差别越大。这就是为什么 Stage 1 的损失应该在圆环渲染上计算。</p>
+        <h3>各 Stage 的目标与借鉴文献</h3>
+        <div class="cards" style="--min: 300px">
+          <div class="card-b" style="--c: var(--yellow)">
+            <span class="meta">STAGE 0 · 熔合模型标定</span>
+            <p>后面所有阶段都需要知道「熨烫以后会发生什么」：拼豆膨胀多少、中间的孔会不会闭合、相邻两颗之间的颈部（neck）长多粗、颜色晕染多宽、连接有多牢，对角相邻的两颗会不会粘上。Stage 0 用实验把这些量测出来，拟合成一个简化的熔合模型 𝓕。</p>
+            <p>借鉴：<a href="survey.html#p5">#5 Computational Thermoforming</a>、<a href="survey.html#p27">#27 Bellehumeur 2004</a>、<a href="survey.html#p30">#30 Abbott 2018</a>、<a href="survey.html#p28">#28 有限元颈部生长</a></p>
+          </div>
+          <div class="card-b" style="--c: var(--red)">
+            <span class="meta">STAGE 1 · 图纸生成</span>
+            <p>把输入的图片（或文本）变成一张拼豆图纸：每个钉位放哪种颜色，或者留空。这一步只管尺寸和颜色，不管连通和强度。</p>
+            <p>借鉴：<a href="survey.html#p1">#1 SD-πXL</a>、<a href="survey.html#p16">#16 Content-Adaptive Image Downscaling</a>、<a href="survey.html#p17">#17 Perceptually Based Downscaling</a>、<a href="survey.html#p18">#18 Depixelizing Pixel Art</a>、<a href="survey.html#p19">#19 Real-ESRGAN</a>、CIEDE2000</p>
+          </div>
+          <div class="card-b" style="--c: var(--green)">
+            <span class="meta">STAGE 2 · 结构分析与减豆</span>
+            <p>在保持可识别的前提下，尽量少用拼豆，同时保证熨烫后作品连成一体、拿着和挂着都不会断。</p>
+            <p>借鉴：<a href="survey.html#p20">#20 CLIPasso</a>、<a href="survey.html#p22">#22 Tarjan 1972</a>、<a href="survey.html#p23">#23 Ford–Fulkerson 1956</a>、<a href="survey.html#p4">#4 Legolization</a>、<a href="survey.html#p25">#25 Worst-Case Structural Analysis</a>、<a href="survey.html#p24">#24 Ornamental Curve Networks</a>、<a href="survey.html#p26">#26 Filigree Synthesis</a></p>
+          </div>
+          <div class="card-b" style="--c: var(--blue)">
+            <span class="meta">STAGE 3 · 工艺优化与实物反馈</span>
+            <p>两件事：一是在仿真中选出最合适的熨烫参数 θ*，必要时让 Stage 2 根据新的连接强度重新调整图纸；二是真的熨出来，把预测和实物之间的差异反馈回去，同时修正图纸和熔合模型。</p>
+            <p>借鉴：<a href="survey.html#p27">#27</a>、<a href="survey.html#p29">#29 层间强度预测</a>、<a href="survey.html#p30">#30</a>、<a href="survey.html#p31">#31 Inverse Procedural SVBRDF</a>、<a href="survey.html#p34">#34 Guidetti 2023</a>、<a href="survey.html#p36">#36 Weinacker 2024</a>、<a href="survey.html#p35">#35 Mesh Morphing 补偿</a>、<a href="survey.html#p37">#37 DIC 综述</a>、<a href="survey.html#p38">#38 Kennedy–O'Hagan 2001</a></p>
           </div>
         </div>
+
+        <h3>Proposed algorithm</h3>
+        <div class="grid-figs" style="--min: 200px">
+          <figure><img src="assets/week1/algorithm-p1.jpg" alt="proposed algorithm 第 1 页：Algorithm 1–2" loading="lazy"><figcaption><b>1/4</b> Algorithm 1 Stage 0；Algorithm 2 Stage 1</figcaption></figure>
+          <figure><img src="assets/week1/algorithm-p2.jpg" alt="proposed algorithm 第 2 页" loading="lazy"><figcaption><b>2/4</b></figcaption></figure>
+          <figure><img src="assets/week1/algorithm-p3.jpg" alt="proposed algorithm 第 3 页" loading="lazy"><figcaption><b>3/4</b></figcaption></figure>
+          <figure><img src="assets/week1/algorithm-p4.jpg" alt="proposed algorithm 第 4 页" loading="lazy"><figcaption><b>4/4</b></figcaption></figure>
+        </div>
+
+        <h3 id="why-sdpixl">5.2 Stage 1 借鉴 SD-πXL</h3>
+        <div class="tbl-wrap">
+          <table class="tbl">
+            <tbody>
+              <tr><th>文献</th><td><a href="survey.html#p1">#1 SD-πXL</a>（SIGGRAPH Asia 2024）</td></tr>
+              <tr><th>用了什么方法</th><td>用 Gumbel-softmax 把离散颜色选择变成可微的；用 SDXL 的 score distillation 和 ControlNet（边缘、深度）保持语义；FFT 平滑正则</td></tr>
+              <tr><th>在本算法中的作用</th><td>第 2 行文本生成；第 13 行补细节</td></tr>
+              <tr><th>为什么用它</th><td>它是目前唯一直接生成「颜色严格取自给定调色板的低分辨率图像」的生成方法，实物示例里还包括拼豆</td></tr>
+              <tr><th>不足与改进</th><td>只优化熨烫前的图案，没有建模熨烫变形和熔合；不支持留空；没有连通性约束。而且在图像输入的路径上，算法只把它当作补细节的工具，没有用它的联合优化</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Stage 1 的问题与改进：</p>
+        <ol class="list">
+          <li><b>与 proposal 的描述不一致。</b>proposal 写的是「with CIEDE2000-based dithering」（用基于 CIEDE2000 的抖动），算法第 22 行写的是「no dithering」（不抖动）。需要统一。建议保留「不抖动」，理由如上：抖动产生的零散杂色豆熨烫后会晕染、削弱连接。</li>
+          <li><b>图像输入时没有用到 SD-πXL 的联合优化。</b>现在图像路径是「先缩放，再逐个钉位选最近颜色」，两步是分开的。SD-πXL 和 #15 Pixelated Image Abstraction 都说明空间和颜色应该一起优化。可以考虑在第 22 行之后加一步：以缩放结果为初始化，用 SD-πXL 式的优化在调色板内整体微调。</li>
+          <li><b>「缺少细节」（第 12 行）没有判断标准。</b>需要定义，比如放大倍数超过某个值，或者边缘密度低于某个阈值。</li>
+          <li><b>留空只来自背景掩码。</b>前景内部不会产生空钉位，所以减豆完全依赖 Stage 2。</li>
+          <li><b>去背景（第 4 行）没有引用具体方法。</b>可以引用一个现成的抠图或分割模型，例如 CLIPasso 用过的 U2-Net。</li>
+          <li><b>没有考虑熨烫膨胀。</b>如果 Stage 0 测出整体膨胀，可以在这里预先缩小图案或调整线宽，这也是 #35 提出的「预补偿」思路。目前这个反馈要等到 Stage 3 才回来。</li>
+        </ol>
       </section>
 
       <!-- 06 -->
       <section id="proposal-v2" aria-labelledby="pv2-h">
-        <h2 id="pv2-h"><span class="k">06</span> 更新 proposal <span class="en">PixelMelt</span></h2>
-        <p>修改后的 proposal 题为 <b><i>PixelMelt: Optimizing Discrete Bead Layouts for Thermal Fusion</i></b>，正文 1 页，reference 另起一页（21 篇）。</p>
+        <h2 id="pv2-h"><span class="k">06</span> 更新 proposal</h2>
         <div class="tbl-wrap">
           <table class="tbl">
-            <thead><tr><th>#</th><th>Mentor 意见</th><th>怎么改的</th></tr></thead>
+            <thead><tr><th>#</th><th>要求</th><th>状态</th></tr></thead>
             <tbody>
-              <tr><td class="n">6.1</td><td>用 ICCV 模板，而不是模仿 ICCV 模板</td><td>改用官方 ICCV 2025 Author Kit（iccv.sty）重新排版</td></tr>
-              <tr><td class="n">6.2</td><td>用词更 formal，不要用 for instance</td><td>全文改写，去掉口语化表达</td></tr>
-              <tr><td class="n">6.3</td><td>要有 reference；页数不算 reference</td><td>加入 21 篇引用，放在第 2 页</td></tr>
-              <tr><td class="n">6.4</td><td>重点应该是重建拼豆的整个流程：input 为图片的 3-stage pipeline（layout → 晕染与断连 → 熨烫后效果，可选反推 layout）</td><td>正文以 pipeline 为主体：Motivation → Related Work（三类）→ Proposed Pipeline（Stage 0–3）</td></tr>
-              <tr><td class="n">6.5</td><td>Method 不写公式，而是写具体怎么做（比如用户选 50×50 / 100×100 / 200×200，板子比图片大怎么办）</td><td>每个 stage 写成步骤：用什么方法、处理哪种情况；单独写了图片大于和小于板子两种情况</td></tr>
+              <tr><td class="n">6.1</td><td>用 ICCV 模板<br><span class="section-note">Comment：不合规，使用 ICCV 模板，而不是模仿 ICCV 模板</span></td><td><span class="st-pill done">DONE</span></td></tr>
+              <tr><td class="n">6.2</td><td>用词更 formal：不要用 for instance</td><td><span class="st-pill done">DONE</span></td></tr>
+              <tr><td class="n">6.3</td><td>要有 reference，页数限制不需要考虑 reference</td><td><span class="st-pill done">DONE</span></td></tr>
+              <tr><td class="n">6.4</td><td>侧重点不对：重点应该是我们重建拼豆的整个流程，其中 input 为图片，是一个 3 个 stage 的 pipeline：1 我们先考虑大小和颜色，优化出拼豆的 layout；2 可能会因为其材质的特殊，考虑晕染、断连等；3 优化出最后熨烫后的效果（optional：可能可以从熨烫后的效果反推我们的 layout 是否需要调整）</td><td><span class="st-pill done">DONE</span></td></tr>
+              <tr><td class="n">6.5</td><td>method 不是写公式，而是说我们 pipeline 要具体怎么样去做：第一步我们 input 图片，然后用类似 xxx 的模型，优化出 layout，可能 user 可以选择拼的大小，比如 50×50、100×100、200×200（这里可能预见的问题是 user 是否会选择一个大小比 input 图片 pixel 更大？），第二步我们可能……</td><td><span class="st-pill done">DONE</span></td></tr>
             </tbody>
           </table>
         </div>
+        <p>更新后的 proposal：<b><i>PixelMelt: Optimizing Discrete Bead Layouts for Thermal Fusion</i></b></p>
         <div class="grid-figs" style="--min: 260px">
-          <figure><img src="assets/week1/proposal-p1.jpg" alt="PixelMelt proposal 第 1 页" loading="lazy"><figcaption><b>第 1 页</b> Motivation、Related Work、Proposed Pipeline</figcaption></figure>
-          <figure><img src="assets/week1/proposal-p2.jpg" alt="PixelMelt proposal 第 2 页：参考文献" loading="lazy"><figcaption><b>第 2 页</b> References（不计入页数）</figcaption></figure>
+          <figure><img src="assets/week1/proposal-p1.jpg" alt="PixelMelt proposal 第 1 页" loading="lazy"><figcaption><b>1/2</b></figcaption></figure>
+          <figure><img src="assets/week1/proposal-p2.jpg" alt="PixelMelt proposal 第 2 页：References" loading="lazy"><figcaption><b>2/2</b> References</figcaption></figure>
         </div>
-        <p><a class="px-btn" href="assets/week1/proposal.pdf">下载 proposal PDF ↓</a></p>
+        <p><a class="px-btn" href="assets/week1/proposal.pdf">Proposal PDF ↓</a></p>
       </section>
 
       <!-- 07 -->
       <section id="shopping" aria-labelledby="shop-h">
-        <h2 id="shop-h"><span class="k">07</span> 采买清单 <span class="en">shopping list</span></h2>
-        <p>详细清单（品牌、规格、链接、价格）在 Notion 的「采买清单」页面。这里只列类别和用途：</p>
-        <div class="cards" style="--min: 200px">
-          <div class="card-b" style="--c: var(--red)"><h4>豆子</h4><p>只用一个品牌、一种尺寸（5 mm）。先买黑、白、红和 3 种常用色；P8、P9 测颜色要用真实颜色，其余测试可以用单色。</p></div>
-          <div class="card-b" style="--c: var(--orange)"><h4>板子</h4><p>2–3 块 29×29 方形板，可重复使用。测试板布局按 29×29 设计。</p></div>
-          <div class="card-b" style="--c: var(--purple)"><h4>熨烫机</h4><p>熨斗档位固定不变。家用熨斗加热不均，之后可能需要热压机或加热板做更可控的标定。</p></div>
-          <div class="card-b" style="--c: var(--blue)"><h4>熨烫纸</h4><p>固定一种做标定；同时准备几种不同的纸，用于下面的纹理想法。</p></div>
+        <h2 id="shop-h"><span class="k">07</span> 整理基础的采买清单</h2>
+        <p>整理在 Notion page「采买清单」里。</p>
+        <div class="cards" style="--min: 180px">
+          <div class="card-b" style="--c: var(--red)"><h4>1. 豆子</h4></div>
+          <div class="card-b" style="--c: var(--orange)"><h4>2. 板子</h4></div>
+          <div class="card-b" style="--c: var(--purple)"><h4>3. 熨烫机</h4></div>
+          <div class="card-b" style="--c: var(--blue)"><h4>4. 熨烫纸</h4></div>
         </div>
-        <p class="section-note">备忘录里的参考价：Perler 11,000 颗混色（含纸）US$16.99，5 块透明板（含纸）US$5.99，基础小计 US$22.98（税前）。</p>
-
         <div class="callout key">
-          <span class="lbl">一个想法：仿真不同熨烫纸的效果</span>
-          <p>熨烫纸会在豆子表面留下纹理。可以在一块全白和一块全黑的板上分别用每种熨烫纸熨一次，扫描出纹理，最后叠加到 Stage 3 的仿真结果上。这样不需要对纸的物理过程建模，就能预测「换一种纸会是什么样」。</p>
+          <span class="lbl">另外一个 idea</span>
+          <p>我们应该最后 sim 的时候可以 sim 出不同熨烫纸的熨烫效果：先在一个板子上都是白色 / 黑色的豆子上使用这种纸，然后扫描出这个效果，最后叠加在 sim 效果上。</p>
         </div>
       </section>
 
       <!-- 08 -->
       <section id="measure" aria-labelledby="m-h">
-        <h2 id="m-h"><span class="k">08</span> 测量计划 <span class="en">before simulation</span></h2>
-        <p>搭 simulation 之前，先用实物测出熨烫会让豆子发生哪些变化、变化多大。完整的测量清单、测试板布局、记录表和判断标准在 <a href="measurement.html">测量计划页</a>。</p>
+        <h2 id="m-h"><span class="k">08</span> 搭建 sim 之前需要测量的数据</h2>
+        <p>完整内容见 <a href="measurement.html">测量页面</a>。</p>
         <div class="cards" style="--min: 220px">
           <div class="card-b" style="--c: var(--red)"><span class="meta">Q1 · 尺寸</span><h4>一颗豆子熨烫前后各多少 mm？</h4><p>外径、孔径、高度，在每个熨烫时间下各测一次。</p></div>
           <div class="card-b" style="--c: var(--orange)"><span class="meta">Q2 · 粘合</span><h4>两颗豆子熨多久会粘在一起？</h4><p>边相邻、对角相邻、隔一格，分别在 5 s、10 s、15 s… 记录粘上没有。</p></div>
-          <div class="card-b" style="--c: var(--blue)"><span class="meta">Q3 · 闭孔</span><h4>豆子多久变成无孔豆？</h4><p>孤立的豆子，和被 2、3、4 颗豆包围的豆子，闭孔时间可能不同。</p></div>
+          <div class="card-b" style="--c: var(--blue)"><span class="meta">Q3 · 闭孔</span><h4>豆子多久变成无孔豆？</h4><p>孤立的豆子和被 2、3、4 颗豆包围的豆子，闭孔时间可能不同。</p></div>
         </div>
-        <p>设计：所有 10 个测试图案（P1 单颗、P2 边相邻、P3 对角、P4/P5 细颈、P6 实心块、P7 X 形、P8 双色交界、P9 色卡条、P10 隔一格）放在同一块 29×29 板上。只变熨烫时间（预计 5 档），每档 3 块，共 15 块板。</p>
         <div class="callout ok">
-          <span class="lbl">测完要回答的问题 / Go or No-Go</span>
-          <p>如果粘合、闭孔、细颈强度只用「边相邻就粘、对角不粘」这类简单规则就能解释，Stage 2 用图论规则、Stage 3 查表就够了。如果它们明显依赖时间、邻居数或长度，就需要标定真正的熔合模型，这也是项目最有 novelty 的地方。</p>
+          <span class="lbl">Stage 0 还要回答的问题</span>
+          <p>熨烫后的结果能不能用简单规则解释？能的话，Stage 2 用图论规则、Stage 3 用查表就够了；不能的话，就需要标定一个真正的熔合模型，这也是项目最有 novelty 的地方。判断标准见<a href="measurement.html">测量页面</a>下方的 Go / No-Go。</p>
         </div>
       </section>
 
       <!-- 09 -->
       <section id="issues" aria-labelledby="iss-h">
-        <h2 id="iss-h"><span class="k">09</span> 待解决的问题 <span class="en">open issues</span></h2>
-        <div class="tbl-wrap">
-          <table class="tbl">
-            <thead><tr><th>位置</th><th>问题</th><th>打算怎么处理</th></tr></thead>
-            <tbody>
-              <tr><td class="nowrap">Stage 1</td><td>SD-πXL 在拼豆分辨率下是否有效还没验证（Diceplay 报告 Gumbel-softmax 在极低分辨率下失效）</td><td>下周实际运行，和其他方法对比</td></tr>
-              <tr><td class="nowrap">Stage 0</td><td>熨烫方式和熨烫纸是类别变量，不能像时间、温度那样插值</td><td>类别变量每类单独标定</td></tr>
-              <tr><td class="nowrap">Stage 0</td><td>对角能不能粘被简化成二选一，实际可能「有时粘、粘得弱」</td><td>把对角连接也放进 σ，用强度或粘合概率表示</td></tr>
-              <tr><td class="nowrap">Stage 2</td><td>「用最少的桥接豆连起所有块」是 Steiner 树问题（NP-hard）</td><td>用近似算法，例如最短路贪心合并</td></tr>
-              <tr><td class="nowrap">Stage 2 / 3</td><td>两套「像不像」的标准：Stage 2 用 CLIP 识别度，Stage 3 用风格 + SSIM，可能互相矛盾</td><td>识别度作硬约束，外观损失作优化目标</td></tr>
-              <tr><td class="nowrap">循环</td><td>仿真循环和实物循环都不一定收敛，实物每轮要熨 n 份，成本高</td><td>设最大轮数和可接受的缺陷数</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <!-- 10 -->
-      <section id="next" aria-labelledby="next-h">
-        <h2 id="next-h"><span class="k">10</span> 下周计划 <span class="en">next</span></h2>
-        <ul>
-          <li><b>跑 SD-πXL。</b>用同一组输入（照片、卡通、像素画）在 29×29 和 50×50 上对比 SD-πXL、Pixelated Abstraction 和 Bitbead，回答「它是不是目前最好的」。</li>
-          <li><b>采购到货后做预实验板。</b>先找出「刚开始粘」和「孔完全闭合」的大致时间，再定 5 个时间档。</li>
-          <li><b>试做圆环渲染。</b>把 layout 渲染成带孔的圆环，作为 Stage 1 损失的输入。</li>
-        </ul>
+        <h2 id="iss-h"><span class="k">09</span> 跨 Stage 的问题</h2>
+        <ol class="list">
+          <li><b>两套「像不像」的标准。</b>Stage 2 用 CLIP 识别度（recognition ≥ τ），Stage 3 用风格 + SSIM（ℓ_vis）。两者可能给出矛盾的结论：Stage 2 认为可以删的豆子，Stage 3 可能认为删了就不像了。建议统一，或者明确两者的分工：识别度作为硬约束，外观损失作为优化目标。</li>
+          <li><b>Stage 2 第一次运行时没有 θ。</b>需要指定初始熨烫条件。</li>
+          <li><b>熨烫预补偿的位置。</b>整体膨胀这类系统误差，最好在 Stage 1 生成图纸时就处理，而不是等 Stage 3 发现以后再回到 Stage 2。可以加一条 Stage 0 → Stage 1 的连接。</li>
+        </ol>
         <nav class="pager" aria-label="翻页">
           <a class="px-btn" href="index.html">← Overview</a>
-          <a class="px-btn" href="survey.html">Survey 文献库 →</a>
+          <a class="px-btn" href="survey.html">Survey →</a>
         </nav>
       </section>
     </div>
@@ -402,10 +338,9 @@
 </div>
 
 <div class="beads" role="presentation"></div>
-<footer class="wrap wide foot">
-  <p>Bead 项目周汇报 · 第 1 周。备忘录截图与 Bitbead 截图仅用于记录调研过程。</p>
-</footer>
+<footer class="wrap wide foot"></footer>
+<script src="data/survey.js"></script>
+<script>document.getElementById('surveySummary').textContent = (window.SURVEY && window.SURVEY.summary) || '';</script>
 <script src="site.js"></script>
-<script src="bead-demo.js"></script>
 </body>
 </html>

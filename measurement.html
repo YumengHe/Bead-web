@@ -140,11 +140,11 @@ a{color:var(--link);text-underline-offset:3px}
 
 <div class="wrap">
 <header>
-  <div class="eyebrow">Week 1 · TODO 8 · Stage 0 Calibration</div>
+  <div class="eyebrow">Stage 0 · Calibration · todo f</div>
   <h1>拼豆熨烫标定测量</h1>
   <p class="lede">搭建 simulation 之前，需要先用实物测出熨烫会让豆子发生哪些变化、变化多大。这一页列出要测的数据、测试板怎么摆、怎么记录，以及测完以后怎么判断下一步。</p>
   <div class="chips"><span class="chip">单位：mm · s</span><span class="chip">一个品牌 · 一个熨斗档位</span><span class="chip">只变熨烫时间</span></div>
-  <p class="en-sum">English summary: Before building the simulation, we iron small calibration boards at several durations and measure bead size, hole closure, bonding, shrinkage, warping and color change. These numbers calibrate Stage 2 (structure and connectivity) and Stage 3 (ironed-result prediction), and decide whether simple adjacency rules are enough.</p>
+  <p class="en-sum">English summary: Before building the simulation, we iron small calibration boards at several durations and measure bead size, hole closure, bonding, shrinkage, warping and color change. These numbers calibrate Stage 2 (material-aware adjustment) and Stage 3 (ironed-result prediction), and decide whether simple adjacency rules are enough.</p>
 </header>
 
 <section>
@@ -155,8 +155,8 @@ a{color:var(--link);text-underline-offset:3px}
     <div class="arrow">参数 →</div>
     <div class="stages">
       <div class="st"><b>Stage 1 · Layout</b><span>按大小和颜色生成拼豆布局</span></div>
-      <div class="st"><b>Stage 2 · 结构与减豆</b><span>处理断连、连通与强度</span></div>
-      <div class="st"><b>Stage 3 · 熨烫效果</b><span>预测熨烫后的样子，可反推调整 layout</span></div>
+      <div class="st"><b>Stage 2 · 材质调整</b><span>处理晕染和断连</span></div>
+      <div class="st"><b>Stage 3 · 熨后预测</b><span>预测熨烫后的样子，可反推调整 layout</span></div>
     </div>
   </div>
   <div class="tbl"><table>

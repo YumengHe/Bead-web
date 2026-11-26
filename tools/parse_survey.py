@@ -48,10 +48,8 @@ for m in re.finditer(r'^\|\s*(\d+)\s*\|\s*(.+?)\s*\|\s*(.+?)\s*\|\s*(.+?)\s*\|\s
         if p['id'] == int(m[1]): p['venueShort'] = m[4]; p['gist'] = m[6]; p['short'] = m[2]
 cats = {'gen': [1,3,15,16,17,18,19,20,21], 'design': [2,4,6,8,9,10,11,12,13,24,26],
         'process': [5,7,14,27,28,29,30], 'algo': [22,23,25], 'calib': [31,32,33,34,35,36,37,38]}
-dflt={'gen':'1','design':'2','algo':'2','process':'3','calib':'3'}
 for p in papers:
     p['cats'] = [c for c, ids in cats.items() if p['id'] in ids]
-    if not p['stages']: p['stages']=sorted({dflt[c] for c in p['cats']}); p['stageGuess']=True
 summ = re.search(r'\*\*小结 / Summary\*\*\s*\n+(.+)', src)
 out = dict(tools=tools, papers=papers, summary=summ[1].strip() if summ else '')
 print(len(tools), len(papers), [ (p['id'], p['stages'], p['cats']) for p in papers if not p['cats'] or not p.get('gist')], file=sys.stderr)

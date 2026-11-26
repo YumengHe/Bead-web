@@ -185,6 +185,16 @@ figcaption b { color: var(--ink); }
 .grid-figs { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(var(--min, 180px), 1fr)); }
 .grid-figs figure figcaption { font-size: 12px; }
 
+/* comparison row: one horizontal line that scrolls; the first figure (original) stays fixed on the left */
+.cmp-row { display: flex; gap: 14px; overflow-x: auto; padding: 0 0 10px; overscroll-behavior-x: contain; scrollbar-width: thin; }
+.cmp-row figure { flex: 0 0 clamp(130px, 30vw, 190px); }
+.cmp-row figure figcaption { font-size: 12px; }
+.cmp-row figure:first-child { position: sticky; left: 0; z-index: 2; background: var(--bg); padding-right: 10px; margin-right: -4px; box-shadow: 6px 0 6px -4px rgba(0, 0, 0, .25); }
+/* marks where the existing tools start in a comparison row */
+.cmp-sep { flex: 0 0 auto; align-self: stretch; display: flex; align-items: center; padding: 0 4px; border-left: 3px dashed var(--accent-ink); }
+.cmp-sep span { writing-mode: vertical-rl; font-family: var(--pixel); font-size: 14px; color: var(--accent-ink); letter-spacing: .15em; white-space: nowrap; }
+.tbl th.tool-col, .tbl td.tool-col { border-left: 3px dashed var(--accent-ink); }
+
 /* cards grid */
 .cards { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(var(--min, 240px), 1fr)); }
 .card-b { background: var(--surface); border: 2px solid var(--line); box-shadow: var(--shadow); padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; border-top: 6px solid var(--c, var(--line)); }

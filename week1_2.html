@@ -61,7 +61,6 @@
         <li><a href="#proposal-v2"><span class="k">06</span>更新 proposal</a></li>
         <li><a href="#shopping"><span class="k">07</span>采买清单</a></li>
         <li><a href="#measure"><span class="k">08</span>测量数据</a></li>
-        <li><a href="#issues"><span class="k">09</span>跨 Stage 的问题</a></li>
       </ol>
     </details>
 
@@ -369,16 +368,6 @@
           <span class="lbl">Stage 0 还要回答的问题</span>
           <p>熨烫后的结果能不能用简单规则解释？能的话，Stage 2 用图论规则、Stage 3 用查表就够了；不能的话，就需要标定一个真正的熔合模型，这也是项目最有 novelty 的地方。判断标准见<a href="measurement.html">测量页面</a>下方的 Go / No-Go。</p>
         </div>
-      </section>
-
-      <!-- 09 -->
-      <section id="issues" aria-labelledby="iss-h">
-        <h2 id="iss-h"><span class="k">09</span> 跨 Stage 的问题</h2>
-        <ol class="list">
-          <li><b>两套「像不像」的标准。</b>Stage 2 用 CLIP 识别度（recognition ≥ τ），Stage 3 用风格 + SSIM（ℓ_vis）。两者可能给出矛盾的结论：Stage 2 认为可以删的豆子，Stage 3 可能认为删了就不像了。建议统一，或者明确两者的分工：识别度作为硬约束，外观损失作为优化目标。</li>
-          <li><b>Stage 2 第一次运行时没有 θ。</b>需要指定初始熨烫条件。</li>
-          <li><b>熨烫预补偿的位置。</b>整体膨胀这类系统误差，最好在 Stage 1 生成图纸时就处理，而不是等 Stage 3 发现以后再回到 Stage 2。可以加一条 Stage 0 → Stage 1 的连接。</li>
-        </ol>
         <nav class="pager" aria-label="翻页">
           <a class="px-btn" href="index.html">← Overview</a>
           <a class="px-btn" href="week3.html">Week 3 →</a>

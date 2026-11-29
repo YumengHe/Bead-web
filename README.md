@@ -16,7 +16,7 @@
 
 ```
 style.css            全站共用的像素风样式（我的世界羊毛色配色、字体、按钮、拼豆分隔线、周报组件），含亮色 / 暗色
-site.js              主题切换、图片放大、目录高亮
+site.js              主题切换、图片放大
 survey.css / .js     survey 页面专用样式和逻辑
 bead_survey.md       survey 原文（markdown）
 data/survey.js       由 bead_survey.md 生成的文献数据

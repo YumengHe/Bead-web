@@ -1,4 +1,4 @@
-/* Shared page behaviour: theme toggle, image lightbox, contents highlight. */
+/* Shared page behaviour: theme toggle, image lightbox. */
 (function () {
   'use strict';
   var root = document.documentElement;
@@ -27,16 +27,4 @@
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
   }
 
-  // highlight current section in the contents list
-  var links = document.querySelectorAll('.toc a[href^="#"]');
-  if (links.length && 'IntersectionObserver' in window) {
-    var map = {};
-    links.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
-    var obs = new IntersectionObserver(function (es) {
-      es.forEach(function (e) {
-        if (e.isIntersecting) { links.forEach(function (a) { a.classList.remove('on'); }); var a = map[e.target.id]; if (a) a.classList.add('on'); }
-      });
-    }, { rootMargin: '-30% 0px -60% 0px' });
-    Object.keys(map).forEach(function (id) { var s = document.getElementById(id); if (s) obs.observe(s); });
-  }
 })();

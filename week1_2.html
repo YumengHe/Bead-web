@@ -47,62 +47,14 @@
   </header>
 
   <div class="report">
-    <details class="toc" open id="contents">
-      <summary>目录</summary>
-      <ol>
-        <li><a href="#info"><span class="k">01</span>填写 info</a></li>
-        <li><a href="#survey"><span class="k">02</span>Survey</a></li>
-        <li><a href="#proposal-v1"><span class="k">03</span>1 页 proposal</a></li>
-        <li><a href="#web"><span class="k">04</span>整理到 web</a></li>
-        <li><a href="#pipeline"><span class="k">05</span>理清 pipeline</a></li>
-        <li><a href="#proposal-v2"><span class="k">06</span>更新 proposal</a></li>
-        <li><a href="#shopping"><span class="k">07</span>采买清单</a></li>
-        <li><a href="#measure"><span class="k">08</span>测量数据</a></li>
-      </ol>
-    </details>
-
     <div class="content">
 
 
+
       <!-- 01 -->
-      <section id="info" aria-labelledby="info-h">
-        <h2 id="info-h"><span class="k">01</span> 填写 info</h2>
-        <p><span class="st-pill done">DONE</span></p>
-      </section>
-
-      <!-- 02 -->
       <section id="survey" aria-labelledby="survey-h">
-        <h2 id="survey-h"><span class="k">02</span> Survey</h2>
-        <p>每个工作都应该有：</p>
-        <div class="tbl-wrap">
-          <table class="tbl">
-            <tbody>
-              <tr><td class="n">1</td><td>名字</td></tr>
-              <tr><td class="n">2</td><td>链接</td></tr>
-              <tr><td class="n">3</td><td>年份</td></tr>
-              <tr><td class="n">4</td><td>哪个期刊或者公司的产品</td></tr>
-              <tr><td class="n">5</td><td>input 是什么</td></tr>
-              <tr><td class="n">6</td><td>task 是什么</td></tr>
-              <tr><td class="n">7</td><td>我们能参考什么内容，但是哪里和我们不同</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <h3>调研范围</h3>
-        <div class="tbl-wrap">
-          <table class="tbl">
-            <tbody>
-              <tr><td class="n">2.1</td><td>看图片里提及到的所有文章</td></tr>
-              <tr><td class="n">2.2</td><td>了解现在是否有任何关于拼豆的工作</td></tr>
-              <tr><td class="n">2.3</td><td>了解现在是否有图片转换为更小 pixel 的工作</td></tr>
-              <tr><td class="n">2.4</td><td>了解现在 AI 做拼豆图纸有哪些开源或者闭源商业化的工作</td></tr>
-              <tr><td class="n">2.5</td><td><a href="https://cragl.cs.gmu.edu/pixelate/pixelated_image_abstraction-journal.pdf">Pixelated Image Abstraction</a>（survey <a href="survey.html#p15">#15</a>）</td></tr>
-              <tr><td class="n">2.6</td><td><a href="https://igl.ethz.ch/projects/sd-pixl/sd-pixl-generating-low-resolution-quantized-imagery-via-score-distillation-siggraph-asia-2024-binninger-and-sorkine-hornung.pdf">SD-πXL</a>（survey <a href="survey.html#p1">#1</a>）</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <h3>2.1 图片</h3>
+        <h2 id="survey-h"><span class="k">01</span> Survey</h2>
+        <h3>图片</h3>
         <div class="grid-figs" style="--min: 150px">
           <figure><img src="assets/week1_2/memo-1.jpg" alt="拼豆作为一种可计算制造的艺术媒介" loading="lazy"><figcaption><b>1/6</b> 拼豆作为一种可计算制造的艺术媒介</figcaption></figure>
           <figure><img src="assets/week1_2/memo-2.jpg" alt="什么已经有人做过了？" loading="lazy"><figcaption><b>2/6</b> 什么已经有人做过了？</figcaption></figure>
@@ -138,27 +90,11 @@
         <p class="section-note">图片来源：<a href="https://unsplash.com/photos/short-coated-brown-and-white-puppy-eoqnr8ikwFE">unsplash.com/photos/short-coated-brown-and-white-puppy-eoqnr8ikwFE</a></p>
       </section>
 
-      <!-- 03 -->
-      <section id="proposal-v1" aria-labelledby="pv1-h">
-        <h2 id="pv1-h"><span class="k">03</span> 整理所有信息，写 1 页 proposal</h2>
-        <p>要求：英文，不超过一页。</p>
-        <p><span class="st-pill done">DONE</span> 更新后的版本见 <a href="#proposal-v2">06 更新 proposal</a>。</p>
-      </section>
 
-      <!-- 04 -->
-      <section id="web" aria-labelledby="web-h">
-        <h2 id="web-h"><span class="k">04</span> 整理所有信息，放在 web 上</h2>
-        <p>中文。web 里应该包含 proposal 的所有内容，但是应该更全面，有更多的图片可以去展示。</p>
-      </section>
 
-      <!-- 05 -->
+      <!-- 02 -->
       <section id="pipeline" aria-labelledby="pipe-h">
-        <h2 id="pipe-h"><span class="k">05</span> 理清我们的 pipeline</h2>
-        <div class="callout mentor">
-          <span class="lbl">TODO</span>
-          <p><b>5.1 初始 idea：</b>应该是一个 2 stage 的工作，input image → 豆子 → 熨烫后的成果。</p>
-          <p><b>5.2 input image → 豆子：</b>这一步可以基于某一个 prior work，但是要阐明：为什么我们要基于这一个 prior work，他是否是目前这个方向最好的，是否测试过其他的工作，我们有哪些需要修改的（可能我们需要每个 pixel 展示的时候是圆环，尽量和豆子 align）（可能有一些优化需要被修改，因为 pixel 的形状不一样，又或者我们的工作不一样）。</p>        </div>
-
+        <h2 id="pipe-h"><span class="k">02</span> 理清我们的 pipeline</h2>
         <h3>总览</h3>
         <div class="flow" role="list">
           <div class="stage" role="listitem" style="--c: var(--yellow)"><span class="no">STAGE 0</span><span class="nm">熔合模型标定</span><span class="io">离线实验，做一次，之后持续更新</span></div>
@@ -215,7 +151,7 @@
           <figure><img src="assets/week1_2/algorithm-p4.jpg" alt="proposed algorithm 第 4 页" loading="lazy"><figcaption><b>4/4</b></figcaption></figure>
         </div>
 
-        <h3 id="why-sdpixl">5.2 Stage 1 借鉴 SD-πXL</h3>
+        <h3 id="why-sdpixl">Stage 1 借鉴 SD-πXL</h3>
         <div class="tbl-wrap">
           <table class="tbl">
             <tbody>
@@ -238,21 +174,9 @@
         </ol>
       </section>
 
-      <!-- 06 -->
+      <!-- 03 -->
       <section id="proposal-v2" aria-labelledby="pv2-h">
-        <h2 id="pv2-h"><span class="k">06</span> 更新 proposal</h2>
-        <div class="tbl-wrap">
-          <table class="tbl">
-            <thead><tr><th>#</th><th>要求</th><th>状态</th></tr></thead>
-            <tbody>
-              <tr><td class="n">6.1</td><td>用 ICCV 模板<br><span class="section-note">Comment：不合规，使用 ICCV 模板，而不是模仿 ICCV 模板</span></td><td><span class="st-pill done">DONE</span></td></tr>
-              <tr><td class="n">6.2</td><td>用词更 formal：不要用 for instance</td><td><span class="st-pill done">DONE</span></td></tr>
-              <tr><td class="n">6.3</td><td>要有 reference，页数限制不需要考虑 reference</td><td><span class="st-pill done">DONE</span></td></tr>
-              <tr><td class="n">6.4</td><td>侧重点不对：重点应该是我们重建拼豆的整个流程，其中 input 为图片，是一个 3 个 stage 的 pipeline：1 我们先考虑大小和颜色，优化出拼豆的 layout；2 可能会因为其材质的特殊，考虑晕染、断连等；3 优化出最后熨烫后的效果（optional：可能可以从熨烫后的效果反推我们的 layout 是否需要调整）</td><td><span class="st-pill done">DONE</span></td></tr>
-              <tr><td class="n">6.5</td><td>method 不是写公式，而是说我们 pipeline 要具体怎么样去做：第一步我们 input 图片，然后用类似 xxx 的模型，优化出 layout，可能 user 可以选择拼的大小，比如 50×50、100×100、200×200（这里可能预见的问题是 user 是否会选择一个大小比 input 图片 pixel 更大？），第二步我们可能……</td><td><span class="st-pill done">DONE</span></td></tr>
-            </tbody>
-          </table>
-        </div>
+        <h2 id="pv2-h"><span class="k">03</span> 更新 proposal</h2>
         <p>更新后的 proposal：<b><i>PixelMelt: Optimizing Discrete Bead Layouts for Thermal Fusion</i></b></p>
         <div class="grid-figs" style="--min: 260px">
           <figure><img src="assets/week1_2/proposal-p1.jpg" alt="PixelMelt proposal 第 1 页" loading="lazy"><figcaption><b>1/2</b></figcaption></figure>
@@ -261,9 +185,9 @@
         <p><a class="px-btn" href="assets/week1_2/proposal.pdf">Proposal PDF ↓</a></p>
       </section>
 
-      <!-- 07 -->
+      <!-- 04 -->
       <section id="shopping" aria-labelledby="shop-h">
-        <h2 id="shop-h"><span class="k">07</span> 整理基础的采买清单</h2>
+        <h2 id="shop-h"><span class="k">04</span> 整理基础的采买清单</h2>
         <p>整理在 Notion page「采买清单」里。</p>
         <div class="tbl-wrap">
           <table class="tbl">
@@ -333,9 +257,9 @@
         </div>
       </section>
 
-      <!-- 08 -->
+      <!-- 05 -->
       <section id="measure" aria-labelledby="m-h">
-        <h2 id="m-h"><span class="k">08</span> 搭建 sim 之前需要测量的数据</h2>
+        <h2 id="m-h"><span class="k">05</span> 搭建 sim 之前需要测量的数据</h2>
         <p>完整内容见 <a href="measurement.html">测量页面</a>。</p>
         <div class="cards" style="--min: 220px">
           <div class="card-b" style="--c: var(--red)"><span class="meta">Q1 · 尺寸</span><h4>一颗豆子熨烫前后各多少 mm？</h4><p>外径、孔径、高度，在每个熨烫时间下各测一次。</p></div>

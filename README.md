@@ -45,7 +45,6 @@ python3 tools/parse_survey.py
 
 ## 新增一周
 
-1. 复制上一周的页面（如 `week3.html`），新页面命名为 `weekN.html`（跨几周的用 `weekA_B.html`），改标题、导航里的 `aria-current` 和正文。
-2. 在所有页面的导航栏里加上新一周的链接（`index.html`、各 `weekN.html`、`survey.html`、`measurement.html`）。
-3. 在 `index.html` 的「每周进度」里加一张卡片，上一周页面底部的翻页改到新一周。
-4. 这一周的图片和 PDF 放在 `assets/weekN/`（跨周用 `assets/weekA_B/`）。
+1. 复制上一周的页面（如 `week3.html`），新页面命名为 `weekN.html`（跨几周的用 `weekA_B.html`），改标题和正文。
+2. 在 `index.html` 的「每周进度」里加一张卡片，上一周页面底部的翻页改到新一周。顶部导航栏只放 Overview / Pipeline / Survey / 测量，不放每周的链接。
+3. 这一周的图片和 PDF 放在 `assets/weekN/`（跨周用 `assets/weekA_B/`）。

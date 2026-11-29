@@ -7,6 +7,7 @@
 | 文件 | 内容 |
 |---|---|
 | `index.html` | Overview：proposal 标题与 motivation、每周进度、pipeline 总览 |
+| `pipeline.html` | Pipeline（目前空白，待添加） |
 | `week1_2.html` | 第 1–2 周汇报 |
 | `week3.html` | 第 3 周汇报 |
 | `measurement.html` | 熨烫标定测量计划 |

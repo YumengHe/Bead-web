@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Pixelify+Sans:wght@500;600;700&family=VT323&display=swap">
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
 <a class="skip" href="#content">跳转到正文</a>
@@ -73,25 +73,27 @@
               <tr><td class="n">T2</td><td>Beadmachine</td><td><a href="https://github.com/cornelk/beadmachine">github.com/cornelk/beadmachine</a></td><td class="nowrap">开源命令行（Go）</td><td>缩放到指定大小或钉板数；按 CIEDE2000 色差匹配 Hama 色卡；可选模糊、锐化、gamma、对比度、亮度、灰度滤镜，可选半透明珠；输出 PNG 和带用量统计的 HTML 图纸。</td></tr>
               <tr><td class="n">T3</td><td>iron-beads-designer（Bead Pattern Maker）</td><td><a href="https://github.com/hiro-sys/iron-beads-designer">github.com/hiro-sys/iron-beads-designer</a></td><td class="nowrap">开源网页应用（JS）</td><td>在浏览器内处理；Perler（100 色）/ Nano（55 色）色卡，CIE76 最近色匹配；钉板数设置；缩放方式与适配方式；去背景；限制颜色数；手动编辑；可选用 Gemini 按文字生成；导出 PNG。</td></tr>
               <tr><td class="n">T4</td><td>Pixelbead（拼豆大师）</td><td><a href="https://www.pixelbead.art/editor">pixelbead.art</a></td><td class="nowrap">在线网页</td><td>品牌可选 Perler / Artkal S、C、R / MARD（72–291 色）/ COCO 291 / 咪小窝 291 / Hama；宽度 20–200；最大颜色数 6–60；精细处理、自动裁剪、去除简单背景、最少颜色阈值；生成模式（普通拼豆 / 动漫插画 / 像素图复刻 / 照片细节）；颜色统计与禁用；手动上色；导出图纸 PNG / PDF、材料清单 CSV、分享卡片。</td></tr>
-              <tr><td class="n">T6</td><td>Perler Pattern（OpenClaw 技能）</td><td><a href="https://clawhub.ai/tobewin/skills/perler-pattern">clawhub.ai/tobewin/skills/perler-pattern</a></td><td class="nowrap">AI agent 技能（Python 脚本）</td><td>GrabCut 自动去背景并换成指定背景色；Lab 亮度均衡、锐化、提高对比度；median-cut 减色后匹配 hama / artkal / perler / universal 色卡；尺寸档位 29–64；输出交互 HTML、SVG、3D 珠子预览、平铺预览、购买清单。</td></tr>
+              <tr><td class="n">T5</td><td>Perler Pattern（OpenClaw 技能）</td><td><a href="https://clawhub.ai/tobewin/skills/perler-pattern">clawhub.ai/tobewin/skills/perler-pattern</a></td><td class="nowrap">AI agent 技能（Python 脚本）</td><td>GrabCut 自动去背景并换成指定背景色；Lab 亮度均衡、锐化、提高对比度；median-cut 减色后匹配 hama / artkal / perler / universal 色卡；尺寸档位 29–64；输出交互 HTML、SVG、3D 珠子预览、平铺预览、购买清单。</td></tr>
             </tbody>
           </table>
         </div>
 
         <h3 id="running">运行数据</h3>
-        <p>统一设定：长边 58 格。方法 1–5 颜色数量不限、不限品牌；现有 tool（虚线右侧）只统一大小，品牌与其他参数用各 tool 的默认值。运行环境：MacBook Pro（Apple M3 Pro，11 核 CPU，18 GB 内存）。表中每格为“耗时 / 颜色数 / 珠子数”；“≈”表示在线网页从上传到图纸不再变化的大致时间。</p>
+        <p>统一设定：长边 58 格。方法 1–5 颜色数量不限、不限品牌；现有 tool 只统一大小，品牌与其他参数用各 tool 的默认值。运行环境：MacBook Pro（Apple M3 Pro，11 核 CPU，18 GB 内存）。每张图的耗时、颜色数、珠子数写在下方结果的图片下面，这里只列 7 张图的平均值；虚线以下为现有 tool；“≈”表示在线网页从上传到图纸不再变化的大致时间。</p>
         <div class="tbl-wrap">
           <table class="tbl">
-            <thead><tr><th rowspan="2">图片</th><th colspan="5">方法</th><th colspan="5" class="tool-col">现有 tool</th></tr><tr><th>1 Naive</th><th>2 Gerstner 2012</th><th>3 pyxelate</th><th>4 PixelOE</th><th>5 Make Your Own Sprites</th><th class="tool-col">T1 Bitbead</th><th>T2 Beadmachine</th><th>T3 iron-beads-designer</th><th>T4 Pixelbead</th><th>T6 Perler Pattern</th></tr></thead>
+            <thead><tr><th>方法 / 现有 tool</th><th>平均耗时</th><th>平均颜色数</th><th>平均珠子数</th></tr></thead>
             <tbody>
-              <tr><td>Albert_Einstein</td><td class="nowrap">0.50s / 200 色 / 2610 颗</td><td class="nowrap">167.6s / 27 色 / 2610 颗</td><td class="nowrap">22.2s / 22 色 / 2610 颗</td><td class="nowrap">1.3s / 349 色 / 2610 颗</td><td class="nowrap">0.50s / 2080 色 / 2610 颗</td><td class="nowrap tool-col">≈0.80s / 11 色 / 2565 颗</td><td class="nowrap">0.30s / 5 色 / 2610 颗</td><td class="nowrap">0.04s / 7 色 / 2610 颗</td><td class="nowrap">≈6.9s / 11 色 / 2565 颗</td><td class="nowrap">27.7s / 6 色 / 2610 颗</td></tr>
-              <tr><td>Christmas tree</td><td class="nowrap">0.11s / 779 色 / 1727 颗</td><td class="nowrap">21.5s / 5 色 / 1727 颗</td><td class="nowrap">22.0s / 25 色 / 1708 颗</td><td class="nowrap">1.1s / 860 色 / 1727 颗</td><td class="nowrap">0.50s / 949 色 / 1727 颗</td><td class="nowrap tool-col">≈0.67s / 7 色 / 1726 颗</td><td class="nowrap">0.10s / 22 色 / 3016 颗</td><td class="nowrap">0.02s / 20 色 / 1727 颗</td><td class="nowrap">≈4.0s / 6 色 / 1730 颗</td><td class="nowrap">3.9s / 9 色 / 3016 颗</td></tr>
-              <tr><td>black and white</td><td class="nowrap">0.50s / 639 色 / 3364 颗</td><td class="nowrap">201.8s / 25 色 / 3364 颗</td><td class="nowrap">21.5s / 45 色 / 3364 颗</td><td class="nowrap">1.3s / 572 色 / 3364 颗</td><td class="nowrap">0.50s / 1034 色 / 3364 颗</td><td class="nowrap tool-col">≈5.9s / 12 色 / 3364 颗</td><td class="nowrap">0.30s / 7 色 / 3364 颗</td><td class="nowrap">0.04s / 8 色 / 3364 颗</td><td class="nowrap">≈4.0s / 10 色 / 3364 颗</td><td class="nowrap">12.7s / 6 色 / 3364 颗</td></tr>
-              <tr><td>blueberry</td><td class="nowrap">0.17s / 1551 色 / 1622 颗</td><td class="nowrap">109.6s / 60 色 / 1622 颗</td><td class="nowrap">22.0s / 56 色 / 1595 颗</td><td class="nowrap">1.2s / 1579 色 / 1622 颗</td><td class="nowrap">0.50s / 1582 色 / 1622 颗</td><td class="nowrap tool-col">≈4.0s / 24 色 / 1618 颗</td><td class="nowrap">0.20s / 16 色 / 3364 颗</td><td class="nowrap">0.02s / 15 色 / 1609 颗</td><td class="nowrap">≈4.0s / 17 色 / 1628 颗</td><td class="nowrap">3.7s / 5 色 / 3364 颗</td></tr>
-              <tr><td>cat</td><td class="nowrap">0.39s / 1717 色 / 3190 颗</td><td class="nowrap">260.3s / 44 色 / 3190 颗</td><td class="nowrap">22.3s / 57 色 / 3190 颗</td><td class="nowrap">1.1s / 1695 色 / 3190 颗</td><td class="nowrap">0.50s / 2024 色 / 3190 颗</td><td class="nowrap tool-col">≈0.88s / 24 色 / 1638 颗</td><td class="nowrap">0.30s / 19 色 / 3190 颗</td><td class="nowrap">0.05s / 22 色 / 3190 颗</td><td class="nowrap">≈0.75s / 20 色 / 3190 颗</td><td class="nowrap">21.4s / 7 色 / 3190 颗</td></tr>
-              <tr><td>parrot</td><td class="nowrap">0.09s / 1443 色 / 2378 颗</td><td class="nowrap">100.0s / 64 色 / 2378 颗</td><td class="nowrap">20.9s / 59 色 / 2378 颗</td><td class="nowrap">0.80s / 1519 色 / 2378 颗</td><td class="nowrap">0.40s / 1616 色 / 2378 颗</td><td class="nowrap tool-col">≈0.62s / 24 色 / 2337 颗</td><td class="nowrap">0.10s / 32 色 / 2378 颗</td><td class="nowrap">0.01s / 40 色 / 2378 颗</td><td class="nowrap">≈0.86s / 18 色 / 2337 颗</td><td class="nowrap">6.2s / 10 色 / 2378 颗</td></tr>
-              <tr><td>sunflower</td><td class="nowrap">1.1s / 2483 色 / 2726 颗</td><td class="nowrap">602.8s / 64 色 / 2726 颗</td><td class="nowrap">24.2s / 58 色 / 2726 颗</td><td class="nowrap">1.0s / 2600 色 / 2726 颗</td><td class="nowrap">0.50s / 2551 色 / 2726 颗</td><td class="nowrap tool-col">≈2.2s / 24 色 / 2726 颗</td><td class="nowrap">0.70s / 32 色 / 2726 颗</td><td class="nowrap">0.13s / 43 色 / 2726 颗</td><td class="nowrap">≈0.94s / 20 色 / 2726 颗</td><td class="nowrap">110.4s / 7 色 / 2726 颗</td></tr>
-              <tr><td><b>7 张合计</b></td><td class="nowrap"><b>2.9s</b></td><td class="nowrap"><b>1463.6s</b></td><td class="nowrap"><b>155.1s</b></td><td class="nowrap"><b>7.8s</b></td><td class="nowrap"><b>3.4s</b></td><td class="nowrap tool-col"><b>≈15.1s</b></td><td class="nowrap"><b>2.0s</b></td><td class="nowrap"><b>0.31s</b></td><td class="nowrap"><b>≈21.4s</b></td><td class="nowrap"><b>186.0s</b></td></tr>
+              <tr><td>1 Naive</td><td class="nowrap">0.41s</td><td class="nowrap">1259 色</td><td class="nowrap">2517 颗</td></tr>
+              <tr><td>2 Gerstner 2012</td><td class="nowrap">209s</td><td class="nowrap">41 色</td><td class="nowrap">2517 颗</td></tr>
+              <tr><td>3 pyxelate</td><td class="nowrap">22.2s</td><td class="nowrap">46 色</td><td class="nowrap">2510 颗</td></tr>
+              <tr><td>4 PixelOE</td><td class="nowrap">1.1s</td><td class="nowrap">1311 色</td><td class="nowrap">2517 颗</td></tr>
+              <tr><td>5 Make Your Own Sprites</td><td class="nowrap">0.49s</td><td class="nowrap">1691 色</td><td class="nowrap">2517 颗</td></tr>
+              <tr class="tool-row"><td>T1 Bitbead</td><td class="nowrap">≈2.2s</td><td class="nowrap">18 色</td><td class="nowrap">2282 颗</td></tr>
+              <tr><td>T2 Beadmachine</td><td class="nowrap">0.29s</td><td class="nowrap">19 色</td><td class="nowrap">2950 颗</td></tr>
+              <tr><td>T3 iron-beads-designer</td><td class="nowrap">0.04s</td><td class="nowrap">22 色</td><td class="nowrap">2515 颗</td></tr>
+              <tr><td>T4 Pixelbead</td><td class="nowrap">≈3.1s</td><td class="nowrap">15 色</td><td class="nowrap">2506 颗</td></tr>
+              <tr><td>T5 Perler Pattern</td><td class="nowrap">26.6s</td><td class="nowrap">7 色</td><td class="nowrap">2950 颗</td></tr>
             </tbody>
           </table>
         </div>
@@ -112,7 +114,7 @@
           <figure><img src="assets/week3/Albert_Einstein/tool_02_beadmachine.png" alt="Albert_Einstein：T2 Beadmachine" loading="lazy"><figcaption><b>T2 Beadmachine</b><br>Hama · 45×58<br>5 色 · 2610 颗 · 0.30s</figcaption></figure>
           <figure><img src="assets/week3/Albert_Einstein/tool_03_iron_beads.png" alt="Albert_Einstein：T3 iron-beads-designer" loading="lazy"><figcaption><b>T3 iron-beads-designer</b><br>Perler · 45×58<br>7 色 · 2610 颗 · 0.04s</figcaption></figure>
           <figure><img src="assets/week3/Albert_Einstein/tool_04_pixelbead.png" alt="Albert_Einstein：T4 Pixelbead" loading="lazy"><figcaption><b>T4 Pixelbead</b><br>MARD · 45×57<br>11 色 · 2565 颗 · ≈6.9s</figcaption></figure>
-          <figure><img src="assets/week3/Albert_Einstein/tool_06_perler_pattern.png" alt="Albert_Einstein：T6 Perler Pattern" loading="lazy"><figcaption><b>T6 Perler Pattern</b><br>Hama · 45×58<br>6 色 · 2610 颗 · 27.7s</figcaption></figure>
+          <figure><img src="assets/week3/Albert_Einstein/tool_05_perler_pattern.png" alt="Albert_Einstein：T5 Perler Pattern" loading="lazy"><figcaption><b>T5 Perler Pattern</b><br>Hama · 45×58<br>6 色 · 2610 颗 · 27.7s</figcaption></figure>
         </div>
 
         <h4>Christmas tree</h4>
@@ -128,7 +130,7 @@
           <figure><img src="assets/week3/Christmas_tree/tool_02_beadmachine.png" alt="Christmas tree：T2 Beadmachine" loading="lazy"><figcaption><b>T2 Beadmachine</b><br>Hama · 52×58<br>22 色 · 3016 颗 · 0.10s</figcaption></figure>
           <figure><img src="assets/week3/Christmas_tree/tool_03_iron_beads.png" alt="Christmas tree：T3 iron-beads-designer" loading="lazy"><figcaption><b>T3 iron-beads-designer</b><br>Perler · 52×58<br>20 色 · 1727 颗 · 0.02s</figcaption></figure>
           <figure><img src="assets/week3/Christmas_tree/tool_04_pixelbead.png" alt="Christmas tree：T4 Pixelbead" loading="lazy"><figcaption><b>T4 Pixelbead</b><br>MARD · 52×58<br>6 色 · 1730 颗 · ≈4.0s</figcaption></figure>
-          <figure><img src="assets/week3/Christmas_tree/tool_06_perler_pattern.png" alt="Christmas tree：T6 Perler Pattern" loading="lazy"><figcaption><b>T6 Perler Pattern</b><br>Hama · 52×58<br>9 色 · 3016 颗 · 3.9s</figcaption></figure>
+          <figure><img src="assets/week3/Christmas_tree/tool_05_perler_pattern.png" alt="Christmas tree：T5 Perler Pattern" loading="lazy"><figcaption><b>T5 Perler Pattern</b><br>Hama · 52×58<br>9 色 · 3016 颗 · 3.9s</figcaption></figure>
         </div>
 
         <h4>black and white</h4>
@@ -144,7 +146,7 @@
           <figure><img src="assets/week3/black_and_white/tool_02_beadmachine.png" alt="black and white：T2 Beadmachine" loading="lazy"><figcaption><b>T2 Beadmachine</b><br>Hama · 58×58<br>7 色 · 3364 颗 · 0.30s</figcaption></figure>
           <figure><img src="assets/week3/black_and_white/tool_03_iron_beads.png" alt="black and white：T3 iron-beads-designer" loading="lazy"><figcaption><b>T3 iron-beads-designer</b><br>Perler · 58×58<br>8 色 · 3364 颗 · 0.04s</figcaption></figure>
           <figure><img src="assets/week3/black_and_white/tool_04_pixelbead.png" alt="black and white：T4 Pixelbead" loading="lazy"><figcaption><b>T4 Pixelbead</b><br>MARD · 58×58<br>10 色 · 3364 颗 · ≈4.0s</figcaption></figure>
-          <figure><img src="assets/week3/black_and_white/tool_06_perler_pattern.png" alt="black and white：T6 Perler Pattern" loading="lazy"><figcaption><b>T6 Perler Pattern</b><br>Hama · 58×58<br>6 色 · 3364 颗 · 12.7s</figcaption></figure>
+          <figure><img src="assets/week3/black_and_white/tool_05_perler_pattern.png" alt="black and white：T5 Perler Pattern" loading="lazy"><figcaption><b>T5 Perler Pattern</b><br>Hama · 58×58<br>6 色 · 3364 颗 · 12.7s</figcaption></figure>
         </div>
 
         <h4>blueberry</h4>
@@ -160,7 +162,7 @@
           <figure><img src="assets/week3/blueberry/tool_02_beadmachine.png" alt="blueberry：T2 Beadmachine" loading="lazy"><figcaption><b>T2 Beadmachine</b><br>Hama · 58×58<br>16 色 · 3364 颗 · 0.20s</figcaption></figure>
           <figure><img src="assets/week3/blueberry/tool_03_iron_beads.png" alt="blueberry：T3 iron-beads-designer" loading="lazy"><figcaption><b>T3 iron-beads-designer</b><br>Perler · 58×58<br>15 色 · 1609 颗 · 0.02s</figcaption></figure>
           <figure><img src="assets/week3/blueberry/tool_04_pixelbead.png" alt="blueberry：T4 Pixelbead" loading="lazy"><figcaption><b>T4 Pixelbead</b><br>MARD · 58×58<br>17 色 · 1628 颗 · ≈4.0s</figcaption></figure>
-          <figure><img src="assets/week3/blueberry/tool_06_perler_pattern.png" alt="blueberry：T6 Perler Pattern" loading="lazy"><figcaption><b>T6 Perler Pattern</b><br>Hama · 58×58<br>5 色 · 3364 颗 · 3.7s</figcaption></figure>
+          <figure><img src="assets/week3/blueberry/tool_05_perler_pattern.png" alt="blueberry：T5 Perler Pattern" loading="lazy"><figcaption><b>T5 Perler Pattern</b><br>Hama · 58×58<br>5 色 · 3364 颗 · 3.7s</figcaption></figure>
         </div>
 
         <h4>cat</h4>
@@ -176,7 +178,7 @@
           <figure><img src="assets/week3/cat/tool_02_beadmachine.png" alt="cat：T2 Beadmachine" loading="lazy"><figcaption><b>T2 Beadmachine</b><br>Hama · 55×58<br>19 色 · 3190 颗 · 0.30s</figcaption></figure>
           <figure><img src="assets/week3/cat/tool_03_iron_beads.png" alt="cat：T3 iron-beads-designer" loading="lazy"><figcaption><b>T3 iron-beads-designer</b><br>Perler · 55×58<br>22 色 · 3190 颗 · 0.05s</figcaption></figure>
           <figure><img src="assets/week3/cat/tool_04_pixelbead.png" alt="cat：T4 Pixelbead" loading="lazy"><figcaption><b>T4 Pixelbead</b><br>MARD · 55×58<br>20 色 · 3190 颗 · ≈0.75s</figcaption></figure>
-          <figure><img src="assets/week3/cat/tool_06_perler_pattern.png" alt="cat：T6 Perler Pattern" loading="lazy"><figcaption><b>T6 Perler Pattern</b><br>Hama · 55×58<br>7 色 · 3190 颗 · 21.4s</figcaption></figure>
+          <figure><img src="assets/week3/cat/tool_05_perler_pattern.png" alt="cat：T5 Perler Pattern" loading="lazy"><figcaption><b>T5 Perler Pattern</b><br>Hama · 55×58<br>7 色 · 3190 颗 · 21.4s</figcaption></figure>
         </div>
 
         <h4>parrot</h4>
@@ -192,7 +194,7 @@
           <figure><img src="assets/week3/parrot/tool_02_beadmachine.png" alt="parrot：T2 Beadmachine" loading="lazy"><figcaption><b>T2 Beadmachine</b><br>Hama · 41×58<br>32 色 · 2378 颗 · 0.10s</figcaption></figure>
           <figure><img src="assets/week3/parrot/tool_03_iron_beads.png" alt="parrot：T3 iron-beads-designer" loading="lazy"><figcaption><b>T3 iron-beads-designer</b><br>Perler · 41×58<br>40 色 · 2378 颗 · 0.01s</figcaption></figure>
           <figure><img src="assets/week3/parrot/tool_04_pixelbead.png" alt="parrot：T4 Pixelbead" loading="lazy"><figcaption><b>T4 Pixelbead</b><br>MARD · 41×57<br>18 色 · 2337 颗 · ≈0.86s</figcaption></figure>
-          <figure><img src="assets/week3/parrot/tool_06_perler_pattern.png" alt="parrot：T6 Perler Pattern" loading="lazy"><figcaption><b>T6 Perler Pattern</b><br>Hama · 41×58<br>10 色 · 2378 颗 · 6.2s</figcaption></figure>
+          <figure><img src="assets/week3/parrot/tool_05_perler_pattern.png" alt="parrot：T5 Perler Pattern" loading="lazy"><figcaption><b>T5 Perler Pattern</b><br>Hama · 41×58<br>10 色 · 2378 颗 · 6.2s</figcaption></figure>
         </div>
 
         <h4>sunflower</h4>
@@ -208,7 +210,7 @@
           <figure><img src="assets/week3/sunflower/tool_02_beadmachine.png" alt="sunflower：T2 Beadmachine" loading="lazy"><figcaption><b>T2 Beadmachine</b><br>Hama · 47×58<br>32 色 · 2726 颗 · 0.70s</figcaption></figure>
           <figure><img src="assets/week3/sunflower/tool_03_iron_beads.png" alt="sunflower：T3 iron-beads-designer" loading="lazy"><figcaption><b>T3 iron-beads-designer</b><br>Perler · 47×58<br>43 色 · 2726 颗 · 0.13s</figcaption></figure>
           <figure><img src="assets/week3/sunflower/tool_04_pixelbead.png" alt="sunflower：T4 Pixelbead" loading="lazy"><figcaption><b>T4 Pixelbead</b><br>MARD · 47×58<br>20 色 · 2726 颗 · ≈0.94s</figcaption></figure>
-          <figure><img src="assets/week3/sunflower/tool_06_perler_pattern.png" alt="sunflower：T6 Perler Pattern" loading="lazy"><figcaption><b>T6 Perler Pattern</b><br>Hama · 47×58<br>7 色 · 2726 颗 · 110.4s</figcaption></figure>
+          <figure><img src="assets/week3/sunflower/tool_05_perler_pattern.png" alt="sunflower：T5 Perler Pattern" loading="lazy"><figcaption><b>T5 Perler Pattern</b><br>Hama · 47×58<br>7 色 · 2726 颗 · 110.4s</figcaption></figure>
         </div>
 
         <nav class="pager" aria-label="翻页">

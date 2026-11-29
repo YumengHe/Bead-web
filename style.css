@@ -191,7 +191,7 @@ figcaption b { color: var(--ink); }
 @media (max-width: 520px) {
   .cmp-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-.tbl th.tool-col, .tbl td.tool-col { border-left: 3px dashed var(--accent-ink); }
+.tbl tr.tool-row > td { border-top: 3px dashed var(--accent-ink); }
 
 /* cards grid */
 .cards { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(var(--min, 240px), 1fr)); }

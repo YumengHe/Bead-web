@@ -1,4 +1,4 @@
-/* Shared page behaviour: theme toggle, image lightbox. */
+/* Shared page behaviour: theme toggle, image lightbox, external links in a new tab. */
 (function () {
   'use strict';
   var root = document.documentElement;
@@ -27,4 +27,12 @@
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
   }
 
+  // external links always open in a new tab (also catches links rendered later)
+  function extLinks(root) {
+    (root || document).querySelectorAll('a[href^="http"]').forEach(function (a) {
+      if (a.host !== location.host) { a.target = '_blank'; a.rel = 'noopener'; }
+    });
+  }
+  extLinks();
+  if ('MutationObserver' in window) new MutationObserver(function () { extLinks(); }).observe(document.body, { childList: true, subtree: true });
 })();

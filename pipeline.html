@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Pixelify+Sans:wght@500;600;700&family=VT323&display=swap">
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
 <a class="skip" href="#content">跳转到正文</a>
@@ -38,9 +38,330 @@
 <div class="wrap wide" id="content">
   <header class="masthead">
     <h1>Pipeline</h1>
+    <p class="lede">一个共享状态，加上一条单向链和若干带上限的局部循环（↻）：先用少量实验得到一个能用的熔合模型；把图片变成初始图纸；在仿真里同时调颜色、排布、结构和熨烫参数；再真的熨出来，用实物结果更新模型和图纸。全局只有一个回路，就是实物轮次：每完成一轮，记为一个新版本 r，整条链重新跑一遍。</p>
+    <p class="en-sum">One shared state, a one-way chain with bounded local loops, and a single global loop: the physical ironing round, run as a new versioned pass.</p>
   </header>
 
   <main class="content">
+
+    <section aria-label="总览">
+      <div class="figwrap">
+        <svg viewBox="0 0 960 400" role="img" aria-labelledby="figTitle" font-family="Noto Sans SC, system-ui, sans-serif">
+          <title id="figTitle">Pipeline 总览：0 冷启动标定写入共享状态；输入经 1 图纸初始化、2 联合优化（局部循环）得到候选，交给 3 实物轮次；3 更新共享状态并把缺陷交回 2、把膨胀补偿交回 1。</title>
+          <defs>
+            <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0,0 L10,5 L0,10 z" fill="var(--ink)"/>
+            </marker>
+            <marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0,0 L10,5 L0,10 z" fill="var(--blue)"/>
+            </marker>
+          </defs>
+
+          <!-- round frame -->
+          <rect x="190" y="18" width="756" height="370" fill="none" stroke="var(--blue)" stroke-width="2" stroke-dasharray="8 6"/>
+          <text x="204" y="376" font-size="14" fill="var(--blue)" font-weight="700">第 r 轮 / Round r</text>
+
+          <!-- input -->
+          <rect x="16" y="110" width="150" height="76" fill="var(--bg)" stroke="var(--line)" stroke-width="2"/>
+          <text x="91" y="140" font-size="14" text-anchor="middle" fill="var(--ink)" font-weight="700">输入</text>
+          <text x="91" y="164" font-size="12" text-anchor="middle" fill="var(--muted)">图片 · 板子尺寸 · 调色板</text>
+
+          <!-- 1 -->
+          <rect x="214" y="104" width="160" height="88" fill="var(--surface)" stroke="var(--line)" stroke-width="2"/>
+          <rect x="214" y="104" width="160" height="7" fill="var(--red)"/>
+          <text x="294" y="138" font-size="15" text-anchor="middle" fill="var(--ink)" font-weight="700">1 图纸初始化</text>
+          <text x="294" y="162" font-size="12" text-anchor="middle" fill="var(--muted)">只给初值 x₀ · 分块</text>
+
+          <!-- 2 -->
+          <rect x="430" y="104" width="190" height="88" fill="var(--surface)" stroke="var(--line)" stroke-width="2"/>
+          <rect x="430" y="104" width="190" height="7" fill="var(--green)"/>
+          <text x="525" y="138" font-size="15" text-anchor="middle" fill="var(--ink)" font-weight="700">2 联合优化</text>
+          <text x="525" y="162" font-size="12" text-anchor="middle" fill="var(--muted)">颜色 · 排布 · 结构 · θ</text>
+          <!-- local loop -->
+          <path d="M490,104 C490,62 560,62 560,104" fill="none" stroke="var(--green)" stroke-width="2.5" marker-end="url(#ah)"/>
+          <text x="525" y="60" font-size="12" text-anchor="middle" fill="var(--green)" font-weight="700">↻ 局部循环 ≤ K_max 轮</text>
+
+          <!-- 3 -->
+          <rect x="716" y="104" width="210" height="88" fill="var(--surface)" stroke="var(--line)" stroke-width="2"/>
+          <rect x="716" y="104" width="210" height="7" fill="var(--blue)"/>
+          <text x="821" y="138" font-size="15" text-anchor="middle" fill="var(--ink)" font-weight="700">3 实物轮次</text>
+          <text x="821" y="162" font-size="12" text-anchor="middle" fill="var(--muted)">熨 n 份 · 配准 · 测量</text>
+
+          <!-- forward arrows -->
+          <line x1="166" y1="148" x2="210" y2="148" stroke="var(--ink)" stroke-width="2" marker-end="url(#ah)"/>
+          <line x1="374" y1="148" x2="426" y2="148" stroke="var(--ink)" stroke-width="2" marker-end="url(#ah)"/>
+          <line x1="620" y1="148" x2="712" y2="148" stroke="var(--ink)" stroke-width="2" marker-end="url(#ah)"/>
+          <text x="666" y="140" font-size="12" text-anchor="middle" fill="var(--muted)">x_r, θ_r, Î_r</text>
+
+          <!-- shared state -->
+          <rect x="390" y="268" width="270" height="64" fill="var(--bg)" stroke="var(--line)" stroke-width="2"/>
+          <text x="525" y="294" font-size="14" text-anchor="middle" fill="var(--ink)" font-weight="700">共享状态 / Shared State</text>
+          <text x="525" y="317" font-size="13" text-anchor="middle" fill="var(--ink)">𝓕_r · s_r · 𝒩_r · δ_r · D_r</text>
+          <line x1="525" y1="268" x2="525" y2="196" stroke="var(--ink)" stroke-width="2" marker-end="url(#ah)"/>
+          <text x="533" y="236" font-size="12" fill="var(--muted)">读</text>
+
+          <!-- 3 -> state (update) -->
+          <path d="M821,192 L821,300 L664,300" fill="none" stroke="var(--blue)" stroke-width="2.5" marker-end="url(#ahb)"/>
+          <text x="829" y="250" font-size="12" fill="var(--blue)" font-weight="700">更新 → r+1</text>
+          <text x="829" y="268" font-size="12" fill="var(--blue)">𝓕、s、𝒩、δ、D</text>
+
+          <!-- 3 -> 1 (expansion compensation) -->
+          <path d="M870,104 L870,40 L294,40 L294,100" fill="none" stroke="var(--blue)" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#ahb)"/>
+          <text x="700" y="34" font-size="12" text-anchor="middle" fill="var(--blue)">膨胀补偿（下一轮）</text>
+
+          <!-- 0 -->
+          <rect x="16" y="268" width="230" height="64" fill="var(--surface)" stroke="var(--line)" stroke-width="2"/>
+          <rect x="16" y="268" width="230" height="7" fill="var(--yellow)"/>
+          <text x="131" y="298" font-size="15" text-anchor="middle" fill="var(--ink)" font-weight="700">0 冷启动标定</text>
+          <text x="131" y="320" font-size="12" text-anchor="middle" fill="var(--muted)">只做一次 · 𝓕₀, s₀, 𝒩₀, δ₀</text>
+          <line x1="246" y1="300" x2="386" y2="300" stroke="var(--ink)" stroke-width="2" marker-end="url(#ah)"/>
+
+          <text x="600" y="376" font-size="12" text-anchor="middle" fill="var(--muted)">每轮实物数据冻结，按 r 编号；后面的步骤只读不改</text>
+        </svg>
+      </div>
+
+      <nav class="steps" aria-label="步骤">
+        <a class="s" href="#s0" style="--c: var(--yellow)"><span class="no">0</span>冷启动标定</a><span class="ar">▶</span>
+        <a class="s" href="#s1" style="--c: var(--red)"><span class="no">1</span>图纸初始化</a><span class="ar">▶</span>
+        <a class="s" href="#s2" style="--c: var(--green)"><span class="no">2</span>联合优化<span class="redo-mark" aria-label="局部循环">↻</span></a><span class="ar">▶</span>
+        <a class="s" href="#s3" style="--c: var(--blue)"><span class="no">3</span>实物轮次<span class="redo-mark global" aria-label="全局回路">↺</span></a>
+      </nav>
+
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <tr><th>步骤</th><th>性质</th><th>循环</th></tr>
+          <tr><td class="nowrap"><a href="#s0">0 冷启动标定</a></td><td>实物实验，只做一次</td><td>—</td></tr>
+          <tr><td class="nowrap"><a href="#s1">1 图纸初始化</a></td><td>纯计算，只给初值</td><td>—</td></tr>
+          <tr><td class="nowrap"><a href="#s2">2 联合优化</a></td><td>纯计算</td><td>↻ 局部循环</td></tr>
+          <tr><td class="nowrap"><a href="#s3">3 实物轮次</a></td><td>实物实验 + 计算</td><td>↺ 全局回路，每轮一个新版本</td></tr>
+        </table>
+      </div>
+      <p class="section-note">标 <span class="tbd">待定</span> 的地方还没有决定，没有写具体数值；汇总见 <a href="#open">待定</a>。</p>
+    </section>
+
+    <section id="state">
+      <h2>共享状态 <span class="en">Shared State</span></h2>
+      <p>所有步骤都读写同一份状态。第 r 轮的状态包括：</p>
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <tr><th>符号</th><th>含义</th><th>谁写</th><th>谁读</th></tr>
+          <tr><td class="nowrap">x</td><td>图纸：每个钉位的颜色 ∈ 调色板 P，或空 ⌀</td><td>1（初值）、2</td><td>2、3</td></tr>
+          <tr><td class="nowrap">θ</td><td>熨烫参数：时间、温度、压力、熨烫方式、熨烫纸</td><td>2</td><td>2、3</td></tr>
+          <tr><td class="nowrap">𝓕_r</td><td>熔合模型：给定 x 和 θ，预测膨胀、孔洞闭合、颈部生长、颜色变化和晕染</td><td>0、3</td><td>2</td></tr>
+          <tr><td class="nowrap">s_r(θ, κ)</td><td>连接强度：在条件 θ 下、局部排布为 κ 时</td><td>0、3</td><td>2</td></tr>
+          <tr><td class="nowrap">𝒩_r</td><td>邻接规则：4 邻接或 8 邻接（或对角连接的粘合概率）</td><td>0、3</td><td>2</td></tr>
+          <tr><td class="nowrap">δ_r</td><td>熨烫噪声：同一张图纸、同一个 θ，熨 n 份之间的差异</td><td>0、3</td><td>2、3</td></tr>
+          <tr><td class="nowrap">D_r</td><td>系统性缺陷：在 n 份实物中反复出现、超出 δ 的位置</td><td>3</td><td>2</td></tr>
+        </table>
+      </div>
+    </section>
+
+    <section id="conventions">
+      <h2>约定 <span class="en">Conventions</span></h2>
+      <p>以下规则适用于所有步骤。</p>
+      <dl class="io" style="--c: var(--purple)">
+        <dt>噪声单位</dt>
+        <dd>δ_r 是所有阈值的单位，包括缺陷判定、“改动是否保留”和“预测是否准”，不用随手设定的常数。δ 按量分别给出：几何（像素或 mm）、颜色（CIEDE2000）、强度（N）。</dd>
+        <dt>参数来源</dt>
+        <dd>𝓕 和 s 的每个参数都记录 value、unit、σ（不确定性）和 source。source 取以下之一：<span class="src">calib</span> 冷启动标定测得；<span class="src">round_r</span> 第 r 轮实物更新得到；<span class="src">literature</span> 取自文献，例如 #27 的烧结模型、#30 的饱和阈值；<span class="src">default</span> 没有数据时的默认值。</dd>
+        <dt>Gates</dt>
+        <dd>一张图纸只有同时满足以下条件，才算合格：连通（在 𝒩_r 下只有一个连通分量）；可识别（识别度 ≥ τ）；承载力（c_hang ≥ P_hang，c_handle ≥ P_handle）。</dd>
+        <dt>Undetermined</dt>
+        <dd>当 θ 或局部排布 κ 落在已标定范围之外时，𝓕 不硬给预测，而是标出这一项和原因。这些点作为下一轮实验的候选。</dd>
+        <dt>局部循环 ↻</dt>
+        <dd>每个局部循环都写明：一次修改的范围；接受标准（目标的改进超过 δ 才保留，否则回退）；上限。一轮 = 把所有分块遍历一次，每个分块试一次修改。上限包括：
+          <ul>
+            <li>连续 K 轮没有被接受的修改，就停止；</li>
+            <li>总轮数最多 K_max 轮；</li>
+            <li>修改区域最多扩大 2 级：当前分块 → 加一圈相邻分块 → 再加一圈。扩到第 2 级仍改不动，就标 undetermined，不再扩大。</li>
+          </ul>
+          <span class="tbd init">初值</span> K = 2，K_max = 30，区域最多扩大 2 级。待用 week3 的 7 张测试图验证：画出每一轮被接受的修改数，看曲线在哪里变平。</dd>
+        <dt>数据冻结</dt>
+        <dd>每一轮实物实验的照片、配准结果和力学测量一旦记录就冻结，并按 r 编号。后面的步骤只读不改。</dd>
+      </dl>
+    </section>
+
+    <section id="s0" class="step-sec">
+      <h2><span class="no">0</span>冷启动标定 <span class="en">Cold-start Calibration</span></h2>
+      <p>目标：得到一个<b>够用</b>的初始 𝓕_0，让第 1 轮的仿真有意义。这一步不追求覆盖所有条件，没测到的范围标 undetermined，留给后续实物轮次补。</p>
+      <p><b>够用</b>指同时满足以下四条：</p>
+      <ol class="list">
+        <li><b>覆盖</b>：至少在一个熨烫条件下（第 1 轮要用的条件 θ_0），第 2 步要用的每个量都有实测值，不靠默认值：熨后颜色、外径、孔径、颈部宽度、晕染宽度、边相邻 / 对角 / 隔一格的粘合概率、连接强度、整体收缩、翘曲。</li>
+        <li><b>噪声</b>：上面每个量都有重复样品，算得出 δ_0。<span class="tbd">待定</span> 重复数 n_0</li>
+        <li><b>验证</b>：在没参与拟合的验证图案（L 形拐角、T 形交叉）上，𝓕_0 的预测和实测之差不超过 δ_0。超过的子模型标 undetermined，作为第 1 轮实物实验的重点。</li>
+        <li><b>Go / No-Go</b>：已经能判断熨烫结果能不能用简单规则解释，从而决定第 2 步用固定邻接规则，还是用标定的 𝓕 和 s。</li>
+      </ol>
+      <dl class="io" style="--c: var(--yellow)">
+        <dt>Input</dt>
+        <dd><ul>
+          <li>熨烫条件集合 Θ_0：一组初始条件：时间、压力、温度 <span class="tbd">待定</span> 取值范围和水平数</li>
+          <li>标准测试板：实心块、细颈、对角接触、隔一格空隙、双色边界；单色测试只用白或黑</li>
+          <li>色卡：常用 Perler 色卡或 Hama 色表（<code>week3/color research/</code>）</li>
+        </ul></dd>
+        <dt>Does</dt>
+        <dd><ol>
+          <li><b>颜色测试</b>
+            <ol>
+              <li>单色：每种颜色熨烫前后各拍一张，和色卡对照，测颜色变化。</li>
+              <li>多色：测多种颜色相邻时的变化。</li>
+              <li>邻居排布：同一组颜色在不同排布下，晕染有什么差别。</li>
+            </ol></li>
+          <li><b>结构测试</b>
+            <ol>
+              <li>拍照时旁边放色卡，用 homography 把照片对齐到钉位网格（pixel web），使每颗豆子对应到确定的格子。</li>
+              <li>改变熨烫时间、压力、温度和相邻排布，测膨胀、孔洞闭合、颈部宽度和对角是否粘合。</li>
+            </ol></li>
+          <li><b>物理测试</b>
+            <ol>
+              <li>用结构测试熨出的样品挂砝码，测每种结构的连接强度。</li>
+              <li>在样品的不同位置挂，归纳断裂点。</li>
+            </ol></li>
+          <li><b>重复</b>：每个条件熨 n_0 份，由份与份之间的差异得到 δ_0。<span class="tbd">待定</span> n_0</li>
+          <li><b>拟合</b>：用上面的数据拟合 𝓕_0、s_0 和 𝒩_0，每个参数写明 source。方法借鉴：
+            <ol>
+              <li>#5 Computational Thermoforming：标定件 + 色卡 + homography；少参数网格搜索；留出验证；</li>
+              <li>#27 Bellehumeur 2004：颈部生长的烧结模型；</li>
+              <li>#30 Abbott 2018：颈部宽度 ÷ 豆子直径 → 强度，有饱和阈值；</li>
+              <li>#28：邻居约束会让颈部生长变慢，所以要对局部排布 κ 做修正。</li>
+            </ol></li>
+          <li><b>范围记录</b>：记下 Θ_0 实际覆盖了哪些条件，范围之外一律标 undetermined。</li>
+        </ol></dd>
+        <dt>Output</dt>
+        <dd><ul>
+          <li>𝓕_0、s_0、𝒩_0、δ_0，以及每个参数的 source</li>
+          <li>已标定范围 Θ_0</li>
+          <li>冻结的原始照片和测量数据（round 0）</li>
+        </ul></dd>
+      </dl>
+    </section>
+
+    <section id="s1" class="step-sec">
+      <h2><span class="no">1</span>图纸初始化 <span class="en">Layout Initialization</span></h2>
+      <p>目标：把输入变成初始图纸 x_0。这一步<b>只负责给初值</b>，颜色和排布的联合优化放到第 2 步，和结构一起做。</p>
+      <dl class="io" style="--c: var(--red)">
+        <dt>Input</dt>
+        <dd><ul>
+          <li>图片 I</li>
+          <li>板子尺寸 W×H</li>
+          <li>调色板 P：先以 Perler 为主</li>
+          <li>上一轮的膨胀补偿（来自 <a href="#s3">3 实物轮次</a>，第 1 轮没有）</li>
+        </ul></dd>
+        <dt>Does</dt>
+        <dd><ol>
+          <li><b>去背景</b>：得到前景掩码 M，背景处的钉位留空。<span class="tbd">待定</span> 用哪个分割模型</li>
+          <li><b>图比板子大</b>：downscale。线稿和卡通用 #16 Content-Adaptive，照片用 #17 Perceptually Based。</li>
+          <li><b>图比板子小</b>：upscale。像素画用 #18 Depixelizing 后重新栅格化，照片用 #19 Real-ESRGAN；放大倍数（板子边长 ÷ 图片边长）超过 k 时，用 SD-πXL（#1）补细节；补完后渲染并检查 CLIP 识别度，仍低于 τ 就标 undetermined。</li>
+          <li><b>选色</b>：每个前景钉位选 Perler 调色板中 CIEDE2000 色差最小的颜色。</li>
+          <li><b>分块</b>：用相连三角形表示图纸，把相邻钉位的中心连成三角形，再按三角形把图纸分成若干部分，作为第 2 步局部修改和结构分析的单位。</li>
+        </ol></dd>
+        <dt>Output</dt>
+        <dd><ul>
+          <li>x_0、前景掩码 M、分块结果</li>
+        </ul></dd>
+      </dl>
+    </section>
+
+    <section id="s2" class="step-sec">
+      <h2><span class="no">2</span>联合优化 <span class="redo-mark">↻</span> <span class="en">Joint Optimization</span></h2>
+      <p>目标：在仿真中同时调整颜色、排布、结构和熨烫参数，使熨烫后的预测结果像目标图、连成一体、足够结实，并且豆子尽量少。</p>
+      <dl class="io" style="--c: var(--green)">
+        <dt>Input</dt>
+        <dd><ul>
+          <li>x_0（或上一轮的 x_{r−1}）、𝓕_r、s_r、𝒩_r、δ_r、D_r</li>
+          <li>目标图像 I* <span class="tbd">待定</span> I* 是原始输入图，还是 x_0 的渲染</li>
+          <li>识别阈值 τ，载荷 P_hang、P_handle</li>
+        </ul></dd>
+        <dt>Does</dt>
+        <dd><ol>
+          <li>计算视觉重要性图 V（CLIPasso + 用户标注），找出割点、桥和断裂线。这些位置是<b>保留位置</b>，不能删。</li>
+          <li>先修复：如果有系统性缺陷 D_r，先在这些位置加固。如果图纸不连通，用最少的桥接豆把各部分连起来（Steiner 树问题，用近似算法）。</li>
+          <li class="redo">在一个分块内，试以下修改操作之一：
+            <ol>
+              <li>删除 V 低、且不是割点的豆子，先剪短分支（#26 Filigree）；</li>
+              <li>挪动或换色；</li>
+              <li>承载力不够时，先在 #24 虚拟边指出的位置加桥接豆，仍然太弱才加宽线条；</li>
+              <li>改 θ：用贝叶斯优化在已标定范围内选（#34 Guidetti）。</li>
+            </ol></li>
+          <li class="redo">重算这个分块受影响的评价项（见下表）；每隔几轮重算一次全图的 V 和结构分析。</li>
+          <li class="redo"><b>接受标准</b>：gates 全部满足，并且目标的改进超过 δ_r，才保留；否则回退，换一个分块，或把修改区域扩大一级（最多 2 级）。</li>
+          <li><b>终止</b>：连续 K 轮没有被接受的修改，或者总轮数达到 K_max，就停止。<span class="tbd init">初值</span> K = 2，K_max = 30，待验证</li>
+          <li>如果最优的 θ 落在已标定范围之外，或者 𝓕_r 对它的预测标为 undetermined，就不采用这个 θ，并把它记为下一轮的实验候选。</li>
+        </ol></dd>
+        <dt>Output</dt>
+        <dd><ul>
+          <li>候选图纸 x_r、熨烫参数 θ_r、预测外观 Î_r，以及预测的强度和变形</li>
+          <li>每项评价的值和 gates 结果</li>
+          <li>undetermined 项及原因（下一轮实验候选）</li>
+        </ul></dd>
+      </dl>
+      <h3>评价项 / Objective</h3>
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <tr><th>项</th><th>怎么算</th><th>借鉴</th></tr>
+          <tr><td class="nowrap">外观 ℓ_vis</td><td>用 𝓕_r(x, θ) 渲染熨烫后的预测外观 Î，和 I* 比较，包含颜色和结构 <span class="tbd">待定</span> 损失的具体形式（算法版用风格损失 + SSIM）</td><td>#31 Inverse Procedural SVBRDF</td></tr>
+          <tr><td class="nowrap">识别度</td><td>把 Î（而不是 x）送进 CLIP，和 τ 比较</td><td>#20 CLIPasso</td></tr>
+          <tr><td class="nowrap">连通</td><td>DFS 求割点和桥</td><td>#22 Tarjan</td></tr>
+          <tr><td class="nowrap">悬挂 c_hang</td><td>以 s_r 为容量，用比例最小割找最可能的断裂线</td><td>#23 Ford–Fulkerson、#4 Legolization</td></tr>
+          <tr><td class="nowrap">手持 c_handle</td><td>最坏载荷线性规划</td><td>#25 Worst-Case</td></tr>
+          <tr><td class="nowrap">变形 d</td><td>由 𝓕_r 预测的膨胀和压扁</td><td>—</td></tr>
+          <tr><td class="nowrap">豆子数</td><td>非空钉位的数量</td><td>—</td></tr>
+        </table>
+      </div>
+      <p class="section-note">可识别、连通、承载力是 gates（硬约束）；在满足 gates 的前提下，最小化外观损失、变形和豆子数。<span class="tbd">待定</span> 这三项是加权求和还是分优先级</p>
+    </section>
+
+    <section id="s3" class="step-sec">
+      <h2><span class="no">3</span>实物轮次 <span class="redo-mark global">↺</span> <span class="en">Physical Round</span></h2>
+      <p>目标：真的熨出来，冻结测量数据，用它同时更新模型和图纸。</p>
+      <dl class="io" style="--c: var(--blue)">
+        <dt>Input</dt>
+        <dd><ul>
+          <li>x_r、θ_r、Î_r，以及第 2 步列出的实验候选</li>
+          <li>每轮熨的份数 n <span class="tbd">待定</span></li>
+        </ul></dd>
+        <dt>Does</dt>
+        <dd><ol>
+          <li><b>熨烫</b>：用 θ_r 把 x_r 熨 n 份。如果第 2 步给出了实验候选，在实验余量里加做这些条件。</li>
+          <li><b>配准</b>：拍照（旁边放色卡），用 homography 把每份照片对齐到钉位网格；配准求出的缩放系数就是整体膨胀率（#36 Weinacker）。数据冻结，记为 round r。</li>
+          <li><b>测量</b>：在配准后的照片上量每颗豆子的膨胀、孔洞、颈部、颜色和晕染，方法和<a href="measurement.html">测量页</a>相同。</li>
+          <li><b>力学测试</b>：挂砝码，或施加小载荷，用 DIC 或追踪豆子中心的方法找出弱连接（#37）。</li>
+          <li><b>缺陷</b>
+            <ol>
+              <li>E：每一份里，实测和预测 Î_r 的差超过 δ_r 的位置；</li>
+              <li>D_{r+1}：在 n 份中反复出现的 E（#35 Mesh Morphing：多份取平均，分离系统误差）。</li>
+            </ol></li>
+          <li><b>更新模型</b>：用这一轮的数据，以贝叶斯校准更新 𝓕、s、𝒩 和 δ（#38 Kennedy–O'Hagan），得到 𝓕_{r+1} 等；新参数的 source 记为 <span class="src">round_r</span>。</li>
+          <li><b>分流</b>
+            <ol>
+              <li>模型预测不准的地方 → 已经在上一步更新了模型；</li>
+              <li>图纸上反复出问题的地方 → D_{r+1}，交给下一轮 <a href="#s2">2 联合优化</a>；</li>
+              <li>整体膨胀这类系统误差 → 交给下一轮 <a href="#s1">1 图纸初始化</a>，在生成图纸时预先补偿。</li>
+            </ol></li>
+        </ol></dd>
+        <dt>Output</dt>
+        <dd><ul>
+          <li>𝓕_{r+1}、s_{r+1}、𝒩_{r+1}、δ_{r+1}，D_{r+1}</li>
+          <li>冻结的 round r 数据</li>
+        </ul></dd>
+        <dt>终止</dt>
+        <dd>没有系统性缺陷 D，并且预测和实物的差都在 δ 以内；或者达到最大轮数 R。<span class="tbd">待定</span> R</dd>
+      </dl>
+    </section>
+
+    <section id="open">
+      <h2>待定 <span class="en">Open Decisions</span></h2>
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <tr><th>#</th><th>问题</th></tr>
+          <tr><td class="n">1</td><td>外观损失 ℓ_vis 的具体形式</td></tr>
+          <tr><td class="n">2</td><td>目标图像 I* 的定义</td></tr>
+          <tr><td class="n">3</td><td>各目标项是加权求和还是分优先级</td></tr>
+          <tr><td class="n">4</td><td>数值：n_0、n、k、R、τ、P_hang、P_handle</td></tr>
+          <tr><td class="n">5</td><td>去背景用哪个分割模型</td></tr>
+        </table>
+      </div>
+    </section>
+
   </main>
 </div>
 

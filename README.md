@@ -7,10 +7,10 @@
 | 文件 | 内容 |
 |---|---|
 | `index.html` | Overview：proposal 标题与 motivation、每周进度、pipeline 总览 |
-| `pipeline.html` | Pipeline 单独页面（目前空白，待添加）；顶部导航和 Overview 的「详细 →」都指向这里 |
+| `pipeline.html` | Pipeline：共享状态 + 0 冷启动标定 → 1 图纸初始化 → 2 联合优化（局部循环）→ 3 实物轮次（全局回路）；顶部导航和 Overview 的「详细 →」都指向这里 |
 | `week1_2.html` | 第 1–2 周汇报：Survey、pipeline、更新 proposal、采买清单、测量数据 |
 | `week3.html` | 第 3 周汇报：跑代码（方法与 tool 总结、平均运行数据、结果对比图） |
-| `measurement.html` | 熨烫标定测量计划 |
+| `measurement.html` | 第 0 步冷启动标定的测量方案：测试板 A、B，实验设置，测量方法 M1–M7，记录表 |
 | `survey.html` | 文献库：38 篇相关工作 + 8 个现有工具，可搜索、筛选，附英文 abstract |
 
 ## 结构

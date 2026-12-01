@@ -112,6 +112,18 @@ a{color:var(--link);text-underline-offset:3px}
 .beads{height:14px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='98' height='14'%3E%3Cg fill='none' stroke-width='4'%3E%3Ccircle cx='7' cy='7' r='4.5' stroke='%23b02e26'/%3E%3Ccircle cx='21' cy='7' r='4.5' stroke='%23f9801d'/%3E%3Ccircle cx='35' cy='7' r='4.5' stroke='%23fed83d'/%3E%3Ccircle cx='49' cy='7' r='4.5' stroke='%2380c71f'/%3E%3Ccircle cx='63' cy='7' r='4.5' stroke='%233c44aa'/%3E%3Ccircle cx='77' cy='7' r='4.5' stroke='%238932b8'/%3E%3Ccircle cx='91' cy='7' r='4.5' stroke='%23f38baa'/%3E%3C/g%3E%3C/svg%3E");background-repeat:repeat-x}
 .pager{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .pager a{text-decoration:none}
+
+/* stage-0 additions */
+.tbd{font-family:var(--f-display);font-size:12px;font-weight:600;padding:0 6px;margin:0 2px;border:2px solid var(--fg);background:#fed83d;color:#1d1d21;white-space:nowrap}
+.mark-w{fill:none;stroke:var(--accent);stroke-width:2.2}
+.mark-f{fill:none;stroke:var(--fg);stroke-width:2.2}
+.crit{margin:0;padding-left:1.4em;display:flex;flex-direction:column;gap:6px;max-width:72ch}
+.methods .panel ol{margin:0;padding-left:18px;font-size:14px}
+.methods .panel p{font-size:14px}
+.methods .panel h3 .num{font-family:var(--f-mono);font-weight:400;font-size:18px;color:var(--accent);margin-right:6px}
+.boardgrid+.boardgrid{margin-top:8px}
+.bead-w{stroke:#8a8a84;stroke-width:1.2}
+.board-title{font-family:var(--f-display);font-size:15px;font-weight:600;margin:4px 0 0}
 </style>
 </head>
 <body>
@@ -140,83 +152,101 @@ a{color:var(--link);text-underline-offset:3px}
 
 <div class="wrap">
 <header>
-  <div class="eyebrow">Stage 0 · Calibration · todo f</div>
+  <div class="eyebrow">0 · 冷启动标定 · Cold-start Calibration</div>
   <h1>拼豆熨烫标定测量</h1>
-  <p class="lede">搭建 simulation 之前，需要先用实物测出熨烫会让豆子发生哪些变化、变化多大。这一页列出要测的数据、测试板怎么摆、怎么记录，以及测完以后怎么判断下一步。</p>
-  <div class="chips"><span class="chip">单位：mm · s</span><span class="chip">一个品牌 · 一个熨斗档位</span><span class="chip">只变熨烫时间</span></div>
-  <p class="en-sum">English summary: Before building the simulation, we iron small calibration boards at several durations and measure bead size, hole closure, bonding, shrinkage, warping and color change. These numbers calibrate Stage 2 (material-aware adjustment) and Stage 3 (ironed-result prediction), and decide whether simple adjacency rules are enough.</p>
+  <p class="lede">这是 <a href="pipeline.html#s0">pipeline 第 0 步</a>的实验方案：在写优化代码之前，用实物测出熨烫会让豆子发生哪些变化、变化多大，再拟合出第 1 轮要用的熔合模型 𝓕_0、连接强度 s_0、邻接规则 𝒩_0 和噪声 δ_0。这一页列出要测的量、测试板、实验设置、测量方法、记录表，以及测完以后怎么判断下一步。</p>
+  <div class="chips"><span class="chip">单位：mm · s · N</span><span class="chip">Perler · 5 mm Midi</span><span class="chip">主变量：熨烫时间</span><span class="chip">温度、压力：待定</span></div>
+  <p class="en-sum">English summary: Before writing any optimisation code, we iron two calibration boards at several durations and measure bead size, hole closure, bonding, neck width, connection strength, shrinkage, warping, colour change and blending, each with repeats. These numbers fit the first fusion model 𝓕_0, strength s_0, adjacency rule 𝒩_0 and noise δ_0, and decide whether simple adjacency rules are enough.</p>
 </header>
 
 <section>
-  <h2>Stage 0 是什么 <span class="en">What Stage 0 Is</span></h2>
-  <p>Stage 0 是写任何代码之前做的<b>实物标定实验</b>：把设计好的小图案摆在拼豆板上，用不同时间熨烫，测量熨烫前后的变化。它不属于 pipeline 本身，而是给 pipeline 提供数据。现有的工具和熨烫指南只定性地说"会缩小、孔会闭合、会翘曲"，没有任何数值。</p>
-  <div class="flow" aria-label="Stage 0 为 Stage 1 到 3 提供参数">
-    <div class="s0"><b>Stage 0</b><span>实物标定：测出熨烫带来的变化</span></div>
+  <h2>第 0 步要提供什么 <span class="en">What Step 0 Supplies</span></h2>
+  <p>第 0 步是实物标定实验：把设计好的小图案摆在拼豆板上，用不同条件熨烫，测量熨烫前后的变化。现有的工具和熨烫指南只定性地说"会缩小、孔会闭合、会翘曲"，没有任何数值。</p>
+  <div class="flow" aria-label="第 0 步为后面的步骤提供参数">
+    <div class="s0"><b>0 冷启动标定</b><span>𝓕_0 · s_0 · 𝒩_0 · δ_0</span></div>
     <div class="arrow">参数 →</div>
     <div class="stages">
-      <div class="st"><b>Stage 1 · Layout</b><span>按大小和颜色生成拼豆布局</span></div>
-      <div class="st"><b>Stage 2 · 材质调整</b><span>处理晕染和断连</span></div>
-      <div class="st"><b>Stage 3 · 熨后预测</b><span>预测熨烫后的样子，可反推调整 layout</span></div>
+      <div class="st"><b>1 图纸初始化</b><span>熨后颜色（选色）、整体收缩（膨胀补偿）</span></div>
+      <div class="st"><b>2 联合优化</b><span>粘合概率、连接强度、熨后外观、变形</span></div>
+      <div class="st"><b>3 实物轮次</b><span>以 round 0 的数据为起点，每轮继续更新</span></div>
     </div>
   </div>
   <div class="tbl"><table>
-    <thead><tr><th>后面的 stage</th><th>需要 Stage 0 提供什么</th><th>没有这些数据会怎样</th></tr></thead>
+    <thead><tr><th>谁用</th><th>需要的量</th><th>没有它会怎样</th></tr></thead>
     <tbody>
-      <tr><td class="stage">Stage 1</td><td>每种豆子熨烫后的真实颜色</td><td>配色只能用色卡标称值，成品颜色可能和预期不一样</td></tr>
-      <tr><td class="stage">Stage 2</td><td>哪些连接一定粘上、哪些会断，晕染有多宽</td><td>连通性规则只能凭感觉写，比如不知道对角相邻算不算连通</td></tr>
-      <tr><td class="stage">Stage 3</td><td>膨胀多少、孔闭合多少、整体缩多少</td><td>熔合模型没有参数，"熨后效果"没有依据</td></tr>
+      <tr><td class="stage">1 选色</td><td>每种 Perler 颜色熨烫后的真实颜色</td><td>只能用色卡标称值选色，成品颜色可能和预期不同</td></tr>
+      <tr><td class="stage">1 膨胀补偿</td><td>整体收缩或膨胀率</td><td>成品尺寸和设计不一致</td></tr>
+      <tr><td class="stage">2 连通 𝒩</td><td>边相邻、对角相邻、隔一格是否粘上（粘合概率）</td><td>不知道对角相邻算不算连通</td></tr>
+      <tr><td class="stage">2 承载力</td><td>每种连接的强度 s(θ, κ)</td><td>最小割和线性规划没有容量值</td></tr>
+      <tr><td class="stage">2 外观</td><td>外径、孔径、颈部宽度、颜色、晕染宽度</td><td>熨后外观无法预测，外观损失和识别度都算不了</td></tr>
+      <tr><td class="stage">2 变形</td><td>压扁、整体收缩、翘曲</td><td>无法在"越牢"和"越变形"之间取舍</td></tr>
+      <tr><td class="stage">所有阈值</td><td>以上每个量的重复差异 δ</td><td>无法判断"预测准不准""改动算不算改进"</td></tr>
     </tbody>
   </table></div>
-  <p>Stage 0 还要回答一个决定项目方向的问题：<b>熨烫后的结果能不能用简单规则解释？</b>能的话，Stage 2 用图论规则、Stage 3 用查表就够了；不能的话，就需要标定一个真正的熔合模型，这也是项目最有 novelty 的地方。判断标准见页面下方的 Go / No-Go。</p>
-  <p class="en-sum">Stage 0 runs before any code. It supplies the parameters for Stages 1–3 and decides whether simple adjacency rules are enough or a calibrated fusion model is needed.</p>
+  <h3>什么叫够用</h3>
+  <p>第 0 步不追求覆盖所有条件，<b>够用</b>指同时满足以下四条：</p>
+  <ol class="crit">
+    <li><b>覆盖</b>：至少在一个熨烫条件下（第 1 轮要用的条件 θ_0），上表的每个量都有实测值，不靠默认值。</li>
+    <li><b>噪声</b>：上面每个量都有重复样品，算得出 δ_0。</li>
+    <li><b>验证</b>：在没参与拟合的验证图案 P15（L 形、T 形）上，𝓕_0 的预测和实测之差不超过 δ_0。超过的子模型标 undetermined，作为第 1 轮实物实验的重点。</li>
+    <li><b>Go / No-Go</b>：已经能判断熨烫结果能不能用简单规则解释（见页面下方）。</li>
+  </ol>
+  <p class="en-sum">Step 0 supplies the parameters for steps 1–3. It is "enough" when every needed quantity is measured at θ_0 with repeats, 𝓕_0 predicts the held-out L/T shapes within δ_0, and the Go / No-Go question is answered.</p>
 </section>
 
 <section>
-  <h2>三个核心问题 <span class="en">Core Questions</span></h2>
+  <h2>五个核心问题 <span class="en">Core Questions</span></h2>
   <div class="qs">
     <div class="q"><span class="num">Q1 · 尺寸</span><h3>一颗豆子熨烫前后各多少 mm？</h3><p>外径、孔径、高度，在每个熨烫时间下各测一次。</p></div>
-    <div class="q"><span class="num">Q2 · 粘合</span><h3>两颗豆子熨多久会粘在一起？</h3><p>边相邻、对角相邻、隔一格，分别在 5 s、10 s、15 s… 记录粘上没有。</p></div>
+    <div class="q"><span class="num">Q2 · 粘合</span><h3>两颗豆子熨多久会粘在一起？</h3><p>边相邻、对角相邻、隔一格，分别在 5 s、10 s、15 s… 记录粘上没有，以及颈部有多宽。</p></div>
     <div class="q"><span class="num">Q3 · 闭孔</span><h3>豆子多久变成无孔豆？</h3><p>孤立的豆子和被 2、3、4 颗豆包围的豆子，闭孔时间可能不同。</p></div>
+    <div class="q"><span class="num">Q4 · 颜色</span><h3>熨完颜色变成什么样？</h3><p>单色熨烫前后的变化；多色相邻时的变化；同一对颜色换不同排布，晕染有什么差别。</p></div>
+    <div class="q"><span class="num">Q5 · 强度</span><h3>熨完有多牢？</h3><p>挂砝码测每种连接的断裂载荷；同一个形状在不同位置挂，看断裂点在哪里。</p></div>
   </div>
 </section>
 
 <section>
   <h2>测量清单 <span class="en">What to Measure</span></h2>
-  <p class="note">每一项都对应 pipeline 里会用到它的 stage。熨烫前的数值也要测，不要直接用厂家标称值。</p>
+  <p class="note">每一项都对应 pipeline 里会用到它的步骤；"怎么测"里的 M1–M7 见下方测量方法。熨烫前的数值也要测，不要直接用厂家标称值。</p>
   <div class="tbl"><table>
     <thead><tr><th>测量项</th><th>符号 / 单位</th><th>测试图案</th><th>怎么测</th><th>用在</th></tr></thead>
     <tbody>
-      <tr class="group"><td colspan="5">A. 单颗豆子的尺寸（Q1）</td></tr>
-      <tr><td>外径</td><td class="sym">D₀ → D(t) mm</td><td>P1、P6</td><td>扫描图上量取，游标卡尺抽查</td><td class="stage">Stage 3</td></tr>
-      <tr><td>孔径（闭合记 0）</td><td class="sym">d₀ → d(t) mm</td><td>P1、P6</td><td>扫描图上量取</td><td class="stage">Stage 3</td></tr>
-      <tr><td>高度（被压扁的程度）</td><td class="sym">h₀ → h(t) mm</td><td>P1</td><td>游标卡尺</td><td class="stage">Stage 3</td></tr>
+      <tr class="group"><td colspan="5">A. 单颗几何（Q1、Q3）</td></tr>
+      <tr><td>外径</td><td class="sym">D₀ → D mm</td><td>P1、P6</td><td>M2</td><td class="stage">2 外观</td></tr>
+      <tr><td>孔径（闭合记 0）</td><td class="sym">d₀ → d mm</td><td>P1、P6</td><td>M2</td><td class="stage">2 外观</td></tr>
+      <tr><td>闭孔时间（按邻居数）</td><td class="sym">t_close(n) s</td><td>P1（0 邻）、P6 角（2 邻）、边（3 邻）、中心（4 邻）</td><td>每个时间档记录孔是否完全闭合</td><td class="stage">2 外观</td></tr>
+      <tr><td>高度（压扁程度）</td><td class="sym">h₀ → h mm</td><td>P1</td><td>M2</td><td class="stage">2 变形</td></tr>
 
-      <tr class="group"><td colspan="5">B. 粘合（Q2）</td></tr>
-      <tr><td>边相邻是否粘上</td><td class="sym">粘 / 未粘</td><td>P2</td><td>冷却后轻轻提起其中一颗</td><td class="stage">Stage 2</td></tr>
-      <tr><td>对角相邻是否粘上</td><td class="sym">粘 / 未粘</td><td>P3、P7</td><td>同上；P7 看整个 X 形能否一起提起</td><td class="stage">Stage 2</td></tr>
-      <tr><td>隔一格是否被膨胀"桥接"</td><td class="sym">粘 / 未粘</td><td>P10</td><td>同上</td><td class="stage">Stage 2</td></tr>
-      <tr><td>首次粘合时间</td><td class="sym">t_bond s</td><td>P2、P3</td><td>从各时间档结果中读出最短的粘合时间</td><td class="stage">Stage 2/3</td></tr>
-      <tr><td>接触宽度</td><td class="sym">c(t) mm</td><td>P2</td><td>两颗豆熔合处的宽度，扫描图上量取</td><td class="stage">Stage 3</td></tr>
+      <tr class="group"><td colspan="5">B. 连接（Q2、Q5）</td></tr>
+      <tr><td>边相邻是否粘上</td><td class="sym">k / n</td><td>P2</td><td>M5</td><td class="stage">2 连通 𝒩</td></tr>
+      <tr><td>对角相邻是否粘上</td><td class="sym">k / n</td><td>P3、P7</td><td>M5；P7 看整个 X 形能否一起提起</td><td class="stage">2 连通 𝒩</td></tr>
+      <tr><td>隔一格是否被膨胀"桥接"</td><td class="sym">k / n</td><td>P10</td><td>M5</td><td class="stage">2 连通 𝒩</td></tr>
+      <tr><td>首次粘合时间</td><td class="sym">t_bond s</td><td>P2、P3</td><td>从各时间档结果中读出最短的粘合时间</td><td class="stage">2 连通 𝒩</td></tr>
+      <tr><td>颈部宽度</td><td class="sym">c mm</td><td>P2、P6、P13</td><td>M3</td><td class="stage">2 外观、强度换算</td></tr>
+      <tr><td>细颈能否拿起</td><td class="sym">通过 / 断</td><td>P4（1 格宽，长 3、5、10）、P5（2 格宽）</td><td>捏住一端水平提起 3 秒</td><td class="stage">2 承载力</td></tr>
+      <tr><td>连接强度</td><td class="sym">断裂载荷 N</td><td>P13</td><td>M4</td><td class="stage">2 承载力 s</td></tr>
+      <tr><td>断裂位置</td><td class="sym">第几条连接</td><td>P13、P14</td><td>M4</td><td class="stage">2 断裂线验证</td></tr>
 
-      <tr class="group"><td colspan="5">C. 闭孔（Q3）</td></tr>
-      <tr><td>闭孔时间（按邻居数）</td><td class="sym">t_close(n) s</td><td>P1（0 邻）、P6 角（2 邻）、边（3 邻）、中心（4 邻）</td><td>记录每个时间档下孔是否完全闭合</td><td class="stage">Stage 3</td></tr>
-      <tr><td>孔收缩比例</td><td class="sym">d(t) / d₀</td><td>同上</td><td>由 A 组数据计算</td><td class="stage">Stage 3</td></tr>
+      <tr class="group"><td colspan="5">C. 整体</td></tr>
+      <tr><td>整体收缩</td><td class="sym">L₀ → L mm</td><td>P6 边长、P4 长 10、P13</td><td>M2</td><td class="stage">1 膨胀补偿</td></tr>
+      <tr><td>翘曲</td><td class="sym">w_max mm</td><td>P5、P6、P14</td><td>放在平面上，量最高翘起点</td><td class="stage">2 变形</td></tr>
 
-      <tr class="group"><td colspan="5">D. 整体结构</td></tr>
-      <tr><td>整体收缩</td><td class="sym">L₀ → L(t) mm</td><td>P6 边长、P4 长 10 的直线</td><td>钢尺或扫描图</td><td class="stage">Stage 1/3</td></tr>
-      <tr><td>细颈能否拿起</td><td class="sym">通过 / 断</td><td>P4（1 格宽，长 3、5、10）、P5（2 格宽）</td><td>捏住一端水平提起 3 秒</td><td class="stage">Stage 2</td></tr>
-      <tr><td>翘曲</td><td class="sym">w_max mm</td><td>P6、P5</td><td>放在平面上，量最高翘起点</td><td class="stage">Stage 3</td></tr>
+      <tr class="group"><td colspan="5">D. 颜色（Q4）</td></tr>
+      <tr><td>单色熨烫前后的颜色</td><td class="sym">Lab₀ → Lab</td><td>P9</td><td>M6</td><td class="stage">1 选色</td></tr>
+      <tr><td>多色相邻时的颜色变化</td><td class="sym">ΔE</td><td>P11</td><td>M6</td><td class="stage">2 外观</td></tr>
+      <tr><td>交界晕染宽度</td><td class="sym">b mm</td><td>P8（黑/白、红/白）、P12（四种排布）</td><td>M3</td><td class="stage">2 外观</td></tr>
 
-      <tr class="group"><td colspan="5">E. 颜色</td></tr>
-      <tr><td>每种颜色熨烫前后的颜色</td><td class="sym">Lab₀ → Lab(t)</td><td>P9 色卡条</td><td>同一台扫描仪、同一设置扫描后取平均</td><td class="stage">Stage 1</td></tr>
-      <tr><td>交界晕染宽度</td><td class="sym">b(t) mm</td><td>P8 黑/白、红/白</td><td>沿垂直于交界的方向取颜色曲线，量过渡区宽度</td><td class="stage">Stage 2</td></tr>
+      <tr class="group"><td colspan="5">E. 噪声与验证</td></tr>
+      <tr><td>每个量的重复差异</td><td class="sym">δ_0</td><td>所有图案</td><td>M7</td><td class="stage">所有阈值</td></tr>
+      <tr><td>验证图案的实测</td><td class="sym">同 A–D</td><td>P15（L 形、T 形）</td><td>和 A–D 同样测；不参与拟合，只和 𝓕_0 的预测比较</td><td class="stage">验证 𝓕_0</td></tr>
     </tbody>
   </table></div>
 </section>
 
 <section>
-  <h2>测试板布局 <span class="en">Calibration Board</span></h2>
-  <p>所有测试图案摆在同一块 29×29 方形板上，图案之间至少空 2 格，避免互相粘连。每个时间档熨一整块板。</p>
+  <h2>测试板布局 <span class="en">Calibration Boards</span></h2>
+  <p>测试图案分在两块 29×29 方形板上，图案之间至少空 1–2 格，避免互相粘连。每个时间档 A、B 两块板各熨一块。</p>
+  <p class="board-title">板 A：尺寸、粘合、闭孔、单色</p>
   <div class="boardgrid">
     <svg viewBox="0 0 600 600" role="img" aria-label="29×29 拼豆测试板布局" class="board">
 <rect x="0" y="0" width="600" height="600" rx="14" class="board-bg"/>
@@ -1074,18 +1104,891 @@ a{color:var(--link);text-underline-offset:3px}
 </svg>
     <ul class="legend">
       <li><b>P1</b><span>单颗孤立豆：没有邻居时的膨胀和闭孔</span></li>
-      <li><b>P2</b><span>两颗边相邻：最基本的粘合</span></li>
+      <li><b>P2</b><span>两颗边相邻：最基本的粘合、颈部宽度</span></li>
       <li><b>P3</b><span>两颗对角相邻：膨胀后对角能不能粘上</span></li>
       <li><b>P4</b><span>1 格宽直线，长 10、5、3：细颈强度</span></li>
       <li><b>P5</b><span>2 格宽直线，长 10：和 P4 对比加宽的效果</span></li>
       <li><b>P6</b><span>5×5 实心块：角、边、中心的邻居数差异，整体收缩</span></li>
       <li><b>P7</b><span>X 形，只有对角接触：全靠对角的结构能否提起</span></li>
       <li><b>P8</b><span>双色交界（黑/白、红/白）：晕染</span></li>
-      <li><b>P9</b><span>色卡条，每色 3 颗：颜色变化</span></li>
+      <li><b>P9</b><span>色卡条，每色 3 颗：单色颜色变化</span></li>
       <li><b>P10</b><span>隔一格的两颗豆：膨胀能否跨过空格</span></li>
     </ul>
   </div>
-  <p class="note">图中颜色只是示意，实际用你们买到的颜色。P8 和 P9 需要真实颜色，其余图案可以用同一种颜色，方便量尺寸。</p>
+  <p class="board-title">板 B：多色、排布、强度、验证</p>
+  <div class="boardgrid">
+    <svg viewBox="0 0 600 600" role="img" aria-label="29×29 拼豆测试板 B 布局" class="board">
+<rect x="0" y="0" width="600" height="600" rx="14" class="board-bg"/>
+<circle cx="20.0" cy="20.0" r="1.6" class="peg"/>
+<circle cx="40.0" cy="20.0" r="1.6" class="peg"/>
+<circle cx="60.0" cy="20.0" r="1.6" class="peg"/>
+<circle cx="80.0" cy="20.0" r="1.6" class="peg"/>
+<circle cx="100.0" cy="20.0" r="1.6" class="peg"/>
+<circle cx="120.0" cy="20.0" r="1.6" class="peg"/>
+<circle cx="140.0" cy="20.0" r="1.6" class="peg"/>
+<circle cx="160.0" cy="20.0" r="1.6" class="peg"/>
+<circle cx="180.0" cy="20.0" r="1.6" class="peg"/>
+<circle cx="200.0" cy="20.0" r="1.6" class="peg"/>
+<circle cx="220.0" cy="20.0" r="1.6" class="peg"/>
+<circle cx="240.0" cy="20.0" r="1.6" class="peg"/>
+<circle cx="260.0" cy="20.0" r="1.6" class="peg"/>
+<circle cx="280.0" cy="20.0" r="1.6" class="peg"/>
+<circle cx="300.0" cy="20.0" r="1.6" class="peg"/>
+<circle cx="320.0" cy="20.0" r="1.6" class="peg"/>
+<circle cx="340.0" cy="20.0" r="1.6" class="peg"/>
+<circle cx="360.0" cy="20.0" r="1.6" class="peg"/>
+<circle cx="380.0" cy="20.0" r="1.6" class="peg"/>
+<circle cx="400.0" cy="20.0" r="1.6" class="peg"/>
+<circle cx="420.0" cy="20.0" r="1.6" class="peg"/>
+<circle cx="440.0" cy="20.0" r="1.6" class="peg"/>
+<circle cx="460.0" cy="20.0" r="1.6" class="peg"/>
+<circle cx="480.0" cy="20.0" r="1.6" class="peg"/>
+<circle cx="500.0" cy="20.0" r="1.6" class="peg"/>
+<circle cx="520.0" cy="20.0" r="1.6" class="peg"/>
+<circle cx="540.0" cy="20.0" r="1.6" class="peg"/>
+<circle cx="560.0" cy="20.0" r="1.6" class="peg"/>
+<circle cx="580.0" cy="20.0" r="1.6" class="peg"/>
+<circle cx="20.0" cy="40.0" r="1.6" class="peg"/>
+<circle cx="40.0" cy="40.0" r="8.2" fill="#f4f4f0" class="bead bead-w"/><circle cx="40.0" cy="40.0" r="3.4" class="hole"/>
+<circle cx="60.0" cy="40.0" r="8.2" fill="#f4f4f0" class="bead bead-w"/><circle cx="60.0" cy="40.0" r="3.4" class="hole"/>
+<circle cx="80.0" cy="40.0" r="8.2" fill="#f4f4f0" class="bead bead-w"/><circle cx="80.0" cy="40.0" r="3.4" class="hole"/>
+<circle cx="100.0" cy="40.0" r="1.6" class="peg"/>
+<circle cx="120.0" cy="40.0" r="8.2" fill="#2b2b2b" class="bead"/><circle cx="120.0" cy="40.0" r="3.4" class="hole"/>
+<circle cx="140.0" cy="40.0" r="8.2" fill="#2b2b2b" class="bead"/><circle cx="140.0" cy="40.0" r="3.4" class="hole"/>
+<circle cx="160.0" cy="40.0" r="8.2" fill="#2b2b2b" class="bead"/><circle cx="160.0" cy="40.0" r="3.4" class="hole"/>
+<circle cx="180.0" cy="40.0" r="1.6" class="peg"/>
+<circle cx="200.0" cy="40.0" r="1.6" class="peg"/>
+<circle cx="220.0" cy="40.0" r="8.2" fill="#2b2b2b" class="bead"/><circle cx="220.0" cy="40.0" r="3.4" class="hole"/>
+<circle cx="240.0" cy="40.0" r="8.2" fill="#2b2b2b" class="bead"/><circle cx="240.0" cy="40.0" r="3.4" class="hole"/>
+<circle cx="260.0" cy="40.0" r="8.2" fill="#2b2b2b" class="bead"/><circle cx="260.0" cy="40.0" r="3.4" class="hole"/>
+<circle cx="280.0" cy="40.0" r="8.2" fill="#f4f4f0" class="bead bead-w"/><circle cx="280.0" cy="40.0" r="3.4" class="hole"/>
+<circle cx="300.0" cy="40.0" r="8.2" fill="#f4f4f0" class="bead bead-w"/><circle cx="300.0" cy="40.0" r="3.4" class="hole"/>
+<circle cx="320.0" cy="40.0" r="8.2" fill="#f4f4f0" class="bead bead-w"/><circle cx="320.0" cy="40.0" r="3.4" class="hole"/>
+<circle cx="340.0" cy="40.0" r="1.6" class="peg"/>
+<circle cx="360.0" cy="40.0" r="1.6" class="peg"/>
+<circle cx="380.0" cy="40.0" r="8.2" fill="#f4f4f0" class="bead bead-w"/><circle cx="380.0" cy="40.0" r="3.4" class="hole"/>
+<circle cx="400.0" cy="40.0" r="8.2" fill="#2b2b2b" class="bead"/><circle cx="400.0" cy="40.0" r="3.4" class="hole"/>
+<circle cx="420.0" cy="40.0" r="8.2" fill="#f4f4f0" class="bead bead-w"/><circle cx="420.0" cy="40.0" r="3.4" class="hole"/>
+<circle cx="440.0" cy="40.0" r="8.2" fill="#2b2b2b" class="bead"/><circle cx="440.0" cy="40.0" r="3.4" class="hole"/>
+<circle cx="460.0" cy="40.0" r="1.6" class="peg"/>
+<circle cx="480.0" cy="40.0" r="1.6" class="peg"/>
+<circle cx="500.0" cy="40.0" r="8.2" fill="#2b2b2b" class="bead"/><circle cx="500.0" cy="40.0" r="3.4" class="hole"/>
+<circle cx="520.0" cy="40.0" r="8.2" fill="#f4f4f0" class="bead bead-w"/><circle cx="520.0" cy="40.0" r="3.4" class="hole"/>
+<circle cx="540.0" cy="40.0" r="8.2" fill="#2b2b2b" class="bead"/><circle cx="540.0" cy="40.0" r="3.4" class="hole"/>
+<circle cx="560.0" cy="40.0" r="8.2" fill="#f4f4f0" class="bead bead-w"/><circle cx="560.0" cy="40.0" r="3.4" class="hole"/>
+<circle cx="580.0" cy="40.0" r="1.6" class="peg"/>
+<circle cx="20.0" cy="60.0" r="1.6" class="peg"/>
+<circle cx="40.0" cy="60.0" r="8.2" fill="#f4f4f0" class="bead bead-w"/><circle cx="40.0" cy="60.0" r="3.4" class="hole"/>
+<circle cx="60.0" cy="60.0" r="8.2" fill="#c0392b" class="bead"/><circle cx="60.0" cy="60.0" r="3.4" class="hole"/>
+<circle cx="80.0" cy="60.0" r="8.2" fill="#f4f4f0" class="bead bead-w"/><circle cx="80.0" cy="60.0" r="3.4" class="hole"/>
+<circle cx="100.0" cy="60.0" r="1.6" class="peg"/>
+<circle cx="120.0" cy="60.0" r="8.2" fill="#2b2b2b" class="bead"/><circle cx="120.0" cy="60.0" r="3.4" class="hole"/>
+<circle cx="140.0" cy="60.0" r="8.2" fill="#f4f4f0" class="bead bead-w"/><circle cx="140.0" cy="60.0" r="3.4" class="hole"/>
+<circle cx="160.0" cy="60.0" r="8.2" fill="#2b2b2b" class="bead"/><circle cx="160.0" cy="60.0" r="3.4" class="hole"/>
+<circle cx="180.0" cy="60.0" r="1.6" class="peg"/>
+<circle cx="200.0" cy="60.0" r="1.6" class="peg"/>
+<circle cx="220.0" cy="60.0" r="8.2" fill="#2b2b2b" class="bead"/><circle cx="220.0" cy="60.0" r="3.4" class="hole"/>
+<circle cx="240.0" cy="60.0" r="8.2" fill="#2b2b2b" class="bead"/><circle cx="240.0" cy="60.0" r="3.4" class="hole"/>
+<circle cx="260.0" cy="60.0" r="8.2" fill="#2b2b2b" class="bead"/><circle cx="260.0" cy="60.0" r="3.4" class="hole"/>
+<circle cx="280.0" cy="60.0" r="8.2" fill="#f4f4f0" class="bead bead-w"/><circle cx="280.0" cy="60.0" r="3.4" class="hole"/>
+<circle cx="300.0" cy="60.0" r="8.2" fill="#f4f4f0" class="bead bead-w"/><circle cx="300.0" cy="60.0" r="3.4" class="hole"/>
+<circle cx="320.0" cy="60.0" r="8.2" fill="#f4f4f0" class="bead bead-w"/><circle cx="320.0" cy="60.0" r="3.4" class="hole"/>
+<circle cx="340.0" cy="60.0" r="1.6" class="peg"/>
+<circle cx="360.0" cy="60.0" r="1.6" class="peg"/>
+<circle cx="380.0" cy="60.0" r="8.2" fill="#2b2b2b" class="bead"/><circle cx="380.0" cy="60.0" r="3.4" class="hole"/>
+<circle cx="400.0" cy="60.0" r="8.2" fill="#f4f4f0" class="bead bead-w"/><circle cx="400.0" cy="60.0" r="3.4" class="hole"/>
+<circle cx="420.0" cy="60.0" r="8.2" fill="#2b2b2b" class="bead"/><circle cx="420.0" cy="60.0" r="3.4" class="hole"/>
+<circle cx="440.0" cy="60.0" r="8.2" fill="#f4f4f0" class="bead bead-w"/><circle cx="440.0" cy="60.0" r="3.4" class="hole"/>
+<circle cx="460.0" cy="60.0" r="1.6" class="peg"/>
+<circle cx="480.0" cy="60.0" r="1.6" class="peg"/>
+<circle cx="500.0" cy="60.0" r="8.2" fill="#2b2b2b" class="bead"/><circle cx="500.0" cy="60.0" r="3.4" class="hole"/>
+<circle cx="520.0" cy="60.0" r="8.2" fill="#f4f4f0" class="bead bead-w"/><circle cx="520.0" cy="60.0" r="3.4" class="hole"/>
+<circle cx="540.0" cy="60.0" r="8.2" fill="#2b2b2b" class="bead"/><circle cx="540.0" cy="60.0" r="3.4" class="hole"/>
+<circle cx="560.0" cy="60.0" r="8.2" fill="#f4f4f0" class="bead bead-w"/><circle cx="560.0" cy="60.0" r="3.4" class="hole"/>
+<circle cx="580.0" cy="60.0" r="1.6" class="peg"/>
+<circle cx="20.0" cy="80.0" r="1.6" class="peg"/>
+<circle cx="40.0" cy="80.0" r="8.2" fill="#f4f4f0" class="bead bead-w"/><circle cx="40.0" cy="80.0" r="3.4" class="hole"/>
+<circle cx="60.0" cy="80.0" r="8.2" fill="#f4f4f0" class="bead bead-w"/><circle cx="60.0" cy="80.0" r="3.4" class="hole"/>
+<circle cx="80.0" cy="80.0" r="8.2" fill="#f4f4f0" class="bead bead-w"/><circle cx="80.0" cy="80.0" r="3.4" class="hole"/>
+<circle cx="100.0" cy="80.0" r="1.6" class="peg"/>
+<circle cx="120.0" cy="80.0" r="8.2" fill="#2b2b2b" class="bead"/><circle cx="120.0" cy="80.0" r="3.4" class="hole"/>
+<circle cx="140.0" cy="80.0" r="8.2" fill="#2b2b2b" class="bead"/><circle cx="140.0" cy="80.0" r="3.4" class="hole"/>
+<circle cx="160.0" cy="80.0" r="8.2" fill="#2b2b2b" class="bead"/><circle cx="160.0" cy="80.0" r="3.4" class="hole"/>
+<circle cx="180.0" cy="80.0" r="1.6" class="peg"/>
+<circle cx="200.0" cy="80.0" r="1.6" class="peg"/>
+<circle cx="220.0" cy="80.0" r="8.2" fill="#2b2b2b" class="bead"/><circle cx="220.0" cy="80.0" r="3.4" class="hole"/>
+<circle cx="240.0" cy="80.0" r="8.2" fill="#2b2b2b" class="bead"/><circle cx="240.0" cy="80.0" r="3.4" class="hole"/>
+<circle cx="260.0" cy="80.0" r="8.2" fill="#2b2b2b" class="bead"/><circle cx="260.0" cy="80.0" r="3.4" class="hole"/>
+<circle cx="280.0" cy="80.0" r="8.2" fill="#f4f4f0" class="bead bead-w"/><circle cx="280.0" cy="80.0" r="3.4" class="hole"/>
+<circle cx="300.0" cy="80.0" r="8.2" fill="#f4f4f0" class="bead bead-w"/><circle cx="300.0" cy="80.0" r="3.4" class="hole"/>
+<circle cx="320.0" cy="80.0" r="8.2" fill="#f4f4f0" class="bead bead-w"/><circle cx="320.0" cy="80.0" r="3.4" class="hole"/>
+<circle cx="340.0" cy="80.0" r="1.6" class="peg"/>
+<circle cx="360.0" cy="80.0" r="1.6" class="peg"/>
+<circle cx="380.0" cy="80.0" r="8.2" fill="#f4f4f0" class="bead bead-w"/><circle cx="380.0" cy="80.0" r="3.4" class="hole"/>
+<circle cx="400.0" cy="80.0" r="8.2" fill="#2b2b2b" class="bead"/><circle cx="400.0" cy="80.0" r="3.4" class="hole"/>
+<circle cx="420.0" cy="80.0" r="8.2" fill="#f4f4f0" class="bead bead-w"/><circle cx="420.0" cy="80.0" r="3.4" class="hole"/>
+<circle cx="440.0" cy="80.0" r="8.2" fill="#2b2b2b" class="bead"/><circle cx="440.0" cy="80.0" r="3.4" class="hole"/>
+<circle cx="460.0" cy="80.0" r="1.6" class="peg"/>
+<circle cx="480.0" cy="80.0" r="1.6" class="peg"/>
+<circle cx="500.0" cy="80.0" r="8.2" fill="#2b2b2b" class="bead"/><circle cx="500.0" cy="80.0" r="3.4" class="hole"/>
+<circle cx="520.0" cy="80.0" r="8.2" fill="#f4f4f0" class="bead bead-w"/><circle cx="520.0" cy="80.0" r="3.4" class="hole"/>
+<circle cx="540.0" cy="80.0" r="8.2" fill="#2b2b2b" class="bead"/><circle cx="540.0" cy="80.0" r="3.4" class="hole"/>
+<circle cx="560.0" cy="80.0" r="8.2" fill="#f4f4f0" class="bead bead-w"/><circle cx="560.0" cy="80.0" r="3.4" class="hole"/>
+<circle cx="580.0" cy="80.0" r="1.6" class="peg"/>
+<circle cx="20.0" cy="100.0" r="1.6" class="peg"/>
+<circle cx="40.0" cy="100.0" r="1.6" class="peg"/>
+<circle cx="60.0" cy="100.0" r="1.6" class="peg"/>
+<circle cx="80.0" cy="100.0" r="1.6" class="peg"/>
+<circle cx="100.0" cy="100.0" r="1.6" class="peg"/>
+<circle cx="120.0" cy="100.0" r="1.6" class="peg"/>
+<circle cx="140.0" cy="100.0" r="1.6" class="peg"/>
+<circle cx="160.0" cy="100.0" r="1.6" class="peg"/>
+<circle cx="180.0" cy="100.0" r="1.6" class="peg"/>
+<circle cx="200.0" cy="100.0" r="1.6" class="peg"/>
+<circle cx="220.0" cy="100.0" r="8.2" fill="#2b2b2b" class="bead"/><circle cx="220.0" cy="100.0" r="3.4" class="hole"/>
+<circle cx="240.0" cy="100.0" r="8.2" fill="#2b2b2b" class="bead"/><circle cx="240.0" cy="100.0" r="3.4" class="hole"/>
+<circle cx="260.0" cy="100.0" r="8.2" fill="#2b2b2b" class="bead"/><circle cx="260.0" cy="100.0" r="3.4" class="hole"/>
+<circle cx="280.0" cy="100.0" r="8.2" fill="#f4f4f0" class="bead bead-w"/><circle cx="280.0" cy="100.0" r="3.4" class="hole"/>
+<circle cx="300.0" cy="100.0" r="8.2" fill="#f4f4f0" class="bead bead-w"/><circle cx="300.0" cy="100.0" r="3.4" class="hole"/>
+<circle cx="320.0" cy="100.0" r="8.2" fill="#f4f4f0" class="bead bead-w"/><circle cx="320.0" cy="100.0" r="3.4" class="hole"/>
+<circle cx="340.0" cy="100.0" r="1.6" class="peg"/>
+<circle cx="360.0" cy="100.0" r="1.6" class="peg"/>
+<circle cx="380.0" cy="100.0" r="8.2" fill="#2b2b2b" class="bead"/><circle cx="380.0" cy="100.0" r="3.4" class="hole"/>
+<circle cx="400.0" cy="100.0" r="8.2" fill="#f4f4f0" class="bead bead-w"/><circle cx="400.0" cy="100.0" r="3.4" class="hole"/>
+<circle cx="420.0" cy="100.0" r="8.2" fill="#2b2b2b" class="bead"/><circle cx="420.0" cy="100.0" r="3.4" class="hole"/>
+<circle cx="440.0" cy="100.0" r="8.2" fill="#f4f4f0" class="bead bead-w"/><circle cx="440.0" cy="100.0" r="3.4" class="hole"/>
+<circle cx="460.0" cy="100.0" r="1.6" class="peg"/>
+<circle cx="480.0" cy="100.0" r="1.6" class="peg"/>
+<circle cx="500.0" cy="100.0" r="8.2" fill="#2b2b2b" class="bead"/><circle cx="500.0" cy="100.0" r="3.4" class="hole"/>
+<circle cx="520.0" cy="100.0" r="8.2" fill="#f4f4f0" class="bead bead-w"/><circle cx="520.0" cy="100.0" r="3.4" class="hole"/>
+<circle cx="540.0" cy="100.0" r="8.2" fill="#2b2b2b" class="bead"/><circle cx="540.0" cy="100.0" r="3.4" class="hole"/>
+<circle cx="560.0" cy="100.0" r="8.2" fill="#f4f4f0" class="bead bead-w"/><circle cx="560.0" cy="100.0" r="3.4" class="hole"/>
+<circle cx="580.0" cy="100.0" r="1.6" class="peg"/>
+<circle cx="20.0" cy="120.0" r="1.6" class="peg"/>
+<circle cx="40.0" cy="120.0" r="1.6" class="peg"/>
+<circle cx="60.0" cy="120.0" r="1.6" class="peg"/>
+<circle cx="80.0" cy="120.0" r="1.6" class="peg"/>
+<circle cx="100.0" cy="120.0" r="1.6" class="peg"/>
+<circle cx="120.0" cy="120.0" r="1.6" class="peg"/>
+<circle cx="140.0" cy="120.0" r="1.6" class="peg"/>
+<circle cx="160.0" cy="120.0" r="1.6" class="peg"/>
+<circle cx="180.0" cy="120.0" r="1.6" class="peg"/>
+<circle cx="200.0" cy="120.0" r="1.6" class="peg"/>
+<circle cx="220.0" cy="120.0" r="1.6" class="peg"/>
+<circle cx="240.0" cy="120.0" r="1.6" class="peg"/>
+<circle cx="260.0" cy="120.0" r="1.6" class="peg"/>
+<circle cx="280.0" cy="120.0" r="1.6" class="peg"/>
+<circle cx="300.0" cy="120.0" r="1.6" class="peg"/>
+<circle cx="320.0" cy="120.0" r="1.6" class="peg"/>
+<circle cx="340.0" cy="120.0" r="1.6" class="peg"/>
+<circle cx="360.0" cy="120.0" r="1.6" class="peg"/>
+<circle cx="380.0" cy="120.0" r="1.6" class="peg"/>
+<circle cx="400.0" cy="120.0" r="1.6" class="peg"/>
+<circle cx="420.0" cy="120.0" r="1.6" class="peg"/>
+<circle cx="440.0" cy="120.0" r="1.6" class="peg"/>
+<circle cx="460.0" cy="120.0" r="1.6" class="peg"/>
+<circle cx="480.0" cy="120.0" r="1.6" class="peg"/>
+<circle cx="500.0" cy="120.0" r="1.6" class="peg"/>
+<circle cx="520.0" cy="120.0" r="1.6" class="peg"/>
+<circle cx="540.0" cy="120.0" r="1.6" class="peg"/>
+<circle cx="560.0" cy="120.0" r="1.6" class="peg"/>
+<circle cx="580.0" cy="120.0" r="1.6" class="peg"/>
+<circle cx="20.0" cy="140.0" r="1.6" class="peg"/>
+<circle cx="40.0" cy="140.0" r="1.6" class="peg"/>
+<circle cx="60.0" cy="140.0" r="1.6" class="peg"/>
+<circle cx="80.0" cy="140.0" r="1.6" class="peg"/>
+<circle cx="100.0" cy="140.0" r="1.6" class="peg"/>
+<circle cx="120.0" cy="140.0" r="1.6" class="peg"/>
+<circle cx="140.0" cy="140.0" r="1.6" class="peg"/>
+<circle cx="160.0" cy="140.0" r="1.6" class="peg"/>
+<circle cx="180.0" cy="140.0" r="1.6" class="peg"/>
+<circle cx="200.0" cy="140.0" r="1.6" class="peg"/>
+<circle cx="220.0" cy="140.0" r="1.6" class="peg"/>
+<circle cx="240.0" cy="140.0" r="1.6" class="peg"/>
+<circle cx="260.0" cy="140.0" r="1.6" class="peg"/>
+<circle cx="280.0" cy="140.0" r="1.6" class="peg"/>
+<circle cx="300.0" cy="140.0" r="1.6" class="peg"/>
+<circle cx="320.0" cy="140.0" r="1.6" class="peg"/>
+<circle cx="340.0" cy="140.0" r="1.6" class="peg"/>
+<circle cx="360.0" cy="140.0" r="1.6" class="peg"/>
+<circle cx="380.0" cy="140.0" r="1.6" class="peg"/>
+<circle cx="400.0" cy="140.0" r="1.6" class="peg"/>
+<circle cx="420.0" cy="140.0" r="1.6" class="peg"/>
+<circle cx="440.0" cy="140.0" r="1.6" class="peg"/>
+<circle cx="460.0" cy="140.0" r="1.6" class="peg"/>
+<circle cx="480.0" cy="140.0" r="1.6" class="peg"/>
+<circle cx="500.0" cy="140.0" r="1.6" class="peg"/>
+<circle cx="520.0" cy="140.0" r="1.6" class="peg"/>
+<circle cx="540.0" cy="140.0" r="1.6" class="peg"/>
+<circle cx="560.0" cy="140.0" r="1.6" class="peg"/>
+<circle cx="580.0" cy="140.0" r="1.6" class="peg"/>
+<circle cx="20.0" cy="160.0" r="1.6" class="peg"/>
+<circle cx="40.0" cy="160.0" r="8.2" fill="#2b2b2b" class="bead"/><circle cx="40.0" cy="160.0" r="3.4" class="hole"/>
+<circle cx="60.0" cy="160.0" r="8.2" fill="#2b2b2b" class="bead"/><circle cx="60.0" cy="160.0" r="3.4" class="hole"/>
+<circle cx="80.0" cy="160.0" r="8.2" fill="#f4f4f0" class="bead bead-w"/><circle cx="80.0" cy="160.0" r="3.4" class="hole"/>
+<circle cx="100.0" cy="160.0" r="8.2" fill="#f4f4f0" class="bead bead-w"/><circle cx="100.0" cy="160.0" r="3.4" class="hole"/>
+<circle cx="120.0" cy="160.0" r="1.6" class="peg"/>
+<circle cx="140.0" cy="160.0" r="1.6" class="peg"/>
+<circle cx="160.0" cy="160.0" r="1.6" class="peg"/>
+<circle cx="180.0" cy="160.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="180.0" cy="160.0" r="3.4" class="hole"/>
+<circle cx="200.0" cy="160.0" r="1.6" class="peg"/>
+<circle cx="220.0" cy="160.0" r="1.6" class="peg"/>
+<circle cx="240.0" cy="160.0" r="1.6" class="peg"/>
+<circle cx="260.0" cy="160.0" r="1.6" class="peg"/>
+<circle cx="280.0" cy="160.0" r="1.6" class="peg"/>
+<circle cx="300.0" cy="160.0" r="1.6" class="peg"/>
+<circle cx="320.0" cy="160.0" r="1.6" class="peg"/>
+<circle cx="340.0" cy="160.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="340.0" cy="160.0" r="3.4" class="hole"/>
+<circle cx="360.0" cy="160.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="360.0" cy="160.0" r="3.4" class="hole"/>
+<circle cx="380.0" cy="160.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="380.0" cy="160.0" r="3.4" class="hole"/>
+<circle cx="400.0" cy="160.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="400.0" cy="160.0" r="3.4" class="hole"/>
+<circle cx="420.0" cy="160.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="420.0" cy="160.0" r="3.4" class="hole"/>
+<circle cx="440.0" cy="160.0" r="1.6" class="peg"/>
+<circle cx="460.0" cy="160.0" r="1.6" class="peg"/>
+<circle cx="480.0" cy="160.0" r="1.6" class="peg"/>
+<circle cx="500.0" cy="160.0" r="1.6" class="peg"/>
+<circle cx="520.0" cy="160.0" r="1.6" class="peg"/>
+<circle cx="540.0" cy="160.0" r="1.6" class="peg"/>
+<circle cx="560.0" cy="160.0" r="1.6" class="peg"/>
+<circle cx="580.0" cy="160.0" r="1.6" class="peg"/>
+<circle cx="20.0" cy="180.0" r="1.6" class="peg"/>
+<circle cx="40.0" cy="180.0" r="8.2" fill="#2b2b2b" class="bead"/><circle cx="40.0" cy="180.0" r="3.4" class="hole"/>
+<circle cx="60.0" cy="180.0" r="8.2" fill="#2b2b2b" class="bead"/><circle cx="60.0" cy="180.0" r="3.4" class="hole"/>
+<circle cx="80.0" cy="180.0" r="8.2" fill="#f4f4f0" class="bead bead-w"/><circle cx="80.0" cy="180.0" r="3.4" class="hole"/>
+<circle cx="100.0" cy="180.0" r="8.2" fill="#f4f4f0" class="bead bead-w"/><circle cx="100.0" cy="180.0" r="3.4" class="hole"/>
+<circle cx="120.0" cy="180.0" r="1.6" class="peg"/>
+<circle cx="140.0" cy="180.0" r="1.6" class="peg"/>
+<circle cx="160.0" cy="180.0" r="1.6" class="peg"/>
+<circle cx="180.0" cy="180.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="180.0" cy="180.0" r="3.4" class="hole"/>
+<circle cx="200.0" cy="180.0" r="1.6" class="peg"/>
+<circle cx="220.0" cy="180.0" r="1.6" class="peg"/>
+<circle cx="240.0" cy="180.0" r="1.6" class="peg"/>
+<circle cx="260.0" cy="180.0" r="1.6" class="peg"/>
+<circle cx="280.0" cy="180.0" r="1.6" class="peg"/>
+<circle cx="300.0" cy="180.0" r="1.6" class="peg"/>
+<circle cx="320.0" cy="180.0" r="1.6" class="peg"/>
+<circle cx="340.0" cy="180.0" r="1.6" class="peg"/>
+<circle cx="360.0" cy="180.0" r="1.6" class="peg"/>
+<circle cx="380.0" cy="180.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="380.0" cy="180.0" r="3.4" class="hole"/>
+<circle cx="400.0" cy="180.0" r="1.6" class="peg"/>
+<circle cx="420.0" cy="180.0" r="1.6" class="peg"/>
+<circle cx="440.0" cy="180.0" r="1.6" class="peg"/>
+<circle cx="460.0" cy="180.0" r="1.6" class="peg"/>
+<circle cx="480.0" cy="180.0" r="1.6" class="peg"/>
+<circle cx="500.0" cy="180.0" r="1.6" class="peg"/>
+<circle cx="520.0" cy="180.0" r="1.6" class="peg"/>
+<circle cx="540.0" cy="180.0" r="1.6" class="peg"/>
+<circle cx="560.0" cy="180.0" r="1.6" class="peg"/>
+<circle cx="580.0" cy="180.0" r="1.6" class="peg"/>
+<circle cx="20.0" cy="200.0" r="1.6" class="peg"/>
+<circle cx="40.0" cy="200.0" r="8.2" fill="#2b2b2b" class="bead"/><circle cx="40.0" cy="200.0" r="3.4" class="hole"/>
+<circle cx="60.0" cy="200.0" r="8.2" fill="#2b2b2b" class="bead"/><circle cx="60.0" cy="200.0" r="3.4" class="hole"/>
+<circle cx="80.0" cy="200.0" r="8.2" fill="#f4f4f0" class="bead bead-w"/><circle cx="80.0" cy="200.0" r="3.4" class="hole"/>
+<circle cx="100.0" cy="200.0" r="8.2" fill="#f4f4f0" class="bead bead-w"/><circle cx="100.0" cy="200.0" r="3.4" class="hole"/>
+<circle cx="120.0" cy="200.0" r="1.6" class="peg"/>
+<circle cx="140.0" cy="200.0" r="1.6" class="peg"/>
+<circle cx="160.0" cy="200.0" r="1.6" class="peg"/>
+<circle cx="180.0" cy="200.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="180.0" cy="200.0" r="3.4" class="hole"/>
+<circle cx="200.0" cy="200.0" r="1.6" class="peg"/>
+<circle cx="220.0" cy="200.0" r="1.6" class="peg"/>
+<circle cx="240.0" cy="200.0" r="1.6" class="peg"/>
+<circle cx="260.0" cy="200.0" r="1.6" class="peg"/>
+<circle cx="280.0" cy="200.0" r="1.6" class="peg"/>
+<circle cx="300.0" cy="200.0" r="1.6" class="peg"/>
+<circle cx="320.0" cy="200.0" r="1.6" class="peg"/>
+<circle cx="340.0" cy="200.0" r="1.6" class="peg"/>
+<circle cx="360.0" cy="200.0" r="1.6" class="peg"/>
+<circle cx="380.0" cy="200.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="380.0" cy="200.0" r="3.4" class="hole"/>
+<circle cx="400.0" cy="200.0" r="1.6" class="peg"/>
+<circle cx="420.0" cy="200.0" r="1.6" class="peg"/>
+<circle cx="440.0" cy="200.0" r="1.6" class="peg"/>
+<circle cx="460.0" cy="200.0" r="1.6" class="peg"/>
+<circle cx="480.0" cy="200.0" r="1.6" class="peg"/>
+<circle cx="500.0" cy="200.0" r="1.6" class="peg"/>
+<circle cx="520.0" cy="200.0" r="1.6" class="peg"/>
+<circle cx="540.0" cy="200.0" r="1.6" class="peg"/>
+<circle cx="560.0" cy="200.0" r="1.6" class="peg"/>
+<circle cx="580.0" cy="200.0" r="1.6" class="peg"/>
+<circle cx="20.0" cy="220.0" r="1.6" class="peg"/>
+<circle cx="40.0" cy="220.0" r="8.2" fill="#2b2b2b" class="bead"/><circle cx="40.0" cy="220.0" r="3.4" class="hole"/>
+<circle cx="60.0" cy="220.0" r="8.2" fill="#2b2b2b" class="bead"/><circle cx="60.0" cy="220.0" r="3.4" class="hole"/>
+<circle cx="80.0" cy="220.0" r="8.2" fill="#f4f4f0" class="bead bead-w"/><circle cx="80.0" cy="220.0" r="3.4" class="hole"/>
+<circle cx="100.0" cy="220.0" r="8.2" fill="#f4f4f0" class="bead bead-w"/><circle cx="100.0" cy="220.0" r="3.4" class="hole"/>
+<circle cx="120.0" cy="220.0" r="1.6" class="peg"/>
+<circle cx="140.0" cy="220.0" r="1.6" class="peg"/>
+<circle cx="160.0" cy="220.0" r="1.6" class="peg"/>
+<circle cx="180.0" cy="220.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="180.0" cy="220.0" r="3.4" class="hole"/>
+<circle cx="200.0" cy="220.0" r="1.6" class="peg"/>
+<circle cx="220.0" cy="220.0" r="1.6" class="peg"/>
+<circle cx="240.0" cy="220.0" r="1.6" class="peg"/>
+<circle cx="260.0" cy="220.0" r="1.6" class="peg"/>
+<circle cx="280.0" cy="220.0" r="1.6" class="peg"/>
+<circle cx="300.0" cy="220.0" r="1.6" class="peg"/>
+<circle cx="320.0" cy="220.0" r="1.6" class="peg"/>
+<circle cx="340.0" cy="220.0" r="1.6" class="peg"/>
+<circle cx="360.0" cy="220.0" r="1.6" class="peg"/>
+<circle cx="380.0" cy="220.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="380.0" cy="220.0" r="3.4" class="hole"/>
+<circle cx="400.0" cy="220.0" r="1.6" class="peg"/>
+<circle cx="420.0" cy="220.0" r="1.6" class="peg"/>
+<circle cx="440.0" cy="220.0" r="1.6" class="peg"/>
+<circle cx="460.0" cy="220.0" r="1.6" class="peg"/>
+<circle cx="480.0" cy="220.0" r="1.6" class="peg"/>
+<circle cx="500.0" cy="220.0" r="1.6" class="peg"/>
+<circle cx="520.0" cy="220.0" r="1.6" class="peg"/>
+<circle cx="540.0" cy="220.0" r="1.6" class="peg"/>
+<circle cx="560.0" cy="220.0" r="1.6" class="peg"/>
+<circle cx="580.0" cy="220.0" r="1.6" class="peg"/>
+<circle cx="20.0" cy="240.0" r="1.6" class="peg"/>
+<circle cx="40.0" cy="240.0" r="1.6" class="peg"/>
+<circle cx="60.0" cy="240.0" r="1.6" class="peg"/>
+<circle cx="80.0" cy="240.0" r="1.6" class="peg"/>
+<circle cx="100.0" cy="240.0" r="1.6" class="peg"/>
+<circle cx="120.0" cy="240.0" r="1.6" class="peg"/>
+<circle cx="140.0" cy="240.0" r="1.6" class="peg"/>
+<circle cx="160.0" cy="240.0" r="1.6" class="peg"/>
+<circle cx="180.0" cy="240.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="180.0" cy="240.0" r="3.4" class="hole"/>
+<circle cx="200.0" cy="240.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="200.0" cy="240.0" r="3.4" class="hole"/>
+<circle cx="220.0" cy="240.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="220.0" cy="240.0" r="3.4" class="hole"/>
+<circle cx="240.0" cy="240.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="240.0" cy="240.0" r="3.4" class="hole"/>
+<circle cx="260.0" cy="240.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="260.0" cy="240.0" r="3.4" class="hole"/>
+<circle cx="280.0" cy="240.0" r="1.6" class="peg"/>
+<circle cx="300.0" cy="240.0" r="1.6" class="peg"/>
+<circle cx="320.0" cy="240.0" r="1.6" class="peg"/>
+<circle cx="340.0" cy="240.0" r="1.6" class="peg"/>
+<circle cx="360.0" cy="240.0" r="1.6" class="peg"/>
+<circle cx="380.0" cy="240.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="380.0" cy="240.0" r="3.4" class="hole"/>
+<circle cx="400.0" cy="240.0" r="1.6" class="peg"/>
+<circle cx="420.0" cy="240.0" r="1.6" class="peg"/>
+<circle cx="440.0" cy="240.0" r="1.6" class="peg"/>
+<circle cx="460.0" cy="240.0" r="1.6" class="peg"/>
+<circle cx="480.0" cy="240.0" r="1.6" class="peg"/>
+<circle cx="500.0" cy="240.0" r="1.6" class="peg"/>
+<circle cx="520.0" cy="240.0" r="1.6" class="peg"/>
+<circle cx="540.0" cy="240.0" r="1.6" class="peg"/>
+<circle cx="560.0" cy="240.0" r="1.6" class="peg"/>
+<circle cx="580.0" cy="240.0" r="1.6" class="peg"/>
+<circle cx="20.0" cy="260.0" r="1.6" class="peg"/>
+<circle cx="40.0" cy="260.0" r="1.6" class="peg"/>
+<circle cx="60.0" cy="260.0" r="1.6" class="peg"/>
+<circle cx="80.0" cy="260.0" r="1.6" class="peg"/>
+<circle cx="100.0" cy="260.0" r="1.6" class="peg"/>
+<circle cx="120.0" cy="260.0" r="1.6" class="peg"/>
+<circle cx="140.0" cy="260.0" r="1.6" class="peg"/>
+<circle cx="160.0" cy="260.0" r="1.6" class="peg"/>
+<circle cx="180.0" cy="260.0" r="1.6" class="peg"/>
+<circle cx="200.0" cy="260.0" r="1.6" class="peg"/>
+<circle cx="220.0" cy="260.0" r="1.6" class="peg"/>
+<circle cx="240.0" cy="260.0" r="1.6" class="peg"/>
+<circle cx="260.0" cy="260.0" r="1.6" class="peg"/>
+<circle cx="280.0" cy="260.0" r="1.6" class="peg"/>
+<circle cx="300.0" cy="260.0" r="1.6" class="peg"/>
+<circle cx="320.0" cy="260.0" r="1.6" class="peg"/>
+<circle cx="340.0" cy="260.0" r="1.6" class="peg"/>
+<circle cx="360.0" cy="260.0" r="1.6" class="peg"/>
+<circle cx="380.0" cy="260.0" r="1.6" class="peg"/>
+<circle cx="400.0" cy="260.0" r="1.6" class="peg"/>
+<circle cx="420.0" cy="260.0" r="1.6" class="peg"/>
+<circle cx="440.0" cy="260.0" r="1.6" class="peg"/>
+<circle cx="460.0" cy="260.0" r="1.6" class="peg"/>
+<circle cx="480.0" cy="260.0" r="1.6" class="peg"/>
+<circle cx="500.0" cy="260.0" r="1.6" class="peg"/>
+<circle cx="520.0" cy="260.0" r="1.6" class="peg"/>
+<circle cx="540.0" cy="260.0" r="1.6" class="peg"/>
+<circle cx="560.0" cy="260.0" r="1.6" class="peg"/>
+<circle cx="580.0" cy="260.0" r="1.6" class="peg"/>
+<circle cx="20.0" cy="280.0" r="1.6" class="peg"/>
+<circle cx="40.0" cy="280.0" r="1.6" class="peg"/>
+<circle cx="60.0" cy="280.0" r="1.6" class="peg"/>
+<circle cx="80.0" cy="280.0" r="1.6" class="peg"/>
+<circle cx="100.0" cy="280.0" r="1.6" class="peg"/>
+<circle cx="120.0" cy="280.0" r="1.6" class="peg"/>
+<circle cx="140.0" cy="280.0" r="1.6" class="peg"/>
+<circle cx="160.0" cy="280.0" r="1.6" class="peg"/>
+<circle cx="180.0" cy="280.0" r="1.6" class="peg"/>
+<circle cx="200.0" cy="280.0" r="1.6" class="peg"/>
+<circle cx="220.0" cy="280.0" r="1.6" class="peg"/>
+<circle cx="240.0" cy="280.0" r="1.6" class="peg"/>
+<circle cx="260.0" cy="280.0" r="1.6" class="peg"/>
+<circle cx="280.0" cy="280.0" r="1.6" class="peg"/>
+<circle cx="300.0" cy="280.0" r="1.6" class="peg"/>
+<circle cx="320.0" cy="280.0" r="1.6" class="peg"/>
+<circle cx="340.0" cy="280.0" r="1.6" class="peg"/>
+<circle cx="360.0" cy="280.0" r="1.6" class="peg"/>
+<circle cx="380.0" cy="280.0" r="1.6" class="peg"/>
+<circle cx="400.0" cy="280.0" r="1.6" class="peg"/>
+<circle cx="420.0" cy="280.0" r="1.6" class="peg"/>
+<circle cx="440.0" cy="280.0" r="1.6" class="peg"/>
+<circle cx="460.0" cy="280.0" r="1.6" class="peg"/>
+<circle cx="480.0" cy="280.0" r="1.6" class="peg"/>
+<circle cx="500.0" cy="280.0" r="1.6" class="peg"/>
+<circle cx="520.0" cy="280.0" r="1.6" class="peg"/>
+<circle cx="540.0" cy="280.0" r="1.6" class="peg"/>
+<circle cx="560.0" cy="280.0" r="1.6" class="peg"/>
+<circle cx="580.0" cy="280.0" r="1.6" class="peg"/>
+<circle cx="20.0" cy="300.0" r="1.6" class="peg"/>
+<circle cx="40.0" cy="300.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="40.0" cy="300.0" r="3.4" class="hole"/>
+<circle cx="60.0" cy="300.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="60.0" cy="300.0" r="3.4" class="hole"/>
+<circle cx="80.0" cy="300.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="80.0" cy="300.0" r="3.4" class="hole"/>
+<circle cx="100.0" cy="300.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="100.0" cy="300.0" r="3.4" class="hole"/>
+<circle cx="120.0" cy="300.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="120.0" cy="300.0" r="3.4" class="hole"/>
+<circle cx="140.0" cy="300.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="140.0" cy="300.0" r="3.4" class="hole"/>
+<circle cx="160.0" cy="300.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="160.0" cy="300.0" r="3.4" class="hole"/>
+<circle cx="180.0" cy="300.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="180.0" cy="300.0" r="3.4" class="hole"/>
+<circle cx="200.0" cy="300.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="200.0" cy="300.0" r="3.4" class="hole"/>
+<circle cx="220.0" cy="300.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="220.0" cy="300.0" r="3.4" class="hole"/>
+<circle cx="240.0" cy="300.0" r="1.6" class="peg"/>
+<circle cx="260.0" cy="300.0" r="1.6" class="peg"/>
+<circle cx="280.0" cy="300.0" r="1.6" class="peg"/>
+<circle cx="300.0" cy="300.0" r="1.6" class="peg"/>
+<circle cx="320.0" cy="300.0" r="1.6" class="peg"/>
+<circle cx="340.0" cy="300.0" r="1.6" class="peg"/>
+<circle cx="360.0" cy="300.0" r="1.6" class="peg"/>
+<circle cx="380.0" cy="300.0" r="1.6" class="peg"/>
+<circle cx="400.0" cy="300.0" r="1.6" class="peg"/>
+<circle cx="420.0" cy="300.0" r="1.6" class="peg"/>
+<circle cx="440.0" cy="300.0" r="1.6" class="peg"/>
+<circle cx="460.0" cy="300.0" r="1.6" class="peg"/>
+<circle cx="480.0" cy="300.0" r="1.6" class="peg"/>
+<circle cx="500.0" cy="300.0" r="1.6" class="peg"/>
+<circle cx="520.0" cy="300.0" r="1.6" class="peg"/>
+<circle cx="540.0" cy="300.0" r="1.6" class="peg"/>
+<circle cx="560.0" cy="300.0" r="1.6" class="peg"/>
+<circle cx="580.0" cy="300.0" r="1.6" class="peg"/>
+<circle cx="20.0" cy="320.0" r="1.6" class="peg"/>
+<circle cx="40.0" cy="320.0" r="1.6" class="peg"/>
+<circle cx="60.0" cy="320.0" r="1.6" class="peg"/>
+<circle cx="80.0" cy="320.0" r="1.6" class="peg"/>
+<circle cx="100.0" cy="320.0" r="1.6" class="peg"/>
+<circle cx="120.0" cy="320.0" r="1.6" class="peg"/>
+<circle cx="140.0" cy="320.0" r="1.6" class="peg"/>
+<circle cx="160.0" cy="320.0" r="1.6" class="peg"/>
+<circle cx="180.0" cy="320.0" r="1.6" class="peg"/>
+<circle cx="200.0" cy="320.0" r="1.6" class="peg"/>
+<circle cx="220.0" cy="320.0" r="1.6" class="peg"/>
+<circle cx="240.0" cy="320.0" r="1.6" class="peg"/>
+<circle cx="260.0" cy="320.0" r="1.6" class="peg"/>
+<circle cx="280.0" cy="320.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="280.0" cy="320.0" r="3.4" class="hole"/>
+<circle cx="300.0" cy="320.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="300.0" cy="320.0" r="3.4" class="hole"/>
+<circle cx="320.0" cy="320.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="320.0" cy="320.0" r="3.4" class="hole"/>
+<circle cx="340.0" cy="320.0" r="1.6" class="peg"/>
+<circle cx="360.0" cy="320.0" r="1.6" class="peg"/>
+<circle cx="380.0" cy="320.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="380.0" cy="320.0" r="3.4" class="hole"/>
+<circle cx="400.0" cy="320.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="400.0" cy="320.0" r="3.4" class="hole"/>
+<circle cx="420.0" cy="320.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="420.0" cy="320.0" r="3.4" class="hole"/>
+<circle cx="440.0" cy="320.0" r="1.6" class="peg"/>
+<circle cx="460.0" cy="320.0" r="1.6" class="peg"/>
+<circle cx="480.0" cy="320.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="480.0" cy="320.0" r="3.4" class="hole"/>
+<circle cx="500.0" cy="320.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="500.0" cy="320.0" r="3.4" class="hole"/>
+<circle cx="520.0" cy="320.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="520.0" cy="320.0" r="3.4" class="hole"/>
+<circle cx="540.0" cy="320.0" r="1.6" class="peg"/>
+<circle cx="560.0" cy="320.0" r="1.6" class="peg"/>
+<circle cx="580.0" cy="320.0" r="1.6" class="peg"/>
+<circle cx="20.0" cy="340.0" r="1.6" class="peg"/>
+<circle cx="40.0" cy="340.0" r="1.6" class="peg"/>
+<circle cx="60.0" cy="340.0" r="1.6" class="peg"/>
+<circle cx="80.0" cy="340.0" r="1.6" class="peg"/>
+<circle cx="100.0" cy="340.0" r="1.6" class="peg"/>
+<circle cx="120.0" cy="340.0" r="1.6" class="peg"/>
+<circle cx="140.0" cy="340.0" r="1.6" class="peg"/>
+<circle cx="160.0" cy="340.0" r="1.6" class="peg"/>
+<circle cx="180.0" cy="340.0" r="1.6" class="peg"/>
+<circle cx="200.0" cy="340.0" r="1.6" class="peg"/>
+<circle cx="220.0" cy="340.0" r="1.6" class="peg"/>
+<circle cx="240.0" cy="340.0" r="1.6" class="peg"/>
+<circle cx="260.0" cy="340.0" r="1.6" class="peg"/>
+<circle cx="280.0" cy="340.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="280.0" cy="340.0" r="3.4" class="hole"/>
+<circle cx="300.0" cy="340.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="300.0" cy="340.0" r="3.4" class="hole"/>
+<circle cx="320.0" cy="340.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="320.0" cy="340.0" r="3.4" class="hole"/>
+<circle cx="340.0" cy="340.0" r="1.6" class="peg"/>
+<circle cx="360.0" cy="340.0" r="1.6" class="peg"/>
+<circle cx="380.0" cy="340.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="380.0" cy="340.0" r="3.4" class="hole"/>
+<circle cx="400.0" cy="340.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="400.0" cy="340.0" r="3.4" class="hole"/>
+<circle cx="420.0" cy="340.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="420.0" cy="340.0" r="3.4" class="hole"/>
+<circle cx="440.0" cy="340.0" r="1.6" class="peg"/>
+<circle cx="460.0" cy="340.0" r="1.6" class="peg"/>
+<circle cx="480.0" cy="340.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="480.0" cy="340.0" r="3.4" class="hole"/>
+<circle cx="500.0" cy="340.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="500.0" cy="340.0" r="3.4" class="hole"/>
+<circle cx="520.0" cy="340.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="520.0" cy="340.0" r="3.4" class="hole"/>
+<circle cx="540.0" cy="340.0" r="1.6" class="peg"/>
+<circle cx="560.0" cy="340.0" r="1.6" class="peg"/>
+<circle cx="580.0" cy="340.0" r="1.6" class="peg"/>
+<circle cx="20.0" cy="360.0" r="1.6" class="peg"/>
+<circle cx="40.0" cy="360.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="40.0" cy="360.0" r="3.4" class="hole"/>
+<circle cx="60.0" cy="360.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="60.0" cy="360.0" r="3.4" class="hole"/>
+<circle cx="80.0" cy="360.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="80.0" cy="360.0" r="3.4" class="hole"/>
+<circle cx="100.0" cy="360.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="100.0" cy="360.0" r="3.4" class="hole"/>
+<circle cx="120.0" cy="360.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="120.0" cy="360.0" r="3.4" class="hole"/>
+<circle cx="140.0" cy="360.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="140.0" cy="360.0" r="3.4" class="hole"/>
+<circle cx="160.0" cy="360.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="160.0" cy="360.0" r="3.4" class="hole"/>
+<circle cx="180.0" cy="360.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="180.0" cy="360.0" r="3.4" class="hole"/>
+<circle cx="200.0" cy="360.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="200.0" cy="360.0" r="3.4" class="hole"/>
+<circle cx="220.0" cy="360.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="220.0" cy="360.0" r="3.4" class="hole"/>
+<circle cx="240.0" cy="360.0" r="1.6" class="peg"/>
+<circle cx="260.0" cy="360.0" r="1.6" class="peg"/>
+<circle cx="280.0" cy="360.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="280.0" cy="360.0" r="3.4" class="hole"/>
+<circle cx="300.0" cy="360.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="300.0" cy="360.0" r="3.4" class="hole"/>
+<circle cx="320.0" cy="360.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="320.0" cy="360.0" r="3.4" class="hole"/>
+<circle cx="340.0" cy="360.0" r="1.6" class="peg"/>
+<circle cx="360.0" cy="360.0" r="1.6" class="peg"/>
+<circle cx="380.0" cy="360.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="380.0" cy="360.0" r="3.4" class="hole"/>
+<circle cx="400.0" cy="360.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="400.0" cy="360.0" r="3.4" class="hole"/>
+<circle cx="420.0" cy="360.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="420.0" cy="360.0" r="3.4" class="hole"/>
+<circle cx="440.0" cy="360.0" r="1.6" class="peg"/>
+<circle cx="460.0" cy="360.0" r="1.6" class="peg"/>
+<circle cx="480.0" cy="360.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="480.0" cy="360.0" r="3.4" class="hole"/>
+<circle cx="500.0" cy="360.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="500.0" cy="360.0" r="3.4" class="hole"/>
+<circle cx="520.0" cy="360.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="520.0" cy="360.0" r="3.4" class="hole"/>
+<circle cx="540.0" cy="360.0" r="1.6" class="peg"/>
+<circle cx="560.0" cy="360.0" r="1.6" class="peg"/>
+<circle cx="580.0" cy="360.0" r="1.6" class="peg"/>
+<circle cx="20.0" cy="380.0" r="1.6" class="peg"/>
+<circle cx="40.0" cy="380.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="40.0" cy="380.0" r="3.4" class="hole"/>
+<circle cx="60.0" cy="380.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="60.0" cy="380.0" r="3.4" class="hole"/>
+<circle cx="80.0" cy="380.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="80.0" cy="380.0" r="3.4" class="hole"/>
+<circle cx="100.0" cy="380.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="100.0" cy="380.0" r="3.4" class="hole"/>
+<circle cx="120.0" cy="380.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="120.0" cy="380.0" r="3.4" class="hole"/>
+<circle cx="140.0" cy="380.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="140.0" cy="380.0" r="3.4" class="hole"/>
+<circle cx="160.0" cy="380.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="160.0" cy="380.0" r="3.4" class="hole"/>
+<circle cx="180.0" cy="380.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="180.0" cy="380.0" r="3.4" class="hole"/>
+<circle cx="200.0" cy="380.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="200.0" cy="380.0" r="3.4" class="hole"/>
+<circle cx="220.0" cy="380.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="220.0" cy="380.0" r="3.4" class="hole"/>
+<circle cx="240.0" cy="380.0" r="1.6" class="peg"/>
+<circle cx="260.0" cy="380.0" r="1.6" class="peg"/>
+<circle cx="280.0" cy="380.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="280.0" cy="380.0" r="3.4" class="hole"/>
+<circle cx="300.0" cy="380.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="300.0" cy="380.0" r="3.4" class="hole"/>
+<circle cx="320.0" cy="380.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="320.0" cy="380.0" r="3.4" class="hole"/>
+<circle cx="340.0" cy="380.0" r="1.6" class="peg"/>
+<circle cx="360.0" cy="380.0" r="1.6" class="peg"/>
+<circle cx="380.0" cy="380.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="380.0" cy="380.0" r="3.4" class="hole"/>
+<circle cx="400.0" cy="380.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="400.0" cy="380.0" r="3.4" class="hole"/>
+<circle cx="420.0" cy="380.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="420.0" cy="380.0" r="3.4" class="hole"/>
+<circle cx="440.0" cy="380.0" r="1.6" class="peg"/>
+<circle cx="460.0" cy="380.0" r="1.6" class="peg"/>
+<circle cx="480.0" cy="380.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="480.0" cy="380.0" r="3.4" class="hole"/>
+<circle cx="500.0" cy="380.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="500.0" cy="380.0" r="3.4" class="hole"/>
+<circle cx="520.0" cy="380.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="520.0" cy="380.0" r="3.4" class="hole"/>
+<circle cx="540.0" cy="380.0" r="1.6" class="peg"/>
+<circle cx="560.0" cy="380.0" r="1.6" class="peg"/>
+<circle cx="580.0" cy="380.0" r="1.6" class="peg"/>
+<circle cx="20.0" cy="400.0" r="1.6" class="peg"/>
+<circle cx="40.0" cy="400.0" r="1.6" class="peg"/>
+<circle cx="60.0" cy="400.0" r="1.6" class="peg"/>
+<circle cx="80.0" cy="400.0" r="1.6" class="peg"/>
+<circle cx="100.0" cy="400.0" r="1.6" class="peg"/>
+<circle cx="120.0" cy="400.0" r="1.6" class="peg"/>
+<circle cx="140.0" cy="400.0" r="1.6" class="peg"/>
+<circle cx="160.0" cy="400.0" r="1.6" class="peg"/>
+<circle cx="180.0" cy="400.0" r="1.6" class="peg"/>
+<circle cx="200.0" cy="400.0" r="1.6" class="peg"/>
+<circle cx="220.0" cy="400.0" r="1.6" class="peg"/>
+<circle cx="240.0" cy="400.0" r="1.6" class="peg"/>
+<circle cx="260.0" cy="400.0" r="1.6" class="peg"/>
+<circle cx="280.0" cy="400.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="280.0" cy="400.0" r="3.4" class="hole"/>
+<circle cx="300.0" cy="400.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="300.0" cy="400.0" r="3.4" class="hole"/>
+<circle cx="320.0" cy="400.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="320.0" cy="400.0" r="3.4" class="hole"/>
+<circle cx="340.0" cy="400.0" r="1.6" class="peg"/>
+<circle cx="360.0" cy="400.0" r="1.6" class="peg"/>
+<circle cx="380.0" cy="400.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="380.0" cy="400.0" r="3.4" class="hole"/>
+<circle cx="400.0" cy="400.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="400.0" cy="400.0" r="3.4" class="hole"/>
+<circle cx="420.0" cy="400.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="420.0" cy="400.0" r="3.4" class="hole"/>
+<circle cx="440.0" cy="400.0" r="1.6" class="peg"/>
+<circle cx="460.0" cy="400.0" r="1.6" class="peg"/>
+<circle cx="480.0" cy="400.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="480.0" cy="400.0" r="3.4" class="hole"/>
+<circle cx="500.0" cy="400.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="500.0" cy="400.0" r="3.4" class="hole"/>
+<circle cx="520.0" cy="400.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="520.0" cy="400.0" r="3.4" class="hole"/>
+<circle cx="540.0" cy="400.0" r="1.6" class="peg"/>
+<circle cx="560.0" cy="400.0" r="1.6" class="peg"/>
+<circle cx="580.0" cy="400.0" r="1.6" class="peg"/>
+<circle cx="20.0" cy="420.0" r="1.6" class="peg"/>
+<circle cx="40.0" cy="420.0" r="1.6" class="peg"/>
+<circle cx="60.0" cy="420.0" r="1.6" class="peg"/>
+<circle cx="80.0" cy="420.0" r="1.6" class="peg"/>
+<circle cx="100.0" cy="420.0" r="1.6" class="peg"/>
+<circle cx="120.0" cy="420.0" r="1.6" class="peg"/>
+<circle cx="140.0" cy="420.0" r="1.6" class="peg"/>
+<circle cx="160.0" cy="420.0" r="1.6" class="peg"/>
+<circle cx="180.0" cy="420.0" r="1.6" class="peg"/>
+<circle cx="200.0" cy="420.0" r="1.6" class="peg"/>
+<circle cx="220.0" cy="420.0" r="1.6" class="peg"/>
+<circle cx="240.0" cy="420.0" r="1.6" class="peg"/>
+<circle cx="260.0" cy="420.0" r="1.6" class="peg"/>
+<circle cx="280.0" cy="420.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="280.0" cy="420.0" r="3.4" class="hole"/>
+<circle cx="300.0" cy="420.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="300.0" cy="420.0" r="3.4" class="hole"/>
+<circle cx="320.0" cy="420.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="320.0" cy="420.0" r="3.4" class="hole"/>
+<circle cx="340.0" cy="420.0" r="1.6" class="peg"/>
+<circle cx="360.0" cy="420.0" r="1.6" class="peg"/>
+<circle cx="380.0" cy="420.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="380.0" cy="420.0" r="3.4" class="hole"/>
+<circle cx="400.0" cy="420.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="400.0" cy="420.0" r="3.4" class="hole"/>
+<circle cx="420.0" cy="420.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="420.0" cy="420.0" r="3.4" class="hole"/>
+<circle cx="440.0" cy="420.0" r="1.6" class="peg"/>
+<circle cx="460.0" cy="420.0" r="1.6" class="peg"/>
+<circle cx="480.0" cy="420.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="480.0" cy="420.0" r="3.4" class="hole"/>
+<circle cx="500.0" cy="420.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="500.0" cy="420.0" r="3.4" class="hole"/>
+<circle cx="520.0" cy="420.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="520.0" cy="420.0" r="3.4" class="hole"/>
+<circle cx="540.0" cy="420.0" r="1.6" class="peg"/>
+<circle cx="560.0" cy="420.0" r="1.6" class="peg"/>
+<circle cx="580.0" cy="420.0" r="1.6" class="peg"/>
+<circle cx="20.0" cy="440.0" r="1.6" class="peg"/>
+<circle cx="40.0" cy="440.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="40.0" cy="440.0" r="3.4" class="hole"/>
+<circle cx="60.0" cy="440.0" r="1.6" class="peg"/>
+<circle cx="80.0" cy="440.0" r="1.6" class="peg"/>
+<circle cx="100.0" cy="440.0" r="1.6" class="peg"/>
+<circle cx="120.0" cy="440.0" r="1.6" class="peg"/>
+<circle cx="140.0" cy="440.0" r="1.6" class="peg"/>
+<circle cx="160.0" cy="440.0" r="1.6" class="peg"/>
+<circle cx="180.0" cy="440.0" r="1.6" class="peg"/>
+<circle cx="200.0" cy="440.0" r="1.6" class="peg"/>
+<circle cx="220.0" cy="440.0" r="1.6" class="peg"/>
+<circle cx="240.0" cy="440.0" r="1.6" class="peg"/>
+<circle cx="260.0" cy="440.0" r="1.6" class="peg"/>
+<circle cx="280.0" cy="440.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="280.0" cy="440.0" r="3.4" class="hole"/>
+<circle cx="300.0" cy="440.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="300.0" cy="440.0" r="3.4" class="hole"/>
+<circle cx="320.0" cy="440.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="320.0" cy="440.0" r="3.4" class="hole"/>
+<circle cx="340.0" cy="440.0" r="1.6" class="peg"/>
+<circle cx="360.0" cy="440.0" r="1.6" class="peg"/>
+<circle cx="380.0" cy="440.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="380.0" cy="440.0" r="3.4" class="hole"/>
+<circle cx="400.0" cy="440.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="400.0" cy="440.0" r="3.4" class="hole"/>
+<circle cx="420.0" cy="440.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="420.0" cy="440.0" r="3.4" class="hole"/>
+<circle cx="440.0" cy="440.0" r="1.6" class="peg"/>
+<circle cx="460.0" cy="440.0" r="1.6" class="peg"/>
+<circle cx="480.0" cy="440.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="480.0" cy="440.0" r="3.4" class="hole"/>
+<circle cx="500.0" cy="440.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="500.0" cy="440.0" r="3.4" class="hole"/>
+<circle cx="520.0" cy="440.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="520.0" cy="440.0" r="3.4" class="hole"/>
+<circle cx="540.0" cy="440.0" r="1.6" class="peg"/>
+<circle cx="560.0" cy="440.0" r="1.6" class="peg"/>
+<circle cx="580.0" cy="440.0" r="1.6" class="peg"/>
+<circle cx="20.0" cy="460.0" r="1.6" class="peg"/>
+<circle cx="40.0" cy="460.0" r="1.6" class="peg"/>
+<circle cx="60.0" cy="460.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="60.0" cy="460.0" r="3.4" class="hole"/>
+<circle cx="80.0" cy="460.0" r="1.6" class="peg"/>
+<circle cx="100.0" cy="460.0" r="1.6" class="peg"/>
+<circle cx="120.0" cy="460.0" r="1.6" class="peg"/>
+<circle cx="140.0" cy="460.0" r="1.6" class="peg"/>
+<circle cx="160.0" cy="460.0" r="1.6" class="peg"/>
+<circle cx="180.0" cy="460.0" r="1.6" class="peg"/>
+<circle cx="200.0" cy="460.0" r="1.6" class="peg"/>
+<circle cx="220.0" cy="460.0" r="1.6" class="peg"/>
+<circle cx="240.0" cy="460.0" r="1.6" class="peg"/>
+<circle cx="260.0" cy="460.0" r="1.6" class="peg"/>
+<circle cx="280.0" cy="460.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="280.0" cy="460.0" r="3.4" class="hole"/>
+<circle cx="300.0" cy="460.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="300.0" cy="460.0" r="3.4" class="hole"/>
+<circle cx="320.0" cy="460.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="320.0" cy="460.0" r="3.4" class="hole"/>
+<circle cx="340.0" cy="460.0" r="1.6" class="peg"/>
+<circle cx="360.0" cy="460.0" r="1.6" class="peg"/>
+<circle cx="380.0" cy="460.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="380.0" cy="460.0" r="3.4" class="hole"/>
+<circle cx="400.0" cy="460.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="400.0" cy="460.0" r="3.4" class="hole"/>
+<circle cx="420.0" cy="460.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="420.0" cy="460.0" r="3.4" class="hole"/>
+<circle cx="440.0" cy="460.0" r="1.6" class="peg"/>
+<circle cx="460.0" cy="460.0" r="1.6" class="peg"/>
+<circle cx="480.0" cy="460.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="480.0" cy="460.0" r="3.4" class="hole"/>
+<circle cx="500.0" cy="460.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="500.0" cy="460.0" r="3.4" class="hole"/>
+<circle cx="520.0" cy="460.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="520.0" cy="460.0" r="3.4" class="hole"/>
+<circle cx="540.0" cy="460.0" r="1.6" class="peg"/>
+<circle cx="560.0" cy="460.0" r="1.6" class="peg"/>
+<circle cx="580.0" cy="460.0" r="1.6" class="peg"/>
+<circle cx="20.0" cy="480.0" r="1.6" class="peg"/>
+<circle cx="40.0" cy="480.0" r="1.6" class="peg"/>
+<circle cx="60.0" cy="480.0" r="1.6" class="peg"/>
+<circle cx="80.0" cy="480.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="80.0" cy="480.0" r="3.4" class="hole"/>
+<circle cx="100.0" cy="480.0" r="1.6" class="peg"/>
+<circle cx="120.0" cy="480.0" r="1.6" class="peg"/>
+<circle cx="140.0" cy="480.0" r="1.6" class="peg"/>
+<circle cx="160.0" cy="480.0" r="1.6" class="peg"/>
+<circle cx="180.0" cy="480.0" r="1.6" class="peg"/>
+<circle cx="200.0" cy="480.0" r="1.6" class="peg"/>
+<circle cx="220.0" cy="480.0" r="1.6" class="peg"/>
+<circle cx="240.0" cy="480.0" r="1.6" class="peg"/>
+<circle cx="260.0" cy="480.0" r="1.6" class="peg"/>
+<circle cx="280.0" cy="480.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="280.0" cy="480.0" r="3.4" class="hole"/>
+<circle cx="300.0" cy="480.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="300.0" cy="480.0" r="3.4" class="hole"/>
+<circle cx="320.0" cy="480.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="320.0" cy="480.0" r="3.4" class="hole"/>
+<circle cx="340.0" cy="480.0" r="1.6" class="peg"/>
+<circle cx="360.0" cy="480.0" r="1.6" class="peg"/>
+<circle cx="380.0" cy="480.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="380.0" cy="480.0" r="3.4" class="hole"/>
+<circle cx="400.0" cy="480.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="400.0" cy="480.0" r="3.4" class="hole"/>
+<circle cx="420.0" cy="480.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="420.0" cy="480.0" r="3.4" class="hole"/>
+<circle cx="440.0" cy="480.0" r="1.6" class="peg"/>
+<circle cx="460.0" cy="480.0" r="1.6" class="peg"/>
+<circle cx="480.0" cy="480.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="480.0" cy="480.0" r="3.4" class="hole"/>
+<circle cx="500.0" cy="480.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="500.0" cy="480.0" r="3.4" class="hole"/>
+<circle cx="520.0" cy="480.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="520.0" cy="480.0" r="3.4" class="hole"/>
+<circle cx="540.0" cy="480.0" r="1.6" class="peg"/>
+<circle cx="560.0" cy="480.0" r="1.6" class="peg"/>
+<circle cx="580.0" cy="480.0" r="1.6" class="peg"/>
+<circle cx="20.0" cy="500.0" r="1.6" class="peg"/>
+<circle cx="40.0" cy="500.0" r="1.6" class="peg"/>
+<circle cx="60.0" cy="500.0" r="1.6" class="peg"/>
+<circle cx="80.0" cy="500.0" r="1.6" class="peg"/>
+<circle cx="100.0" cy="500.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="100.0" cy="500.0" r="3.4" class="hole"/>
+<circle cx="120.0" cy="500.0" r="1.6" class="peg"/>
+<circle cx="140.0" cy="500.0" r="1.6" class="peg"/>
+<circle cx="160.0" cy="500.0" r="1.6" class="peg"/>
+<circle cx="180.0" cy="500.0" r="1.6" class="peg"/>
+<circle cx="200.0" cy="500.0" r="1.6" class="peg"/>
+<circle cx="220.0" cy="500.0" r="1.6" class="peg"/>
+<circle cx="240.0" cy="500.0" r="1.6" class="peg"/>
+<circle cx="260.0" cy="500.0" r="1.6" class="peg"/>
+<circle cx="280.0" cy="500.0" r="1.6" class="peg"/>
+<circle cx="300.0" cy="500.0" r="1.6" class="peg"/>
+<circle cx="320.0" cy="500.0" r="1.6" class="peg"/>
+<circle cx="340.0" cy="500.0" r="1.6" class="peg"/>
+<circle cx="360.0" cy="500.0" r="1.6" class="peg"/>
+<circle cx="380.0" cy="500.0" r="1.6" class="peg"/>
+<circle cx="400.0" cy="500.0" r="1.6" class="peg"/>
+<circle cx="420.0" cy="500.0" r="1.6" class="peg"/>
+<circle cx="440.0" cy="500.0" r="1.6" class="peg"/>
+<circle cx="460.0" cy="500.0" r="1.6" class="peg"/>
+<circle cx="480.0" cy="500.0" r="1.6" class="peg"/>
+<circle cx="500.0" cy="500.0" r="1.6" class="peg"/>
+<circle cx="520.0" cy="500.0" r="1.6" class="peg"/>
+<circle cx="540.0" cy="500.0" r="1.6" class="peg"/>
+<circle cx="560.0" cy="500.0" r="1.6" class="peg"/>
+<circle cx="580.0" cy="500.0" r="1.6" class="peg"/>
+<circle cx="20.0" cy="520.0" r="1.6" class="peg"/>
+<circle cx="40.0" cy="520.0" r="1.6" class="peg"/>
+<circle cx="60.0" cy="520.0" r="1.6" class="peg"/>
+<circle cx="80.0" cy="520.0" r="1.6" class="peg"/>
+<circle cx="100.0" cy="520.0" r="1.6" class="peg"/>
+<circle cx="120.0" cy="520.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="120.0" cy="520.0" r="3.4" class="hole"/>
+<circle cx="140.0" cy="520.0" r="1.6" class="peg"/>
+<circle cx="160.0" cy="520.0" r="1.6" class="peg"/>
+<circle cx="180.0" cy="520.0" r="1.6" class="peg"/>
+<circle cx="200.0" cy="520.0" r="1.6" class="peg"/>
+<circle cx="220.0" cy="520.0" r="1.6" class="peg"/>
+<circle cx="240.0" cy="520.0" r="1.6" class="peg"/>
+<circle cx="260.0" cy="520.0" r="1.6" class="peg"/>
+<circle cx="280.0" cy="520.0" r="1.6" class="peg"/>
+<circle cx="300.0" cy="520.0" r="1.6" class="peg"/>
+<circle cx="320.0" cy="520.0" r="1.6" class="peg"/>
+<circle cx="340.0" cy="520.0" r="1.6" class="peg"/>
+<circle cx="360.0" cy="520.0" r="1.6" class="peg"/>
+<circle cx="380.0" cy="520.0" r="1.6" class="peg"/>
+<circle cx="400.0" cy="520.0" r="1.6" class="peg"/>
+<circle cx="420.0" cy="520.0" r="1.6" class="peg"/>
+<circle cx="440.0" cy="520.0" r="1.6" class="peg"/>
+<circle cx="460.0" cy="520.0" r="1.6" class="peg"/>
+<circle cx="480.0" cy="520.0" r="1.6" class="peg"/>
+<circle cx="500.0" cy="520.0" r="1.6" class="peg"/>
+<circle cx="520.0" cy="520.0" r="1.6" class="peg"/>
+<circle cx="540.0" cy="520.0" r="1.6" class="peg"/>
+<circle cx="560.0" cy="520.0" r="1.6" class="peg"/>
+<circle cx="580.0" cy="520.0" r="1.6" class="peg"/>
+<circle cx="20.0" cy="540.0" r="1.6" class="peg"/>
+<circle cx="40.0" cy="540.0" r="1.6" class="peg"/>
+<circle cx="60.0" cy="540.0" r="1.6" class="peg"/>
+<circle cx="80.0" cy="540.0" r="1.6" class="peg"/>
+<circle cx="100.0" cy="540.0" r="1.6" class="peg"/>
+<circle cx="120.0" cy="540.0" r="1.6" class="peg"/>
+<circle cx="140.0" cy="540.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="140.0" cy="540.0" r="3.4" class="hole"/>
+<circle cx="160.0" cy="540.0" r="1.6" class="peg"/>
+<circle cx="180.0" cy="540.0" r="1.6" class="peg"/>
+<circle cx="200.0" cy="540.0" r="1.6" class="peg"/>
+<circle cx="220.0" cy="540.0" r="1.6" class="peg"/>
+<circle cx="240.0" cy="540.0" r="1.6" class="peg"/>
+<circle cx="260.0" cy="540.0" r="1.6" class="peg"/>
+<circle cx="280.0" cy="540.0" r="1.6" class="peg"/>
+<circle cx="300.0" cy="540.0" r="1.6" class="peg"/>
+<circle cx="320.0" cy="540.0" r="1.6" class="peg"/>
+<circle cx="340.0" cy="540.0" r="1.6" class="peg"/>
+<circle cx="360.0" cy="540.0" r="1.6" class="peg"/>
+<circle cx="380.0" cy="540.0" r="1.6" class="peg"/>
+<circle cx="400.0" cy="540.0" r="1.6" class="peg"/>
+<circle cx="420.0" cy="540.0" r="1.6" class="peg"/>
+<circle cx="440.0" cy="540.0" r="1.6" class="peg"/>
+<circle cx="460.0" cy="540.0" r="1.6" class="peg"/>
+<circle cx="480.0" cy="540.0" r="1.6" class="peg"/>
+<circle cx="500.0" cy="540.0" r="1.6" class="peg"/>
+<circle cx="520.0" cy="540.0" r="1.6" class="peg"/>
+<circle cx="540.0" cy="540.0" r="1.6" class="peg"/>
+<circle cx="560.0" cy="540.0" r="1.6" class="peg"/>
+<circle cx="580.0" cy="540.0" r="1.6" class="peg"/>
+<circle cx="20.0" cy="560.0" r="1.6" class="peg"/>
+<circle cx="40.0" cy="560.0" r="1.6" class="peg"/>
+<circle cx="60.0" cy="560.0" r="1.6" class="peg"/>
+<circle cx="80.0" cy="560.0" r="1.6" class="peg"/>
+<circle cx="100.0" cy="560.0" r="1.6" class="peg"/>
+<circle cx="120.0" cy="560.0" r="1.6" class="peg"/>
+<circle cx="140.0" cy="560.0" r="1.6" class="peg"/>
+<circle cx="160.0" cy="560.0" r="8.2" fill="#e8823a" class="bead"/><circle cx="160.0" cy="560.0" r="3.4" class="hole"/>
+<circle cx="180.0" cy="560.0" r="1.6" class="peg"/>
+<circle cx="200.0" cy="560.0" r="1.6" class="peg"/>
+<circle cx="220.0" cy="560.0" r="1.6" class="peg"/>
+<circle cx="240.0" cy="560.0" r="1.6" class="peg"/>
+<circle cx="260.0" cy="560.0" r="1.6" class="peg"/>
+<circle cx="280.0" cy="560.0" r="1.6" class="peg"/>
+<circle cx="300.0" cy="560.0" r="1.6" class="peg"/>
+<circle cx="320.0" cy="560.0" r="1.6" class="peg"/>
+<circle cx="340.0" cy="560.0" r="1.6" class="peg"/>
+<circle cx="360.0" cy="560.0" r="1.6" class="peg"/>
+<circle cx="380.0" cy="560.0" r="1.6" class="peg"/>
+<circle cx="400.0" cy="560.0" r="1.6" class="peg"/>
+<circle cx="420.0" cy="560.0" r="1.6" class="peg"/>
+<circle cx="440.0" cy="560.0" r="1.6" class="peg"/>
+<circle cx="460.0" cy="560.0" r="1.6" class="peg"/>
+<circle cx="480.0" cy="560.0" r="1.6" class="peg"/>
+<circle cx="500.0" cy="560.0" r="1.6" class="peg"/>
+<circle cx="520.0" cy="560.0" r="1.6" class="peg"/>
+<circle cx="540.0" cy="560.0" r="1.6" class="peg"/>
+<circle cx="560.0" cy="560.0" r="1.6" class="peg"/>
+<circle cx="580.0" cy="560.0" r="1.6" class="peg"/>
+<circle cx="20.0" cy="580.0" r="1.6" class="peg"/>
+<circle cx="40.0" cy="580.0" r="1.6" class="peg"/>
+<circle cx="60.0" cy="580.0" r="1.6" class="peg"/>
+<circle cx="80.0" cy="580.0" r="1.6" class="peg"/>
+<circle cx="100.0" cy="580.0" r="1.6" class="peg"/>
+<circle cx="120.0" cy="580.0" r="1.6" class="peg"/>
+<circle cx="140.0" cy="580.0" r="1.6" class="peg"/>
+<circle cx="160.0" cy="580.0" r="1.6" class="peg"/>
+<circle cx="180.0" cy="580.0" r="1.6" class="peg"/>
+<circle cx="200.0" cy="580.0" r="1.6" class="peg"/>
+<circle cx="220.0" cy="580.0" r="1.6" class="peg"/>
+<circle cx="240.0" cy="580.0" r="1.6" class="peg"/>
+<circle cx="260.0" cy="580.0" r="1.6" class="peg"/>
+<circle cx="280.0" cy="580.0" r="1.6" class="peg"/>
+<circle cx="300.0" cy="580.0" r="1.6" class="peg"/>
+<circle cx="320.0" cy="580.0" r="1.6" class="peg"/>
+<circle cx="340.0" cy="580.0" r="1.6" class="peg"/>
+<circle cx="360.0" cy="580.0" r="1.6" class="peg"/>
+<circle cx="380.0" cy="580.0" r="1.6" class="peg"/>
+<circle cx="400.0" cy="580.0" r="1.6" class="peg"/>
+<circle cx="420.0" cy="580.0" r="1.6" class="peg"/>
+<circle cx="440.0" cy="580.0" r="1.6" class="peg"/>
+<circle cx="460.0" cy="580.0" r="1.6" class="peg"/>
+<circle cx="480.0" cy="580.0" r="1.6" class="peg"/>
+<circle cx="500.0" cy="580.0" r="1.6" class="peg"/>
+<circle cx="520.0" cy="580.0" r="1.6" class="peg"/>
+<circle cx="540.0" cy="580.0" r="1.6" class="peg"/>
+<circle cx="560.0" cy="580.0" r="1.6" class="peg"/>
+<circle cx="580.0" cy="580.0" r="1.6" class="peg"/>
+<rect x="29.5" y="289.5" width="21" height="21" class="mark-f"/>
+<rect x="29.5" y="349.5" width="21" height="21" class="mark-f"/>
+<rect x="29.5" y="429.5" width="21" height="21" class="mark-f"/>
+<rect x="289.5" y="309.5" width="21" height="21" class="mark-f"/>
+<rect x="389.5" y="309.5" width="21" height="21" class="mark-f"/>
+<rect x="489.5" y="309.5" width="21" height="21" class="mark-f"/>
+<circle cx="220.0" cy="300.0" r="11" class="mark-w"/>
+<circle cx="220.0" cy="380.0" r="11" class="mark-w"/>
+<circle cx="160.0" cy="560.0" r="11" class="mark-w"/>
+<circle cx="300.0" cy="480.0" r="11" class="mark-w"/>
+<circle cx="420.0" cy="480.0" r="11" class="mark-w"/>
+<circle cx="520.0" cy="400.0" r="11" class="mark-w"/>
+<text x="32.0" y="24.4" class="blabel">P11</text>
+<text x="212.0" y="24.4" class="blabel">P12</text>
+<text x="32.0" y="144.4" class="blabel">P12</text>
+<text x="172.0" y="144.4" class="blabel">P15</text>
+<text x="32.0" y="284.4" class="blabel">P13</text>
+<text x="272.0" y="304.4" class="blabel">P14</text>
+</svg>
+    <ul class="legend">
+      <li><b>P11</b><span>一颗异色豆被另一种颜色包围（白中一颗红、黑中一颗白）：多色相邻时单颗颜色怎么变</span></li>
+      <li><b>P12</b><span>同一对颜色（黑/白）的四种排布：直线交界、棋盘、1 格宽条纹、2 格宽条纹：晕染是否依赖排布</span></li>
+      <li><b>P13</b><span>强度样品：1 格宽长 10、2 格宽长 10、对角链长 7：挂砝码测断裂载荷</span></li>
+      <li><b>P14</b><span>同一块 3×9 板做三份，分别挂在底边中间、底边角、侧边中间：断裂点和挂的位置有什么关系</span></li>
+      <li><b>P15</b><span>L 形拐角、T 形交叉：验证图案，不参与拟合</span></li>
+      <li><b>□ / ○</b><span>方框是固定端（夹住），圆圈是挂砝码的位置</span></li>
+    </ul>
+  </div>
+  <p class="note">图中颜色只是示意。P8、P9、P11、P12 需要真实颜色，其余图案可以用同一种颜色，方便量尺寸。P9 测哪些颜色 <span class="tbd">待定</span></p>
 </section>
 
 <section>
@@ -1094,38 +1997,106 @@ a{color:var(--link);text-underline-offset:3px}
     <div class="panel">
       <h3>固定不变</h3>
       <ul>
-        <li>豆子品牌和尺寸（只用一个品牌）</li>
-        <li>熨斗档位；有红外测温枪的话记录底板实际温度</li>
+        <li>豆子：Perler，5 mm Midi</li>
         <li>熨烫纸、垫板</li>
-        <li>手法：只靠熨斗自重，轻轻画圈</li>
+        <li>熨烫方式：轻轻画圈</li>
         <li>完全冷却后再测量</li>
         <li>先只熨单面</li>
+        <li>扫描仪或相机的位置、光照和设置</li>
       </ul>
     </div>
     <div class="panel">
-      <h3>唯一变量：熨烫时间</h3>
-      <p class="note">计时 = 熨斗在整块板上画圈移动的总时间。</p>
+      <h3>变量</h3>
+      <p class="note"><b>熨烫时间</b>：熨斗在整块板上画圈移动的总时间。</p>
       <div class="times"><span>5 s</span><span>10 s</span><span>15 s</span><span>20 s</span><span>30 s</span></div>
       <p class="note">这组数值是初始猜测。先做一块预实验板，找到"刚开始粘"和"孔完全闭合"的大致时间，再在这个范围内平均取 5 档。</p>
+      <p class="note"><b>温度</b>：熨斗档位，并用红外测温枪记录底板实际温度。</p>
+      <p class="note"><b>压力</b>：只用熨斗自重、在熨斗上加已知质量的砝码，或改用热压机。<span class="tbd">待定</span></p>
     </div>
     <div class="panel">
-      <h3>数量</h3>
+      <h3>安排与数量</h3>
       <ul>
-        <li>5 个时间档 × 每档 3 块 = <b>15 块板</b></li>
+        <li><b>预实验</b>：1 块板 A，找时间范围</li>
+        <li><b>筛选</b>：时间、温度、压力各取两档，2³ = 8 组，用方差分析看哪些因素真正有影响 <span class="tbd">待定</span> 第一轮是否做</li>
+        <li><b>主实验</b>：5 个时间档 × 板 A、B × 每档 n_0 块。n_0 = 3 时共 30 块板 <span class="tbd">待定</span> n_0</li>
+        <li><b>验证</b>：另加一个不参与拟合的时间档 <span class="tbd">待定</span></li>
         <li>熨烫不可逆，每档必须用新板，不能在同一块板上分段继续熨</li>
-        <li>第二轮（可选）：双面熨烫、换一个品牌</li>
       </ul>
     </div>
   </div>
 </section>
 
+<section class="methods">
+  <h2>测量方法 <span class="en">Methods</span></h2>
+  <div class="cols">
+    <div class="panel">
+      <h3><span class="num">M1</span>拍照与对齐</h3>
+      <ol>
+        <li>每块板拍两次：熨前一次；熨后撕掉熨烫纸、还没从钉板上取下时一次。</li>
+        <li>用平板扫描仪（600 dpi），或手机加三脚架俯拍；光照、位置和设置固定不变。</li>
+        <li>旁边放尺子和色卡。</li>
+        <li>用钉板四个角的钉位作对应点，做 homography，把照片拉正到 29×29 网格，使每颗豆子对应一个格子。熨后照片仍在钉板上拍，所以熨前熨后能用同一组角点。</li>
+      </ol>
+    </div>
+    <div class="panel">
+      <h3><span class="num">M2</span>尺寸</h3>
+      <ol>
+        <li>外径、孔径、边长在对齐后的图上按像素量，用尺子换算成 mm。</li>
+        <li>每个时间档用游标卡尺抽查 3 颗，检查图上量的结果。</li>
+        <li>高度只能用游标卡尺量。</li>
+      </ol>
+    </div>
+    <div class="panel">
+      <h3><span class="num">M3</span>颈部与晕染</h3>
+      <ol>
+        <li><b>颈部宽度</b>：在两颗相邻豆子中心连线的中点，沿垂直方向量熔合区的宽度。</li>
+        <li><b>晕染宽度</b>：沿垂直于颜色交界的方向取一条颜色曲线，量从一种颜色过渡到另一种颜色的宽度（取 10%–90% 的过渡区）。</li>
+      </ol>
+    </div>
+    <div class="panel">
+      <h3><span class="num">M4</span>挂砝码</h3>
+      <ol>
+        <li>固定端（图上方框）用夹子夹住，样品竖直悬挂。</li>
+        <li>挂点（图上圆圈）用细线穿过豆子的孔；孔已闭合时用小夹子夹住。线下挂一个小容器。</li>
+        <li>逐级加砝码，每级停留一段时间再加下一级。<span class="tbd">待定</span> 每级加多少、停留多久</li>
+        <li>记录断裂前最后一级的总质量，换算成 N；记录断在哪条连接上，并拍照。</li>
+        <li>P14 的三份样品分别在三个位置挂，其余条件相同。</li>
+      </ol>
+    </div>
+    <div class="panel">
+      <h3><span class="num">M5</span>粘合判断</h3>
+      <ol>
+        <li>完全冷却后，轻轻提起其中一颗，另一颗跟着起来就算粘上。</li>
+        <li>P7 看整个 X 形能否一起提起。</li>
+        <li>每个时间档记 k / n：n 块重复板中有 k 块粘上。</li>
+      </ol>
+    </div>
+    <div class="panel">
+      <h3><span class="num">M6</span>颜色</h3>
+      <ol>
+        <li>每颗豆子取一圈环形区域，避开中心孔和外边缘，取中位数，转换成 Lab。</li>
+        <li>和熨前比较，算 ΔE（CIEDE2000）。</li>
+        <li>也和 Perler 色卡或 Hama 色表的标称值比较。</li>
+      </ol>
+    </div>
+    <div class="panel">
+      <h3><span class="num">M7</span>噪声</h3>
+      <ol>
+        <li>同一个时间档、同一个图案、同一个量，在 n_0 块重复板之间算标准差，作为 δ_0。</li>
+        <li>记录表里填平均值 ± 标准差。</li>
+      </ol>
+    </div>
+  </div>
+  <p class="note">文件命名建议：<span class="sym">t10_A_rep2_before.jpg</span>（时间档 · 板 · 第几块 · 熨前 / 熨后）。</p>
+</section>
+
 <section>
   <h2>记录表 <span class="en">Record Sheets</span></h2>
-  <p>每块板拍两张照片：熨烫前一张，熨烫后一张，都要俯拍并在旁边放尺子。文件命名建议用 <span class="sym">t10_rep2_before.jpg</span> 这种格式。</p>
+  <p>每格填 n_0 块重复板的结果：是否粘上填 k / n，例如 "3/3" 表示 3 块都粘上；数值填平均值 ± 标准差。</p>
 
-  <h3>表 1：单颗豆尺寸与闭孔（每块板一份）</h3>
+  <h3>表 1：单颗豆尺寸与闭孔（每块板 A 一份）</h3>
   <div class="tbl"><table class="rec">
-    <thead><tr><th>位置</th><th>邻居数</th><th>D₀</th><th>D(t)</th><th>d₀</th><th>d(t)</th><th>h₀</th><th>h(t)</th><th>孔闭合？</th></tr></thead>
+    <thead><tr><th>位置</th><th>邻居数</th><th>D₀</th><th>D</th><th>d₀</th><th>d</th><th>h₀</th><th>h</th><th>孔闭合？</th></tr></thead>
     <tbody>
       <tr class="blank"><td>P1 孤立</td><td>0</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
       <tr class="blank"><td>P6 角</td><td>2</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
@@ -1134,7 +2105,7 @@ a{color:var(--link);text-underline-offset:3px}
     </tbody>
   </table></div>
 
-  <h3>表 2：粘合与结构（所有板汇总）</h3>
+  <h3>表 2：粘合、结构与晕染（所有板汇总）</h3>
   <div class="tbl"><table class="rec">
     <thead><tr><th>测试</th><th>5 s</th><th>10 s</th><th>15 s</th><th>20 s</th><th>30 s</th></tr></thead>
     <tbody>
@@ -1142,16 +2113,49 @@ a{color:var(--link);text-underline-offset:3px}
       <tr class="blank"><td>P3 对角粘上？</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
       <tr class="blank"><td>P10 隔一格粘上？</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
       <tr class="blank"><td>P7 X 形能提起？</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+      <tr class="blank"><td>P2 颈部宽度 c mm</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
       <tr class="blank"><td>P4 长 3 能提起？</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
       <tr class="blank"><td>P4 长 5 能提起？</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
       <tr class="blank"><td>P4 长 10 能提起？</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
       <tr class="blank"><td>P5 2 格宽能提起？</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
-      <tr class="blank"><td>P6 边长 L(t) mm</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
-      <tr class="blank"><td>P8 晕染宽度 b(t) mm</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+      <tr class="blank"><td>P6 边长 L mm</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
       <tr class="blank"><td>最大翘曲 w_max mm</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+      <tr class="blank"><td>P8 黑/白 晕染宽度 b mm</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+      <tr class="blank"><td>P8 红/白 晕染宽度 b mm</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+      <tr class="blank"><td>P12 直线交界 b mm</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+      <tr class="blank"><td>P12 棋盘 b mm</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+      <tr class="blank"><td>P12 1 格宽条纹 b mm</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+      <tr class="blank"><td>P12 2 格宽条纹 b mm</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+      <tr class="blank"><td>P11 白中红：红豆 ΔE</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+      <tr class="blank"><td>P11 黑中白：白豆 ΔE</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+      <tr class="blank"><td>P15 L 形：预测 / 实测</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+      <tr class="blank"><td>P15 T 形：预测 / 实测</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
     </tbody>
   </table></div>
-  <p class="note">每格填 3 块重复板的结果，例如 "3/3" 表示 3 块都粘上，数值则填平均值 ± 范围。</p>
+
+  <h3>表 3：强度（每块板 B 一份）</h3>
+  <div class="tbl"><table class="rec">
+    <thead><tr><th>样品</th><th>挂点</th><th>断裂载荷 N</th><th>断裂位置</th><th>照片</th></tr></thead>
+    <tbody>
+      <tr class="blank"><td>P13 1 格宽，长 10</td><td>末端</td><td>—</td><td>—</td><td>—</td></tr>
+      <tr class="blank"><td>P13 2 格宽，长 10</td><td>末端</td><td>—</td><td>—</td><td>—</td></tr>
+      <tr class="blank"><td>P13 对角链，长 7</td><td>末端</td><td>—</td><td>—</td><td>—</td></tr>
+      <tr class="blank"><td>P14 第 1 份</td><td>底边中间</td><td>—</td><td>—</td><td>—</td></tr>
+      <tr class="blank"><td>P14 第 2 份</td><td>底边角</td><td>—</td><td>—</td><td>—</td></tr>
+      <tr class="blank"><td>P14 第 3 份</td><td>侧边中间</td><td>—</td><td>—</td><td>—</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>表 4：颜色（每个时间档一份）</h3>
+  <div class="tbl"><table class="rec">
+    <thead><tr><th>颜色</th><th>色卡标称 Lab</th><th>熨前 Lab₀</th><th>熨后 Lab</th><th>ΔE（熨前→熨后）</th><th>ΔE（标称→熨后）</th></tr></thead>
+    <tbody>
+      <tr class="blank"><td>黑</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+      <tr class="blank"><td>白</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+      <tr class="blank"><td>红</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+      <tr class="blank"><td>其他颜色 <span class="tbd">待定</span></td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+    </tbody>
+  </table></div>
 </section>
 
 <section>
@@ -1165,7 +2169,7 @@ a{color:var(--link);text-underline-offset:3px}
         <li>闭孔时间和邻居数基本无关</li>
         <li>细颈只要边相邻就能拿起，跟长度无关</li>
       </ul>
-      <p class="note">这时 Stage 2 用连通性规则就能做，Stage 3 可以简化成查表。</p>
+      <p class="note">这时第 2 步用固定的邻接规则就能做，熨后外观可以查表。</p>
     </div>
     <div class="panel go">
       <h3>需要标定的熔合模型</h3>
@@ -1173,27 +2177,31 @@ a{color:var(--link);text-underline-offset:3px}
         <li>对角在某个时间之后开始粘上</li>
         <li>闭孔明显依赖邻居数</li>
         <li>同样是边相邻，细颈长了就会断</li>
-        <li>晕染宽度随时间明显变化</li>
+        <li>晕染宽度随时间或排布明显变化</li>
+        <li>断裂载荷和断裂位置随挂的位置变化</li>
       </ul>
-      <p class="note">这些都是"图结构相同、物理结果不同"的情况（Legolization 的论点），说明需要完整的 Stage 2 和 Stage 3。</p>
+      <p class="note">这些都是"图结构相同、物理结果不同"的情况（Legolization 的论点），说明第 2 步需要完整的 𝓕 和 s。</p>
     </div>
   </div>
-  <p class="en-sum">If bonding, hole closure or neck strength depend on time, neighbor count or length beyond a simple adjacency rule, a calibrated fusion model is justified.</p>
+  <p class="en-sum">If bonding, hole closure, neck strength, blending or break location depend on time, neighbour count, length, arrangement or load position beyond a simple adjacency rule, a calibrated fusion model is justified.</p>
 </section>
 
 <section>
   <h2>器材 <span class="en">Equipment</span></h2>
   <div class="cols">
     <div class="panel"><h3>必需</h3><ul>
-      <li>一个品牌的豆子：黑、白、红，再加 3 种常用色</li>
+      <li>Perler 5 mm Midi 豆子：黑、白、红，再加 P9 要测的颜色</li>
+      <li>Perler 色卡或 Hama 色表</li>
       <li>2–3 块 29×29 方形板（可重复使用）</li>
       <li>熨斗、熨烫纸</li>
       <li>游标卡尺、钢尺、计时器</li>
       <li>平板扫描仪（600 dpi），或手机加三脚架俯拍</li>
+      <li>挂砝码用：夹子、细线、小容器、砝码（或称过质量的小物件）、厨房秤</li>
     </ul></div>
     <div class="panel"><h3>可选</h3><ul>
       <li>红外测温枪：记录熨斗底板实际温度</li>
-      <li>扫描一张熨烫纸的纹理，给 Stage 3 的渲染器叠加用</li>
+      <li>压在熨斗上的已知质量砝码，或热压机：控制压力</li>
+      <li>扫描一张熨烫纸的纹理，给第 2 步的渲染叠加用</li>
     </ul></div>
   </div>
 </section>

@@ -179,6 +179,7 @@ figcaption b { color: var(--ink); }
 /* comparison grid: every image (original included) the same size, 6 per row; each group starts on a new row after a dashed label */
 .cmp-row { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; align-items: start; }
 .cmp-row figure figcaption { font-size: 12px; }
+.cmp-pending .ph { display: flex; align-items: center; justify-content: center; border: 2px dashed var(--muted); background: var(--surface); color: var(--muted); font-family: var(--pixel); font-size: 16px; }
 .cmp-sep { grid-column: 1 / -1; border-top: 3px dashed var(--accent-ink); padding-top: 4px; margin-top: 4px; }
 .cmp-sep span { font-family: var(--pixel); font-size: 14px; color: var(--accent-ink); letter-spacing: .05em; }
 @media (max-width: 860px) {

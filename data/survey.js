@@ -1191,7 +1191,617 @@ window.SURVEY = {
    "cats": [
     "calib"
    ]
+  },
+  {
+   "id": 39,
+   "short": "PAPify",
+   "tier": "A",
+   "title": "Image Diffusion Models Are Training-Free Pixel Art Generators If Constrained",
+   "authors": "未确认",
+   "links": [
+    {
+     "label": "Paper",
+     "url": "https://arxiv.org/abs/2611.40102"
+    }
+   ],
+   "year": 2026,
+   "yearText": "2026",
+   "venue": "arXiv 2611.40102（预印本，2026-11）",
+   "input": "参考图像或文本；block 宽度 p 与画布大小（网格 R×R）；固定调色板或最大颜色数",
+   "task": "Training-free：在 diffusion 去噪循环中反复把中间预测投影（Pixel Art Projection）到固定网格与调色板。像素化时先把参考图投影到网格/调色板，再用文字描述做 refinement。T4 上约 17 s/张，约 5–9 GiB 显存。",
+   "value": "同时满足输入照片、指定网格与固定调色板，投影思路可用于拼豆图纸生成。",
+   "diff": "未找到代码；论文只测了正方形网格；网格过粗或调色板对比度低时，小物体会被抹掉、区域会合并（论文自报）；未建模熨烫。",
+   "stages": [
+    "1"
+   ],
+   "venueShort": "arXiv",
+   "gist": "每步投影到网格与调色板的 training-free 像素画生成",
+   "cats": [
+    "gen"
+   ]
+  },
+  {
+   "id": 40,
+   "short": "Constrained SD",
+   "tier": "A",
+   "title": "Training-Free Constrained Generation With Stable Diffusion Models",
+   "authors": "S. Zampini, J. K. Christopher, L. Oneto, D. Anguita, F. Fioretto",
+   "links": [
+    {
+     "label": "Paper",
+     "url": "https://arxiv.org/abs/2502.05625"
+    },
+    {
+     "label": "Code",
+     "url": "https://github.com/RAISELab-atUVA/Constrained-Stable-Diffusion"
+    }
+   ],
+   "year": 2025,
+   "yearText": "2025",
+   "venue": "NeurIPS 2025（Spotlight）",
+   "input": "文本条件与约束（作者示例：孔隙率、超材料应力曲线、版权）",
+   "task": "在 SDXL 采样的每一步，用投影或梯度修正把 latent 推到满足约束的范围，不需要重新训练。",
+   "value": "提供把硬约束放进 diffusion 采样的通用框架，可借鉴来加入网格与色卡约束。",
+   "diff": "仓库没有色卡、像素画或网格任务；示例依赖未公开的 LoRA；只做文本生成图，不接受输入图片；代码写死 CUDA。",
+   "stages": [
+    "1"
+   ],
+   "venueShort": "NeurIPS",
+   "gist": "在 diffusion 采样中施加硬约束",
+   "cats": [
+    "gen"
+   ]
+  },
+  {
+   "id": 41,
+   "short": "Make Your Own Sprites",
+   "tier": "B",
+   "title": "Make Your Own Sprites: Aliasing-Aware and Cell-Controllable Pixelization",
+   "authors": "Z. Wu 等",
+   "links": [
+    {
+     "label": "Paper",
+     "url": "https://dl.acm.org/doi/10.1145/3550454.3555482"
+    },
+    {
+     "label": "Code",
+     "url": "https://github.com/WuZongWei6/Pixelization"
+    }
+   ],
+   "year": 2022,
+   "yearText": "2022",
+   "venue": "ACM TOG（SIGGRAPH Asia 2022）",
+   "input": "图像；cell size",
+   "task": "GAN：把格子结构（Structure Extractor）与抗锯齿（AliasNet）分开学习，生成 cell size 可控的像素画；提供预训练权重。",
+   "value": "常用的前馈像素化基线，新论文仍拿它对比（约 0.2 s/张）。",
+   "diff": "颜色由网络决定，不能使用固定色卡；非商业研究 license；不考虑实物制作。",
+   "stages": [
+    "1"
+   ],
+   "venueShort": "SIGGRAPH Asia",
+   "gist": "cell 可控的 GAN 像素化",
+   "cats": [
+    "gen"
+   ]
+  },
+  {
+   "id": 42,
+   "short": "PixelOE",
+   "tier": "B",
+   "title": "PixelOE: Detail-Oriented Pixelization",
+   "authors": "KohakuBlueleaf",
+   "links": [
+    {
+     "label": "Code",
+     "url": "https://github.com/KohakuBlueleaf/PixelOE"
+    }
+   ],
+   "year": 2024,
+   "yearText": "2024",
+   "venue": "开源工具（无论文）",
+   "input": "图像；目标尺寸 / patch size；可选颜色数",
+   "task": "先按局部对比度做 outline expansion 加粗细线，再在 LAB 空间做 contrast-aware 下采样；不需要神经网络。",
+   "value": "确定性、CPU 可跑的像素化下采样，可作为图纸生成的前处理。",
+   "diff": "不能载入固定色卡；不考虑实物制作。",
+   "stages": [
+    "1"
+   ],
+   "venueShort": "GitHub",
+   "gist": "保留细线的确定性像素化",
+   "cats": [
+    "gen"
+   ]
+  },
+  {
+   "id": 43,
+   "short": "pyxelate",
+   "tier": "B",
+   "title": "pyxelate",
+   "authors": "sedthh",
+   "links": [
+    {
+     "label": "Code",
+     "url": "https://github.com/sedthh/pyxelate"
+    }
+   ],
+   "year": 2020,
+   "yearText": "2020",
+   "venue": "开源工具（无论文）",
+   "input": "图像；目标尺寸；颜色数或固定调色板；可选 dithering",
+   "task": "按 Sobel 梯度加权把 3×3 块缩成 1 格，用 Bayesian Gaussian Mixture 学调色板。",
+   "value": "可指定固定调色板的像素化工具，可作为对比基线。",
+   "diff": "没有论文；不考虑实物制作。",
+   "stages": [
+    "1"
+   ],
+   "venueShort": "GitHub",
+   "gist": "梯度加权下采样 + BGM 调色板",
+   "cats": [
+    "gen"
+   ]
+  },
+  {
+   "id": 44,
+   "short": "PixDiff-PIG",
+   "tier": "B",
+   "title": "PixDiff-PIG: Palette-Informed Diffusion for Pixel Art Generation",
+   "authors": "Li",
+   "links": [
+    {
+     "label": "Paper",
+     "url": "https://www.researchgate.net/publication/398825200_PixDiff-PIG_Palette-Informed_Diffusion_for_Pixel_Art_Generation"
+    }
+   ],
+   "year": 2025,
+   "yearText": "2025",
+   "venue": "Applied and Computational Engineering",
+   "input": "未确认",
+   "task": "据摘要：带调色板约束重建步骤的 diffusion 像素画生成。",
+   "value": "调色板约束 diffusion 的另一种做法。",
+   "diff": "只看到摘要；代码、输入方式和硬件都未确认。",
+   "stages": [
+    "1"
+   ],
+   "venueShort": "ACE",
+   "gist": "调色板约束的 diffusion 像素画",
+   "cats": [
+    "gen"
+   ]
+  },
+  {
+   "id": 45,
+   "short": "RD Flow 64",
+   "tier": "B",
+   "title": "RD Flow 64 Technical Report",
+   "authors": "Retro Diffusion",
+   "links": [
+    {
+     "label": "Paper",
+     "url": "https://retrodiffusion.ai/blog/rd-flow-64-technical-report"
+    },
+    {
+     "label": "Code",
+     "url": "https://github.com/Retro-Diffusion/rd-flow-64"
+    }
+   ],
+   "year": 2026,
+   "yearText": "2026",
+   "venue": "技术报告（预印本）",
+   "input": "文本 prompt；可选调色板",
+   "task": "flow matching 像素画生成模型，输出固定 64×64，可用 --palette 锁定颜色；README 写明支持 Apple Silicon（MPS）和 CPU。",
+   "value": "可在 Mac 上跑的锁色像素画生成模型。",
+   "diff": "只接受文本，不能输入照片；输出尺寸固定；权重禁止商用。",
+   "stages": [],
+   "venueShort": "Tech report",
+   "gist": "锁色的 64×64 文本生成像素画",
+   "cats": [
+    "gen"
+   ]
+  },
+  {
+   "id": 46,
+   "short": "gan-pixel-art-translation",
+   "tier": "B",
+   "title": "gan-pixel-art-translation",
+   "authors": "未确认（本科毕设）",
+   "links": [
+    {
+     "label": "Code",
+     "url": "https://github.com/kaanismen/gan-pixel-art-translation"
+    }
+   ],
+   "year": 2025,
+   "yearText": "2025",
+   "venue": "本科毕业项目（非论文）",
+   "input": "照片",
+   "task": "基于 SD-Turbo 一步 diffusion + LoRA 的照片到像素画翻译，调色板作为 loss 项。",
+   "value": "前馈照片到像素画翻译的近期尝试。",
+   "diff": "色卡只是 loss，不是硬约束；只支持 CUDA；像素画权重未说明会发布。",
+   "stages": [
+    "1"
+   ],
+   "venueShort": "GitHub",
+   "gist": "一步 diffusion 照片到像素画翻译",
+   "cats": [
+    "gen"
+   ]
+  },
+  {
+   "id": 47,
+   "short": "CycleGAN Image-to-Pixel-Art",
+   "tier": "B",
+   "title": "Image-to-pixel-art Translation Based on CycleGAN",
+   "authors": "未确认",
+   "links": [
+    {
+     "label": "Paper",
+     "url": "https://www.researchgate.net/publication/390817302_Image-to-pixel-art_Translation_Based_on_CycleGAN"
+    }
+   ],
+   "year": 2025,
+   "yearText": "2025",
+   "venue": "未确认",
+   "input": "照片",
+   "task": "用 CycleGAN 做照片到像素画的非配对翻译。",
+   "value": "前馈像素化方向的近期工作。",
+   "diff": "只看到摘要；代码未确认；不能指定色卡。",
+   "stages": [
+    "1"
+   ],
+   "venueShort": "未确认",
+   "gist": "CycleGAN 照片到像素画",
+   "cats": [
+    "gen"
+   ]
+  },
+  {
+   "id": 48,
+   "short": "AOP",
+   "tier": "B",
+   "title": "AOP: Art-Oriented Pixelation",
+   "authors": "未确认",
+   "links": [
+    {
+     "label": "Paper",
+     "url": "https://link.springer.com/content/pdf/10.1007/s00371-022-02763-0.pdf"
+    }
+   ],
+   "year": 2024,
+   "yearText": "2024",
+   "venue": "The Visual Computer（2024 卷）",
+   "input": "卡通图像",
+   "task": "面向卡通图像的迭代像素化算法。",
+   "value": "非学习的卡通像素化方法。",
+   "diff": "代码未确认；网格与调色板控制未确认。",
+   "stages": [
+    "1"
+   ],
+   "venueShort": "The Visual Computer",
+   "gist": "面向卡通图的迭代像素化",
+   "cats": [
+    "gen"
+   ]
+  },
+  {
+   "id": 49,
+   "short": "tramage",
+   "tier": "A",
+   "title": "tramage",
+   "authors": "M. Semoglou",
+   "links": [
+    {
+     "label": "Paper",
+     "url": "https://zenodo.org/records/23375118"
+    },
+    {
+     "label": "Code",
+     "url": "https://github.com/MichailSemoglou/tramage"
+    }
+   ],
+   "year": 2026,
+   "yearText": "2026",
+   "venue": "Zenodo v0.2.0（预印本，2026-10）",
+   "input": "图像（已缩到目标尺寸）+ 固定调色板",
+   "task": "针对设计师指定的小调色板做 error diffusion，按调色板在 Oklab 中的协方差几何重新分配量化误差。作者自报 S-CIELAB ΔE 中位数最多降低 21%。",
+   "value": "原生支持固定调色板的量化步骤，可接在下采样之后。",
+   "diff": "不做下采样；抖动在小尺寸拼豆上可能产生零散单颗；未经同行评审。",
+   "stages": [
+    "1"
+   ],
+   "venueShort": "Zenodo",
+   "gist": "固定调色板的 Oklab error diffusion",
+   "cats": [
+    "gen"
+   ]
+  },
+  {
+   "id": 50,
+   "short": "CE-KMeans",
+   "tier": "B",
+   "title": "Color quantization with CIEDE2000 K-means",
+   "authors": "未确认",
+   "links": [
+    {
+     "label": "Code",
+     "url": "https://github.com/Dengyanzhao/color-quantization-metric-divergence"
+    }
+   ],
+   "year": null,
+   "yearText": "未确认",
+   "venue": "未确认",
+   "input": "图像 + 颜色数 K",
+   "task": "在 K-means 的分配步骤中使用完整 CIEDE2000 色差，报告平均 CIEDE2000 比 RGB K-means 低 14.9%。",
+   "value": "可用于从大色卡中选出 K 色子集。",
+   "diff": "不支持固定调色板；作者与发表信息未确认。",
+   "stages": [
+    "1"
+   ],
+   "venueShort": "GitHub",
+   "gist": "CIEDE2000 距离的 K-means 量化",
+   "cats": [
+    "gen"
+   ]
+  },
+  {
+   "id": 51,
+   "short": "LSID",
+   "tier": "B",
+   "title": "LSID image downsampling",
+   "authors": "未确认",
+   "links": [
+    {
+     "label": "Paper",
+     "url": "https://arxiv.org/html/2510.24334"
+    }
+   ],
+   "year": 2025,
+   "yearText": "2025",
+   "venue": "arXiv 2510.24334（预印本）",
+   "input": "图像 + 目标尺寸",
+   "task": "图像下采样方法。",
+   "value": "分辨率变换的近期工作。",
+   "diff": "代码未确认；不处理调色板。",
+   "stages": [
+    "1"
+   ],
+   "venueShort": "arXiv",
+   "gist": "图像下采样",
+   "cats": [
+    "gen"
+   ]
+  },
+  {
+   "id": 52,
+   "short": "SAID",
+   "tier": "B",
+   "title": "SAID image downsampling",
+   "authors": "未确认",
+   "links": [
+    {
+     "label": "Paper",
+     "url": "https://arxiv.org/abs/2510.22551"
+    }
+   ],
+   "year": 2025,
+   "yearText": "2025",
+   "venue": "arXiv 2510.22551（预印本）",
+   "input": "图像 + 目标尺寸",
+   "task": "图像下采样方法。",
+   "value": "分辨率变换的近期工作。",
+   "diff": "代码未确认；不处理调色板。",
+   "stages": [
+    "1"
+   ],
+   "venueShort": "arXiv",
+   "gist": "图像下采样",
+   "cats": [
+    "gen"
+   ]
+  },
+  {
+   "id": 53,
+   "short": "proper-pixel-art",
+   "tier": "B",
+   "title": "proper-pixel-art",
+   "authors": "未确认",
+   "links": [
+    {
+     "label": "Code",
+     "url": "https://pypi.org/project/proper-pixel-art/"
+    }
+   ],
+   "year": 2025,
+   "yearText": "2025",
+   "venue": "开源工具（无论文）",
+   "input": "AI 生成的伪像素画",
+   "task": "自动检测网格，把网格不整齐的伪像素画恢复为真实分辨率的像素画，颜色数可控。",
+   "value": "网格恢复工具。",
+   "diff": "针对 AI 伪像素画，不处理普通照片；固定调色板未确认。",
+   "stages": [],
+   "venueShort": "PyPI",
+   "gist": "伪像素画网格恢复",
+   "cats": [
+    "gen"
+   ]
+  },
+  {
+   "id": 54,
+   "short": "pixel-art-fixer",
+   "tier": "B",
+   "title": "pixel-art-fixer",
+   "authors": "Retro Diffusion",
+   "links": [
+    {
+     "label": "Code",
+     "url": "https://github.com/Retro-Diffusion/pixel-art-fixer"
+    }
+   ],
+   "year": 2026,
+   "yearText": "2026",
+   "venue": "开源工具（无论文）",
+   "input": "AI 生成的伪像素画",
+   "task": "自动检测并对齐网格，颜色取自原图。",
+   "value": "网格修复工具。",
+   "diff": "不处理普通照片；不能指定调色板。",
+   "stages": [],
+   "venueShort": "GitHub",
+   "gist": "伪像素画网格对齐",
+   "cats": [
+    "gen"
+   ]
+  },
+  {
+   "id": 55,
+   "short": "Co-Dithering",
+   "tier": "A",
+   "title": "Co-Dithering for Jacquard Knitting",
+   "authors": "Textiles Lab（CMU）",
+   "links": [
+    {
+     "label": "Paper",
+     "url": "https://dl.acm.org/doi/10.1145/3745778.3766646"
+    },
+    {
+     "label": "Code",
+     "url": "https://github.com/textiles-lab/knit-dithering"
+    }
+   ],
+   "year": 2025,
+   "yearText": "2025",
+   "venue": "SCF 2025",
+   "input": "图像 + 固定纱线颜色表 + 制造约束",
+   "task": "把纱线使用、换线代价等制造约束放进 dithering，用动态规划求最优解；指出逐像素取最近色会造成色带（banding）。",
+   "value": "在固定材料颜色和制造约束下求最优离散图案，可借鉴到豆子库存与颜色数约束。",
+   "diff": "面向针织，不涉及热熔合；代码为非商业 license。",
+   "stages": [
+    "1"
+   ],
+   "venueShort": "SCF",
+   "gist": "带制造约束的最优 dithering",
+   "cats": [
+    "design"
+   ]
+  },
+  {
+   "id": 56,
+   "short": "Beadle",
+   "tier": "A",
+   "title": "Beadle",
+   "authors": "The Hybrid Atelier",
+   "links": [
+    {
+     "label": "Project",
+     "url": "http://hybridatelier.cearto.com/projects/106-beadle"
+    },
+    {
+     "label": "Code",
+     "url": "https://github.com/The-Hybrid-Atelier/perler-sim"
+    }
+   ],
+   "year": 2026,
+   "yearText": "2026",
+   "venue": "Creativity & Cognition 2026（Honorable Mention）",
+   "input": "无图像输入（3D 打印拼豆工具包）",
+   "task": "用 3D 打印的 fuse beads 帮助用户理解热塑性材料性质，采用动手工作流而非 simulation-based modeling。",
+   "value": "唯一专门研究 fuse beads 的论文。",
+   "diff": "不做图像导入，也不做熔合模拟。",
+   "stages": [],
+   "venueShort": "C&C",
+   "gist": "3D 打印拼豆与热塑材料理解",
+   "cats": [
+    "design"
+   ]
+  },
+  {
+   "id": 57,
+   "short": "Stacked-Filament Colour Prediction",
+   "tier": "A",
+   "title": "Stacked-filament colour prediction",
+   "authors": "未确认",
+   "links": [
+    {
+     "label": "Paper",
+     "url": "https://engrxiv.org/preprint/view/7794"
+    }
+   ],
+   "year": 2026,
+   "yearText": "2026",
+   "venue": "engrXiv（预印本）",
+   "input": "每种 filament 的 nominal RGB、透射距离、衰减系数 + 一块校准板照片",
+   "task": "用解析前向模型预测叠层打印后的颜色；用一块校准板和手机相机拟合参数，256-cell 板上色差从 47.2 降到 18.6 ΔE00。",
+   "value": "\"少量测量 + 校准板 + ΔE00 评价\"的外观前向模型流程，可参考用于熔合模型标定。",
+   "diff": "面向 FDM 叠层，不是拼豆；代码未确认；未经同行评审。",
+   "stages": [
+    "0"
+   ],
+   "venueShort": "engrXiv",
+   "gist": "打印颜色的解析前向模型与校准",
+   "cats": [
+    "calib"
+   ]
+  },
+  {
+   "id": 58,
+   "short": "Voxify3D",
+   "tier": "A",
+   "title": "Voxify3D: Pixel Art Meets Volumetric Rendering",
+   "authors": "Huang 等",
+   "links": [
+    {
+     "label": "Paper",
+     "url": "https://openaccess.thecvf.com/content/CVPR2026/html/Huang_Voxify3D_Pixel_Art_Meets_Volumetric_Rendering_CVPR_2026_paper.html"
+    },
+    {
+     "label": "Code",
+     "url": "https://github.com/yichuanH/Voxify3D_official"
+    }
+   ],
+   "year": 2026,
+   "yearText": "2026",
+   "venue": "CVPR 2026",
+   "input": "3D mesh",
+   "task": "把 3D mesh 转成体素像素画，用 Gumbel-softmax 选颜色，调色板由聚类得到。",
+   "value": "离散颜色选择的 3D 相邻工作。",
+   "diff": "输入为 mesh；不考虑实物制作。",
+   "stages": [],
+   "venueShort": "CVPR",
+   "gist": "3D 体素像素画",
+   "cats": [
+    "gen"
+   ]
+  },
+  {
+   "id": 59,
+   "short": "PixelBench",
+   "tier": "A",
+   "title": "PixelBench（Image-to-Pixel 任务）",
+   "authors": "Zhang 等",
+   "links": [
+    {
+     "label": "Paper",
+     "url": "https://arxiv.org/abs/2611.02540"
+    },
+    {
+     "label": "Code",
+     "url": "https://github.com/HaoquanZhang/PixelBench"
+    }
+   ],
+   "year": 2026,
+   "yearText": "2026",
+   "venue": "arXiv 2611.02540（预印本）",
+   "input": "方法输出的 16² / 32² / 64² 网格 + 2–8 色调色板 index 图",
+   "task": "像素化评测协议：100 张 ImageNet 图，用 SigLIP / DINOv2 相似度、Top-1 检索、Valid rate 与 Flat rate 打分；基线含简化版 PIA。",
+   "value": "可借用的像素化评测协议。",
+   "diff": "调色板为自由 2–8 色，不是实际色卡；基线不含 MYOS 与 PixelOE。",
+   "stages": [
+    "1"
+   ],
+   "venueShort": "arXiv",
+   "gist": "像素化评测基准",
+   "cats": [
+    "gen"
+   ]
   }
  ],
- "summary": "现有工作可分为五类：限色或低分辨率图像生成、分辨率变换与视觉抽象（1、3、15–21），考虑可制造性约束的计算设计（2、4、6、8–13、24、26），制造过程建模与自动化（5、7、14、27–30），用于连通性检查、断裂与结构分析的算法（22、23、25），以及外观反推、制造反馈测量与模型校准（31–38）。其中，部分工作已处理离散媒介的连通性（2、4、8–10），但均通过几何构造或刚性连接实现；热过程建模（5）则针对连续材料；聚合物熔接与连接强度研究（27–30）针对 FDM 丝材的冷却过程，未涉及从上方加热的离散颗粒阵列及其外观。目前尚无工作对热熔合如何改变离散布局的外观与连通性进行建模，并据此优化设计。"
+ "summary": "现有工作可分为五类：限色或低分辨率图像生成、分辨率变换与视觉抽象（1、3、15–21），考虑可制造性约束的计算设计（2、4、6、8–13、24、26），制造过程建模与自动化（5、7、14、27–30），用于连通性检查、断裂与结构分析的算法（22、23、25），以及外观反推、制造反馈测量与模型校准（31–38）。另外补充了 2024–2026 年的像素化与限色生成相关工作，以及制造约束 dithering、拼豆与打印颜色预测等相邻工作（39–59）。其中，部分工作已处理离散媒介的连通性（2、4、8–10），但均通过几何构造或刚性连接实现；热过程建模（5）则针对连续材料；聚合物熔接与连接强度研究（27–30）针对 FDM 丝材的冷却过程，未涉及从上方加热的离散颗粒阵列及其外观。目前尚无工作对热熔合如何改变离散布局的外观与连通性进行建模，并据此优化设计。"
 };

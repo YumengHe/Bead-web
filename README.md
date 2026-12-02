@@ -11,7 +11,7 @@
 | `week1_2.html` | 第 1–2 周汇报：Survey、pipeline、更新 proposal、采买清单、测量数据 |
 | `week3.html` | 第 3 周汇报：跑代码（方法与 tool 总结、平均运行数据、结果对比图） |
 | `measurement.html` | 第 0 步冷启动标定的测量方案：测试板 A、B，实验设置，测量方法 M1–M7，记录表 |
-| `survey.html` | 文献库：38 篇相关工作 + 8 个现有工具，可搜索、筛选，附英文 abstract |
+| `survey.html` | 文献库：59 篇相关工作 + 8 个现有工具，可搜索、筛选，附英文 abstract |
 
 ## 结构
 

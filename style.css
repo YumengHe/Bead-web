@@ -177,9 +177,9 @@ figcaption b { color: var(--ink); }
 .grid-figs figure figcaption { font-size: 12px; }
 
 /* comparison grid: original first (left, spanning both rows); methods on row 1, existing tools on row 2 */
-.cmp-row { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; align-items: start; }
+.cmp-row { display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(7, minmax(0, 1fr)); gap: 12px; align-items: start; }
 .cmp-row figure figcaption { font-size: 12px; }
-.cmp-row > figure:first-child { grid-row: 1 / span 3; }
+.cmp-row > figure:first-child { grid-column: 1; grid-row: 1 / span 3; }
 /* marks where the existing tools start */
 .cmp-sep { grid-column: 2 / -1; border-top: 3px dashed var(--accent-ink); padding-top: 4px; margin-top: 4px; }
 .cmp-sep span { font-family: var(--pixel); font-size: 14px; color: var(--accent-ink); letter-spacing: .05em; }

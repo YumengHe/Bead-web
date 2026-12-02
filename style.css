@@ -176,17 +176,13 @@ figcaption b { color: var(--ink); }
 .grid-figs { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(var(--min, 180px), 1fr)); }
 .grid-figs figure figcaption { font-size: 12px; }
 
-/* comparison grid: original first (left, spanning both rows); methods on row 1, existing tools on row 2 */
-.cmp-row { display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(7, minmax(0, 1fr)); gap: 12px; align-items: start; }
+/* comparison grid: every image (original included) the same size, 6 per row; each group starts on a new row after a dashed label */
+.cmp-row { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; align-items: start; }
 .cmp-row figure figcaption { font-size: 12px; }
-.cmp-row > figure:first-child { grid-column: 1; grid-row: 1 / span 3; }
-/* marks where the existing tools start */
-.cmp-sep { grid-column: 2 / -1; border-top: 3px dashed var(--accent-ink); padding-top: 4px; margin-top: 4px; }
+.cmp-sep { grid-column: 1 / -1; border-top: 3px dashed var(--accent-ink); padding-top: 4px; margin-top: 4px; }
 .cmp-sep span { font-family: var(--pixel); font-size: 14px; color: var(--accent-ink); letter-spacing: .05em; }
 @media (max-width: 860px) {
   .cmp-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .cmp-row > figure:first-child { grid-row: auto; grid-column: 1 / -1; max-width: 240px; }
-  .cmp-sep { grid-column: 1 / -1; }
 }
 @media (max-width: 520px) {
   .cmp-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }

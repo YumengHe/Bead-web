@@ -72,7 +72,8 @@
               <tr><td class="n">T3</td><td>WaveSpeed</td><td><a href="https://wavespeed.ai/free-tools/perler-bead-pattern-maker" target="_blank" rel="noopener">wavespeed.ai</a></td><td class="nowrap">在线网页</td><td>品牌 Perler（103 色）/ Hama Midi（78）/ Artkal S（177），不使用透明、闪粉、夜光、珠光、金属色；最大颜色数 2–80；宽度 4–300；去背景、裁边、Sharp edges、抖动、亮度 / 对比度 / 饱和度；导出 PDF、PNG、CSV（多备 10%）。</td></tr>
               <tr><td class="n">T4</td><td>MakeBead</td><td><a href="https://makebead.com/bead-pattern-maker/" target="_blank" rel="noopener">makebead.com</a></td><td class="nowrap">在线网页</td><td>品牌 Perler（103 色）/ Hama（92）/ Artkal（199）/ Nabbi（30）/ MARD 185、221、291 / Beadles（221）；最大颜色数 5–50；宽度 10–232；加权色差配色；Floyd–Steinberg 抖动；导出 PNG、PDF（含材料清单）。</td></tr>
               <tr><td class="n">T5</td><td>bead-rafter（拼豆大师，与 Pixelbead 相同）</td><td><a href="https://bead-rafter.pages.dev/editor" target="_blank" rel="noopener">bead-rafter.pages.dev</a></td><td class="nowrap">在线网页</td><td>品牌 Perler（103 色）/ Hama（88）/ Artkal S（176）、C（174）、R（129）/ MARD 291（可选 72–221 子集）/ COCO 291 / 咪小窝 291；最大颜色数 6–60；宽度 20–200；4 种生成模式；去背景、裁边、最少颜色阈值；单色禁用后重算；导出 PNG、PDF、CSV。</td></tr>
-              <tr><td class="n">T6</td><td>AI agent（Claude）</td><td>—</td><td class="nowrap">AI agent</td><td>按统一 prompt（<code>ai_agent_prompt.md</code>：7 张原图 + Perler / Hama 色卡 + 统一控制变量）生成图纸。Claude 的做法：每格在线性 RGB 下取不透明像素的平均色，用 CIEDE2000 映射到最近的色卡颜色；超过 36 色时保留用得最多的 36 色并重新映射；不抖动、不清理、无随机性。输出网格 PNG、色号 CSV 和 summary。</td></tr>
+              <tr><td class="n">T6</td><td>AI agent · Claude</td><td>—</td><td class="nowrap">AI agent</td><td>把统一 prompt（<code>ai_agent_prompt.md</code>：7 张原图 + Perler / Hama 色卡 + 统一控制变量）交给 Claude。Claude 的做法：每格在线性 RGB 下取不透明像素的平均色，用 CIEDE2000 映射到最近的色卡颜色；超过 36 色时保留用得最多的 36 色并重新映射；不抖动、不清理、无随机性。输出网格 PNG、色号 CSV 和 summary。</td></tr>
+              <tr><td class="n">T7</td><td>AI agent · GPT</td><td>—</td><td class="nowrap">AI agent</td><td>同一个 prompt 交给 GPT。GPT 的做法：BOX 下采样到宽 58；用 CIEDE2000 贪心选出最多 36 色，再做最多 30 次单色替换来降低平均色差；每格映射到所选颜色；不抖动、不清理，平局按色号排序保证确定性。GPT 拿到的图都是不透明 JPEG，这里用它的脚本在原图上本地重跑的结果（透明区域留空）。</td></tr>
             </tbody>
           </table>
         </div>
@@ -93,7 +94,8 @@
               <tr><td>T3 WaveSpeed</td><td class="nowrap">—</td><td class="nowrap">23 色</td><td class="nowrap">3566 颗</td></tr>
               <tr><td>T4 MakeBead</td><td class="nowrap">—</td><td class="nowrap">26 色</td><td class="nowrap">3402 颗</td></tr>
               <tr><td>T5 bead-rafter</td><td class="nowrap">—</td><td class="nowrap">15 色</td><td class="nowrap">3407 颗</td></tr>
-              <tr><td>T6 AI agent</td><td class="nowrap">0.60s</td><td class="nowrap">22 色</td><td class="nowrap">3406 颗</td></tr>
+              <tr><td>T6 AI agent · Claude</td><td class="nowrap">0.60s</td><td class="nowrap">22 色</td><td class="nowrap">3406 颗</td></tr>
+              <tr><td>T7 AI agent · GPT</td><td class="nowrap">0.16s</td><td class="nowrap">22 色</td><td class="nowrap">3406 颗</td></tr>
             </tbody>
           </table>
         </div>
@@ -121,7 +123,7 @@
           </table>
         </div>
 
-        <p>原图在第一个；第一排为像素画转换研究方法 1–5 的结果，虚线标「现有转化工具」之后为 6 个现有转化工具的结果。每张图都可以点击放大，图片只保留珠子网格（没有珠子的格子显示为白色），信息写在下方：品牌 · 尺寸 · 颜色数 · 珠子数 · 耗时（web 工具没有记录耗时）。</p>
+        <p>原图在第一个；第一排为像素画转换研究方法 1–5 的结果，虚线标「现有转化工具」之后为 7 个现有转化工具的结果。每张图都可以点击放大，图片只保留珠子网格（没有珠子的格子显示为白色），信息写在下方：品牌 · 尺寸 · 颜色数 · 珠子数 · 耗时（web 工具没有记录耗时）。</p>
 
         <h4>Albert_Einstein</h4>
         <div class="cmp-row">
@@ -137,7 +139,8 @@
           <figure><img src="assets/week3/Albert_Einstein/tool_wavespeed.png" alt="Albert_Einstein：T3 WaveSpeed" loading="lazy"><figcaption><b>T3 WaveSpeed</b><br>Perler · 58×74<br>7 色 · 4292 颗</figcaption></figure>
           <figure><img src="assets/week3/Albert_Einstein/tool_makebead.png" alt="Albert_Einstein：T4 MakeBead" loading="lazy"><figcaption><b>T4 MakeBead</b><br>Perler · 58×74<br>14 色 · 4292 颗</figcaption></figure>
           <figure><img src="assets/week3/Albert_Einstein/tool_bead-rafter.png" alt="Albert_Einstein：T5 bead-rafter" loading="lazy"><figcaption><b>T5 bead-rafter</b><br>Perler · 58×74<br>8 色 · 4292 颗</figcaption></figure>
-          <figure><img src="assets/week3/Albert_Einstein/tool_ai-agent.png" alt="Albert_Einstein：T6 AI agent" loading="lazy"><figcaption><b>T6 AI agent</b><br>Perler · 58×74<br>8 色 · 4292 颗 · 0.80s</figcaption></figure>
+          <figure><img src="assets/week3/Albert_Einstein/tool_ai-agent.png" alt="Albert_Einstein：T6 AI agent · Claude" loading="lazy"><figcaption><b>T6 AI agent · Claude</b><br>Perler · 58×74<br>8 色 · 4292 颗 · 0.80s</figcaption></figure>
+          <figure><img src="assets/week3/Albert_Einstein/tool_ai-gpt.png" alt="Albert_Einstein：T7 AI agent · GPT" loading="lazy"><figcaption><b>T7 AI agent · GPT</b><br>Perler · 58×74<br>8 色 · 4292 颗 · 0.15s</figcaption></figure>
         </div>
 
         <h4>Christmas tree</h4>
@@ -154,7 +157,8 @@
           <figure><img src="assets/week3/Christmas_tree/tool_wavespeed.png" alt="Christmas tree：T3 WaveSpeed" loading="lazy"><figcaption><b>T3 WaveSpeed</b><br>Perler · 58×65<br>24 色 · 2329 颗</figcaption></figure>
           <figure><img src="assets/week3/Christmas_tree/tool_makebead.png" alt="Christmas tree：T4 MakeBead" loading="lazy"><figcaption><b>T4 MakeBead</b><br>Perler · 58×65<br>21 色 · 2158 颗</figcaption></figure>
           <figure><img src="assets/week3/Christmas_tree/tool_bead-rafter.png" alt="Christmas tree：T5 bead-rafter" loading="lazy"><figcaption><b>T5 bead-rafter</b><br>Perler · 58×65<br>6 色 · 2156 颗</figcaption></figure>
-          <figure><img src="assets/week3/Christmas_tree/tool_ai-agent.png" alt="Christmas tree：T6 AI agent" loading="lazy"><figcaption><b>T6 AI agent</b><br>Perler · 58×65<br>25 色 · 2149 颗 · 0.20s</figcaption></figure>
+          <figure><img src="assets/week3/Christmas_tree/tool_ai-agent.png" alt="Christmas tree：T6 AI agent · Claude" loading="lazy"><figcaption><b>T6 AI agent · Claude</b><br>Perler · 58×65<br>25 色 · 2149 颗 · 0.20s</figcaption></figure>
+          <figure><img src="assets/week3/Christmas_tree/tool_ai-gpt.png" alt="Christmas tree：T7 AI agent · GPT" loading="lazy"><figcaption><b>T7 AI agent · GPT</b><br>Perler · 58×65<br>25 色 · 2149 颗 · 0.08s</figcaption></figure>
         </div>
 
         <h4>black and white</h4>
@@ -171,7 +175,8 @@
           <figure><img src="assets/week3/black_and_white/tool_wavespeed.png" alt="black and white：T3 WaveSpeed" loading="lazy"><figcaption><b>T3 WaveSpeed</b><br>Perler · 58×58<br>10 色 · 3364 颗</figcaption></figure>
           <figure><img src="assets/week3/black_and_white/tool_makebead.png" alt="black and white：T4 MakeBead" loading="lazy"><figcaption><b>T4 MakeBead</b><br>Perler · 58×58<br>14 色 · 3364 颗</figcaption></figure>
           <figure><img src="assets/week3/black_and_white/tool_bead-rafter.png" alt="black and white：T5 bead-rafter" loading="lazy"><figcaption><b>T5 bead-rafter</b><br>Perler · 58×58<br>9 色 · 3364 颗</figcaption></figure>
-          <figure><img src="assets/week3/black_and_white/tool_ai-agent.png" alt="black and white：T6 AI agent" loading="lazy"><figcaption><b>T6 AI agent</b><br>Perler · 58×58<br>10 色 · 3364 颗 · 0.70s</figcaption></figure>
+          <figure><img src="assets/week3/black_and_white/tool_ai-agent.png" alt="black and white：T6 AI agent · Claude" loading="lazy"><figcaption><b>T6 AI agent · Claude</b><br>Perler · 58×58<br>10 色 · 3364 颗 · 0.70s</figcaption></figure>
+          <figure><img src="assets/week3/black_and_white/tool_ai-gpt.png" alt="black and white：T7 AI agent · GPT" loading="lazy"><figcaption><b>T7 AI agent · GPT</b><br>Perler · 58×58<br>10 色 · 3364 颗 · 0.21s</figcaption></figure>
         </div>
 
         <h4>blueberry</h4>
@@ -188,7 +193,8 @@
           <figure><img src="assets/week3/blueberry/tool_wavespeed.png" alt="blueberry：T3 WaveSpeed" loading="lazy"><figcaption><b>T3 WaveSpeed</b><br>Perler · 58×58<br>23 色 · 2566 颗</figcaption></figure>
           <figure><img src="assets/week3/blueberry/tool_makebead.png" alt="blueberry：T4 MakeBead" loading="lazy"><figcaption><b>T4 MakeBead</b><br>Perler · 58×58<br>35 色 · 1591 颗</figcaption></figure>
           <figure><img src="assets/week3/blueberry/tool_bead-rafter.png" alt="blueberry：T5 bead-rafter" loading="lazy"><figcaption><b>T5 bead-rafter</b><br>Perler · 58×58<br>18 色 · 1628 颗</figcaption></figure>
-          <figure><img src="assets/week3/blueberry/tool_ai-agent.png" alt="blueberry：T6 AI agent" loading="lazy"><figcaption><b>T6 AI agent</b><br>Perler · 58×58<br>21 色 · 1622 颗 · 0.30s</figcaption></figure>
+          <figure><img src="assets/week3/blueberry/tool_ai-agent.png" alt="blueberry：T6 AI agent · Claude" loading="lazy"><figcaption><b>T6 AI agent · Claude</b><br>Perler · 58×58<br>21 色 · 1622 颗 · 0.30s</figcaption></figure>
+          <figure><img src="assets/week3/blueberry/tool_ai-gpt.png" alt="blueberry：T7 AI agent · GPT" loading="lazy"><figcaption><b>T7 AI agent · GPT</b><br>Perler · 58×58<br>21 色 · 1622 颗 · 0.10s</figcaption></figure>
         </div>
 
         <h4>cat</h4>
@@ -205,7 +211,8 @@
           <figure><img src="assets/week3/cat/tool_wavespeed.png" alt="cat：T3 WaveSpeed" loading="lazy"><figcaption><b>T3 WaveSpeed</b><br>Perler · 58×61<br>22 色 · 3538 颗</figcaption></figure>
           <figure><img src="assets/week3/cat/tool_makebead.png" alt="cat：T4 MakeBead" loading="lazy"><figcaption><b>T4 MakeBead</b><br>Perler · 58×61<br>29 色 · 3538 颗</figcaption></figure>
           <figure><img src="assets/week3/cat/tool_bead-rafter.png" alt="cat：T5 bead-rafter" loading="lazy"><figcaption><b>T5 bead-rafter</b><br>Perler · 58×61<br>21 色 · 3538 颗</figcaption></figure>
-          <figure><img src="assets/week3/cat/tool_ai-agent.png" alt="cat：T6 AI agent" loading="lazy"><figcaption><b>T6 AI agent</b><br>Perler · 58×61<br>21 色 · 3538 颗 · 0.60s</figcaption></figure>
+          <figure><img src="assets/week3/cat/tool_ai-agent.png" alt="cat：T6 AI agent · Claude" loading="lazy"><figcaption><b>T6 AI agent · Claude</b><br>Perler · 58×61<br>21 色 · 3538 颗 · 0.60s</figcaption></figure>
+          <figure><img src="assets/week3/cat/tool_ai-gpt.png" alt="cat：T7 AI agent · GPT" loading="lazy"><figcaption><b>T7 AI agent · GPT</b><br>Perler · 58×61<br>21 色 · 3538 颗 · 0.16s</figcaption></figure>
         </div>
 
         <h4>parrot</h4>
@@ -222,7 +229,8 @@
           <figure><img src="assets/week3/parrot/tool_wavespeed.png" alt="parrot：T3 WaveSpeed" loading="lazy"><figcaption><b>T3 WaveSpeed</b><br>Perler · 58×81<br>36 色 · 4698 颗</figcaption></figure>
           <figure><img src="assets/week3/parrot/tool_makebead.png" alt="parrot：T4 MakeBead" loading="lazy"><figcaption><b>T4 MakeBead</b><br>Perler · 58×81<br>36 色 · 4698 颗</figcaption></figure>
           <figure><img src="assets/week3/parrot/tool_bead-rafter.png" alt="parrot：T5 bead-rafter" loading="lazy"><figcaption><b>T5 bead-rafter</b><br>Perler · 58×81<br>21 色 · 4698 颗</figcaption></figure>
-          <figure><img src="assets/week3/parrot/tool_ai-agent.png" alt="parrot：T6 AI agent" loading="lazy"><figcaption><b>T6 AI agent</b><br>Perler · 58×81<br>36 色 · 4698 颗 · 0.20s</figcaption></figure>
+          <figure><img src="assets/week3/parrot/tool_ai-agent.png" alt="parrot：T6 AI agent · Claude" loading="lazy"><figcaption><b>T6 AI agent · Claude</b><br>Perler · 58×81<br>36 色 · 4698 颗 · 0.20s</figcaption></figure>
+          <figure><img src="assets/week3/parrot/tool_ai-gpt.png" alt="parrot：T7 AI agent · GPT" loading="lazy"><figcaption><b>T7 AI agent · GPT</b><br>Perler · 58×81<br>36 色 · 4698 颗 · 0.13s</figcaption></figure>
         </div>
 
         <h4>sunflower</h4>
@@ -239,7 +247,8 @@
           <figure><img src="assets/week3/sunflower/tool_wavespeed.png" alt="sunflower：T3 WaveSpeed" loading="lazy"><figcaption><b>T3 WaveSpeed</b><br>Perler · 58×72<br>36 色 · 4176 颗</figcaption></figure>
           <figure><img src="assets/week3/sunflower/tool_makebead.png" alt="sunflower：T4 MakeBead" loading="lazy"><figcaption><b>T4 MakeBead</b><br>Perler · 58×72<br>36 色 · 4176 颗</figcaption></figure>
           <figure><img src="assets/week3/sunflower/tool_bead-rafter.png" alt="sunflower：T5 bead-rafter" loading="lazy"><figcaption><b>T5 bead-rafter</b><br>Perler · 58×72<br>23 色 · 4176 颗</figcaption></figure>
-          <figure><img src="assets/week3/sunflower/tool_ai-agent.png" alt="sunflower：T6 AI agent" loading="lazy"><figcaption><b>T6 AI agent</b><br>Perler · 58×72<br>36 色 · 4176 颗 · 1.4s</figcaption></figure>
+          <figure><img src="assets/week3/sunflower/tool_ai-agent.png" alt="sunflower：T6 AI agent · Claude" loading="lazy"><figcaption><b>T6 AI agent · Claude</b><br>Perler · 58×72<br>36 色 · 4176 颗 · 1.4s</figcaption></figure>
+          <figure><img src="assets/week3/sunflower/tool_ai-gpt.png" alt="sunflower：T7 AI agent · GPT" loading="lazy"><figcaption><b>T7 AI agent · GPT</b><br>Perler · 58×72<br>36 色 · 4176 颗 · 0.32s</figcaption></figure>
         </div>
 
       </section>

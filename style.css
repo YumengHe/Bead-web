@@ -190,6 +190,14 @@ figcaption b { color: var(--ink); }
 }
 .tbl tr.tool-row > td { border-top: 3px dashed var(--accent-ink); }
 
+/* bead palette swatches */
+.content ul.palette, .palette { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.palette li { display: grid; grid-template-columns: 28px minmax(0, 1fr); column-gap: 8px; align-items: center; background: var(--surface); border: 2px solid var(--line); padding: 6px 8px; }
+.palette .sw { grid-row: 1 / span 2; width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--line); position: relative; }
+.palette .sw::after { content: ""; position: absolute; inset: 8px; border-radius: 50%; background: var(--surface); border: 1px solid var(--line); }
+.palette .nm { font-size: 13px; line-height: 1.2; overflow-wrap: anywhere; }
+.palette .cd { font-family: var(--mono); font-size: 14px; color: var(--muted); line-height: 1.1; }
+
 /* cards grid */
 .cards { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(var(--min, 240px), 1fr)); }
 .card-b { background: var(--surface); border: 2px solid var(--line); box-shadow: var(--shadow); padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; border-top: 6px solid var(--c, var(--line)); }

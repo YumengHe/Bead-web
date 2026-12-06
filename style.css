@@ -156,7 +156,7 @@ table.tbl { border-collapse: collapse; width: 100%; font-size: 14px; }
 .tbl th, .tbl td { text-align: left; vertical-align: top; padding: 8px 12px; border-bottom: 2px solid var(--soft-line); }
 .tbl th { font-family: var(--pixel); font-weight: 600; background: var(--bg); border-bottom: 3px solid var(--line); white-space: nowrap; }
 .tbl tr:last-child td { border-bottom: 0; }
-.tbl td.n { font-family: var(--mono); font-size: 18px; color: var(--muted); white-space: nowrap; }
+.tbl td.n { color: var(--muted); white-space: nowrap; }
 .tbl td.nowrap { white-space: nowrap; }
 
 /* callouts */
@@ -176,18 +176,19 @@ figcaption b { color: var(--ink); }
 .grid-figs { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(var(--min, 180px), 1fr)); }
 .grid-figs figure figcaption { font-size: 12px; }
 
-/* comparison grid: every image (original included) the same size, 6 per row; each group starts on a new row after a dashed label */
-.cmp-row { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 10px; align-items: start; }
-@media (max-width: 1100px) { .cmp-row { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-.cmp-row figure figcaption { font-size: 12px; }
-.cmp-pending .ph { display: flex; align-items: center; justify-content: center; border: 2px dashed var(--muted); background: var(--surface); color: var(--muted); font-family: var(--pixel); font-size: 16px; }
-.cmp-sep { grid-column: 1 / -1; border-top: 3px dashed var(--accent-ink); padding-top: 4px; margin-top: 4px; }
-.cmp-sep span { font-family: var(--pixel); font-size: 14px; color: var(--accent-ink); letter-spacing: .05em; }
-@media (max-width: 860px) {
-  .cmp-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+/* comparison grid: three rows per image (original + methods / controlled methods / tools), images capped at 132px so one image fits one screen; group shown by the caption name (same labels as the averages table) */
+.cmp-title { margin: 18px 0 8px; }
+.cmp-row { display: grid; grid-template-columns: repeat(7, minmax(0, 132px)); gap: 8px 10px; align-items: start; }
+.cmp-row .row-start { grid-column: 1; }
+.cmp-row figure { gap: 4px; }
+.cmp-row figure figcaption { font-size: 11px; line-height: 1.35; }
+.cmp-pending .ph { display: flex; align-items: center; justify-content: center; border: 2px dashed var(--muted); background: var(--surface); color: var(--muted); font-family: var(--pixel); font-size: 13px; }
+@media (max-width: 640px) {
+  .cmp-row { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .cmp-row .row-start { grid-column: auto; }
 }
-@media (max-width: 520px) {
-  .cmp-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 420px) {
+  .cmp-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 .tbl tr.tool-row > td { border-top: 3px dashed var(--accent-ink); }
 

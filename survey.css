@@ -38,7 +38,7 @@
 .controls select { flex: 0 1 auto; }
 .filter-label { font-family: var(--pixel); font-weight: 600; font-size: 15px; margin-top: 4px; }
 .filter-label small { font-family: var(--body); font-weight: 400; color: var(--muted); font-size: 13px; margin-left: 6px; }
-.catnote { font-size: 13px; color: var(--muted); border-left: 4px solid var(--yellow); padding-left: 10px; max-width: 72ch; }
+.catnote { font-size: 13px; color: var(--muted); border-left: 4px solid var(--yellow); padding-left: 10px; max-width: 120ch; }
 .toggles { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 6px; padding-top: 12px; border-top: 2px dashed var(--soft-line); }
 .toggles label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; font-size: 14px; }
 .toggles input { accent-color: var(--red); width: 16px; height: 16px; }
@@ -85,7 +85,7 @@
 mark { background: var(--yellow); color: #1d1d21; padding: 0 1px; }
 
 .empty { text-align: center; color: var(--muted); }
-.summary p { max-width: 80ch; }
+.summary p { max-width: 120ch; }
 
 @media (max-width: 760px) {
   .pipeline { grid-template-columns: 1fr 1fr; }
@@ -101,6 +101,6 @@ mark { background: var(--yellow); color: #1d1d21; padding: 0 1px; }
 
 /* English abstract block */
 .abs { border-top: 2px dashed var(--soft-line); padding-top: 8px; }
-.abs .abs-text { font-size: 14px; line-height: 1.65; margin-top: 8px; max-width: 80ch; hyphens: auto; }
+.abs .abs-text { font-size: 14px; line-height: 1.65; margin-top: 8px; max-width: 120ch; hyphens: auto; }
 .abs .src { font-family: var(--mono); font-size: 16px; color: var(--muted); margin-top: 6px; }
 .abs .none { font-size: 13px; color: var(--muted); }

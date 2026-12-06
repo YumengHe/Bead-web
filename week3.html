@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Pixelify+Sans:wght@500;600;700&family=VT323&display=swap">
-<link rel="stylesheet" href="style.css?v=14">
+<link rel="stylesheet" href="style.css?v=17">
 </head>
 <body>
 <a class="skip" href="#content">跳转到正文</a>
@@ -79,7 +79,7 @@
         </div>
 
         <h3 id="running">运行数据</h3>
-        <p>像素画转换研究方法 1–5：长边 58 格，颜色数量不限、不限品牌；运行环境 MacBook Pro（Apple M3 Pro，11 核 CPU，18 GB 内存）。现有转化工具：按下方「统一控制变量」用 Perler 测试；web 工具没有记录耗时，AI agent 记录了耗时。研究方法 1 PixelOE、3 Constrained SD、4 Gerstner、5 Make Your Own Sprites 另按统一控制变量重跑，用 Perler（2 SD-πXL 还没有跑；3 Constrained SD 的 sunflower 还没有跑完，平均值按 6 张图算）。这里列 7 张图的平均值，虚线分开原始设定的研究方法、统一控制变量的研究方法和现有转化工具；每张图的数据写在下方结果的图片下面。</p>
+        <p>像素画转换研究方法 1–5：长边 58 格，颜色数量不限、不限品牌；运行环境 MacBook Pro（Apple M3 Pro，11 核 CPU，18 GB 内存）。现有转化工具：按下方「统一控制变量」用 Perler 测试；web 工具没有记录耗时，AI agent 记录了耗时。研究方法 1 PixelOE、3 Constrained SD、4 Gerstner、5 Make Your Own Sprites 另按统一控制变量重跑，用 Perler（2 SD-πXL 还没有跑）。这里列 7 张图的平均值，虚线分开原始设定的研究方法、统一控制变量的研究方法和现有转化工具；每张图的数据写在下方结果的图片下面。</p>
         <div class="tbl-wrap">
           <table class="tbl">
             <thead><tr><th>研究方法 / 现有转化工具</th><th>平均耗时</th><th>平均颜色数</th><th>平均珠子数</th></tr></thead>
@@ -91,7 +91,7 @@
               <tr><td>5 Make Your Own Sprites</td><td class="nowrap">0.49s</td><td class="nowrap">1691 色</td><td class="nowrap">2517 颗</td></tr>
               <tr class="tool-row"><td>1 PixelOE · 统一控制变量 · Perler</td><td class="nowrap">1.4s</td><td class="nowrap">22 色</td><td class="nowrap">3406 颗</td></tr>
               <tr><td>2 SD-πXL · 统一控制变量 · Perler</td><td class="nowrap" colspan="3">未跑</td></tr>
-              <tr><td>3 Constrained SD · 统一控制变量 · Perler（6 张）</td><td class="nowrap">6371.4s</td><td class="nowrap">18 色</td><td class="nowrap">3277 颗</td></tr>
+              <tr><td>3 Constrained SD · 统一控制变量 · Perler</td><td class="nowrap">7161.0s</td><td class="nowrap">20 色</td><td class="nowrap">3406 颗</td></tr>
               <tr><td>4 Gerstner 2013 · 统一控制变量 · Perler</td><td class="nowrap">195.9s</td><td class="nowrap">12 色</td><td class="nowrap">3406 颗</td></tr>
               <tr><td>5 Make Your Own Sprites · 统一控制变量 · Perler</td><td class="nowrap">0.6s</td><td class="nowrap">29 色</td><td class="nowrap">3406 颗</td></tr>
               <tr class="tool-row"><td>T1 Bitbead</td><td class="nowrap">—</td><td class="nowrap">22 色</td><td class="nowrap">3161 颗</td></tr>
@@ -127,9 +127,10 @@
           <li>每颗珠子映射到品牌全色卡里最近的颜色，用 CIEDE2000 色差，色卡为 Perler 95 色。</li>
           <li>如果用到的颜色超过 36 种，只保留用得最多的 36 种，其余珠子改映射到这 36 色里最近的颜色。</li>
         </ol>
-        <h4 id="perler-palette">Perler 色卡（95 色）</h4>
-        <p>Perler 5 mm Midi 有 RGB 的颜色，共 95 色，全是实色（Perler 的特殊色目前都没有 RGB）。色号来自 Perler 官网；RGB 来自 maxcleme/beadcolors 社区色表，是社区成员测量的近似值，不是官方数据。每格为颜色、名字、色号 · HEX。</p>
-        <ul class="palette" aria-label="Perler 色卡 95 色">
+        <h4 id="perler-palette">Perler 色卡（103 色）</h4>
+        <p>和 web 转换器用的是同一份 103 色社区色表（maxcleme/beadcolors）。其中 95 色的色号在 Perler 官网在售，全是实色（Perler 的特殊色目前都没有 RGB）；另外 8 色不在官网现有的单色袋列表里，单独列在最后。上面研究方法的映射用的还是 95 色。色号来自 Perler 官网；RGB 来自 maxcleme/beadcolors 社区色表，是社区成员测量的近似值，不是官方数据。每格为颜色、名字、色号 · HEX。</p>
+        <p class="palette-sub">官网在售 · 95 色</p>
+        <ul class="palette" aria-label="Perler 色卡：官网在售 95 色">
             <li><span class="sw" style="background:#B0353C"></span><span class="nm">Red</span><span class="cd">80-19005 · #B0353C</span></li>
             <li><span class="sw" style="background:#9D2B3A"></span><span class="nm">Cherry</span><span class="cd">80-15961 · #9D2B3A</span></li>
             <li><span class="sw" style="background:#684B86"></span><span class="nm">Purple</span><span class="cd">80-19007 · #684B86</span></li>
@@ -226,8 +227,19 @@
             <li><span class="sw" style="background:#6CC8AD"></span><span class="nm">Caribbean Sea</span><span class="cd">80-15266 · #6CC8AD</span></li>
             <li><span class="sw" style="background:#FF9A8B"></span><span class="nm">Coral</span><span class="cd">80-15272 · #FF9A8B</span></li>
         </ul>
+        <p class="palette-sub">不在官网现有列表里 · 8 色</p>
+        <ul class="palette" aria-label="Perler 色卡：不在官网现有列表里的 8 色">
+            <li class="ext"><span class="sw" style="background:#D9593A"></span><span class="nm">Spice</span><span class="cd">80-15212 · #D9593A</span></li>
+            <li class="ext"><span class="sw" style="background:#6683B7"></span><span class="nm">Periwinkle Blue</span><span class="cd">80-19070 · #6683B7</span></li>
+            <li class="ext"><span class="sw" style="background:#C8C85C"></span><span class="nm">Slime</span><span class="cd">80-15259 · #C8C85C</span></li>
+            <li class="ext"><span class="sw" style="background:#406AE1"></span><span class="nm">Neon Blue（荧光，只在套装里）</span><span class="cd">80-15089 · #406AE1</span></li>
+            <li class="ext"><span class="sw" style="background:#DEBA0B"></span><span class="nm">Sunflower</span><span class="cd">80-15268 · #DEBA0B</span></li>
+            <li class="ext"><span class="sw" style="background:#F6D901"></span><span class="nm">Lemon</span><span class="cd">80-15269 · #F6D901</span></li>
+            <li class="ext"><span class="sw" style="background:#BED4A6"></span><span class="nm">Celery</span><span class="cd">80-15263 · #BED4A6</span></li>
+            <li class="ext"><span class="sw" style="background:#C8B693"></span><span class="nm">Mocha</span><span class="cd">80-15239 · #C8B693</span></li>
+        </ul>
 
-        <p>3 Constrained SD 的颜色约束在生成过程中完成：每 16×16 px 为一颗珠子，映射到这张图的 36 色 Perler 子集（CIEDE2000），输出直接是只用色卡颜色的珠子网格，所以不另加映射。sunflower 还没有跑完。2 SD-πXL 还没有跑。没有跑的在下方图片里标为「未跑」。</p>
+        <p>3 Constrained SD 的颜色约束在生成过程中完成：每 16×16 px 为一颗珠子，映射到这张图的 36 色 Perler 子集（CIEDE2000），输出直接是只用色卡颜色的珠子网格，所以不另加映射。2 SD-πXL 还没有跑。没有跑的在下方图片里标为「未跑」。</p>
         <p>透明区域不放珠子，所以 Christmas tree 和 blueberry 的珠子数比其他图少。</p>
 
         <p>原图在第一个；第一排为像素画转换研究方法 1–5 的结果（原始设定）；虚线标「研究方法 · 统一控制变量 · Perler」之后为研究方法按统一控制变量的结果，耗时为方法本身的运行时间；虚线标「现有转化工具」之后为 7 个现有转化工具的结果。每张图都可以点击放大，图片只保留珠子网格（没有珠子的格子显示为白色），信息写在下方：品牌 · 尺寸 · 颜色数 · 珠子数 · 耗时（web 工具没有记录耗时）。</p>
@@ -387,7 +399,7 @@
           <div class="cmp-sep" role="separator" aria-label="以下为统一控制变量的研究方法 · Perler"><span>研究方法 · 统一控制变量 · Perler</span></div>
           <figure><img src="assets/week3/sunflower/ctrl_04_pixeloe_perler.png" alt="sunflower：1 PixelOE · Perler" loading="lazy"><figcaption><b>1 PixelOE</b><br>Perler · 58×72<br>36 色 · 4176 颗 · 1.4s</figcaption></figure>
           <figure class="cmp-pending"><div class="ph" style="aspect-ratio: 58 / 72" role="img" aria-label="sunflower：2 SD-πXL 未跑">未跑</div><figcaption><b>2 SD-πXL</b><br>Perler · 58×72<br>未跑</figcaption></figure>
-          <figure class="cmp-pending"><div class="ph" style="aspect-ratio: 58 / 72" role="img" aria-label="sunflower：3 Constrained SD 未跑">未跑</div><figcaption><b>3 Constrained SD</b><br>Perler · 58×72<br>未跑</figcaption></figure>
+          <figure><img src="assets/week3/sunflower/ctrl_03_constrained_sd_perler.png" alt="sunflower：3 Constrained SD · Perler" loading="lazy"><figcaption><b>3 Constrained SD</b><br>Perler · 58×72<br>31 色 · 4176 颗 · 11898.5s</figcaption></figure>
           <figure><img src="assets/week3/sunflower/ctrl_02_gerstner_perler.png" alt="sunflower：4 Gerstner 2013 · Perler" loading="lazy"><figcaption><b>4 Gerstner 2013</b><br>Perler · 58×72<br>19 色 · 4176 颗 · 543.5s</figcaption></figure>
           <figure><img src="assets/week3/sunflower/ctrl_05_sprites_perler.png" alt="sunflower：5 Make Your Own Sprites · Perler" loading="lazy"><figcaption><b>5 Make Your Own Sprites</b><br>Perler · 58×72<br>36 色 · 4176 颗 · 0.7s</figcaption></figure>
           <div class="cmp-sep" role="separator" aria-label="以下为现有转化工具"><span>现有转化工具</span></div>

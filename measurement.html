@@ -28,22 +28,22 @@
   --board:#2e2e34; --peg:#44444b; --hole:#2e2e34; --link:#9aa4ff; --green:#9bc83e; color-scheme:dark}
 
 body{margin:0;background-color:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.7}
-.wrap{max-width:960px;margin:0 auto;padding-block:40px 72px;
-  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+.wrap{max-width:1360px;margin:0 auto;padding-block:40px 72px;
+  padding-left:max(clamp(16px,3vw,32px),env(safe-area-inset-left,0px));padding-right:max(clamp(16px,3vw,32px),env(safe-area-inset-right,0px));
   display:flex;flex-direction:column;gap:48px}
 h1,h2,h3{font-family:var(--f-display);text-wrap:balance;line-height:1.25;margin:0}
 h1{font-size:clamp(28px,5vw,40px);font-weight:700}
 h2{font-size:22px;font-weight:600;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
 h2 .en{font-size:14px;font-weight:500;color:var(--muted);letter-spacing:.02em}
 h3{font-size:16px;font-weight:600}
-p{margin:0;max-width:68ch}
+p{margin:0;max-width:120ch}
 section{display:flex;flex-direction:column;gap:16px}
 .eyebrow{font-family:var(--f-mono);font-size:17px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
 .lede{color:var(--muted);font-size:16px}
 header{display:flex;flex-direction:column;gap:12px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{font-family:var(--f-mono);font-size:17px;padding:3px 10px;border:2px solid var(--ink);background:var(--accent-soft);color:var(--accent)}
-.en-sum{border-left:3px solid var(--accent);padding:4px 0 4px 14px;color:var(--muted);font-size:14px;max-width:68ch}
+.en-sum{border-left:3px solid var(--accent);padding:4px 0 4px 14px;color:var(--muted);font-size:14px;max-width:120ch}
 
 
 .tbl{overflow-x:auto;border:2px solid var(--ink);box-shadow:3px 3px 0 var(--shadow-c);background:var(--surface)}
@@ -86,7 +86,7 @@ a{color:var(--link);text-underline-offset:3px}
 .group td{border-top:2px solid var(--ink)}
 /* top bar shared with the rest of the site */
 .topbar{border-bottom:3px solid var(--fg);box-shadow:0 3px 0 var(--green);background:var(--surface);position:sticky;top:0;z-index:5}
-.topbar .in{max-width:960px;margin:0 auto;padding:0 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;flex-wrap:wrap}
+.topbar .in{max-width:1360px;margin:0 auto;padding:0 clamp(16px,3vw,32px);display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--fg);font-family:var(--f-display);font-weight:700;font-size:18px}
 .brand svg{width:28px;height:28px;flex:none}
 .brand small{font-family:var(--f-mono);font-size:18px;font-weight:400;color:var(--muted)}
@@ -101,7 +101,7 @@ a{color:var(--link);text-underline-offset:3px}
 
 /* stage-0 additions */
 .tbd{font-family:var(--f-display);font-size:12px;font-weight:600;padding:0 6px;margin:0 2px;border:2px solid var(--fg);background:#fed83d;color:#1d1d21;white-space:nowrap}
-.crit{margin:0;padding-left:1.4em;display:flex;flex-direction:column;gap:6px;max-width:72ch}
+.crit{margin:0;padding-left:1.4em;display:flex;flex-direction:column;gap:6px;max-width:120ch}
 .methods .panel ol{margin:0;padding-left:18px;font-size:14px}
 .methods .panel p{font-size:14px}
 .methods .panel h3 .num.gen{font-family:var(--f-display);font-size:13px;font-weight:600;border:2px solid var(--accent);padding:0 6px;vertical-align:2px}
@@ -136,7 +136,7 @@ th,td{padding:12px 14px}
 .expfig .flabel{font-size:12px;fill:var(--fg);text-anchor:middle}
 .figcap{font-family:var(--f-display);font-size:14px;font-weight:600;margin:0 0 -6px}
 .figlegend{font-size:13px;color:var(--muted);margin:-4px 0 0}
-.exp-text{font-size:14px;margin:0;max-width:72ch}
+.exp-text{font-size:14px;margin:0;max-width:120ch}
 .exp dl{display:grid;grid-template-columns:40px 1fr;gap:8px 12px;margin:0;font-size:14px}
 .exp dt{color:var(--muted);font-size:13px}
 .exp dd{margin:0}
@@ -237,7 +237,7 @@ th,td{padding:12px 14px}
   <div class="exp">
     <div class="exp-h"><span class="num">E1</span><h3>单色</h3><span class="exp-goal">1 选色</span></div>
     <div class="exp-fig">
-<svg viewBox="-2 -2 362 78" width="471" class="expfig" role="img" aria-label="E1 单色实验样品示意">
+<svg viewBox="-2 -2 380 78" width="494" style="min-width:323px" class="expfig" role="img" aria-label="E1 单色实验样品示意">
 <g transform="translate(0.0 0)"><rect x="0" y="0" width="70" height="34" rx="6" class="bd-bg"/>
 <circle cx="17.0" cy="17.0" r="7.4" fill="#2b2b2b" class="bead"/>
 <circle cx="17.0" cy="17.0" r="3.0" class="hole"/>
@@ -246,28 +246,28 @@ th,td{padding:12px 14px}
 <circle cx="53.0" cy="17.0" r="7.4" fill="#2b2b2b" class="bead"/>
 <circle cx="53.0" cy="17.0" r="3.0" class="hole"/></g>
 <text x="35.0" y="54" class="flabel">黑</text>
-<g transform="translate(96.0 0)"><rect x="0" y="0" width="70" height="34" rx="6" class="bd-bg"/>
+<g transform="translate(102.0 0)"><rect x="0" y="0" width="70" height="34" rx="6" class="bd-bg"/>
 <circle cx="17.0" cy="17.0" r="7.4" fill="#f4f4f0" class="bead bead-w"/>
 <circle cx="17.0" cy="17.0" r="3.0" class="hole"/>
 <circle cx="35.0" cy="17.0" r="7.4" fill="#f4f4f0" class="bead bead-w"/>
 <circle cx="35.0" cy="17.0" r="3.0" class="hole"/>
 <circle cx="53.0" cy="17.0" r="7.4" fill="#f4f4f0" class="bead bead-w"/>
 <circle cx="53.0" cy="17.0" r="3.0" class="hole"/></g>
-<text x="131.0" y="54" class="flabel">白</text>
-<g transform="translate(192.0 0)"><rect x="0" y="0" width="70" height="34" rx="6" class="bd-bg"/>
+<text x="137.0" y="54" class="flabel">白</text>
+<g transform="translate(204.0 0)"><rect x="0" y="0" width="70" height="34" rx="6" class="bd-bg"/>
 <circle cx="17.0" cy="17.0" r="7.4" fill="#d23a32" class="bead"/>
 <circle cx="17.0" cy="17.0" r="3.0" class="hole"/>
 <circle cx="35.0" cy="17.0" r="7.4" fill="#d23a32" class="bead"/>
 <circle cx="35.0" cy="17.0" r="3.0" class="hole"/>
 <circle cx="53.0" cy="17.0" r="7.4" fill="#d23a32" class="bead"/>
 <circle cx="53.0" cy="17.0" r="3.0" class="hole"/></g>
-<text x="227.0" y="54" class="flabel">红</text>
-<g transform="translate(288.0 0)"><rect x="0" y="0" width="70" height="34" rx="6" class="bd-bg"/>
+<text x="239.0" y="54" class="flabel">红</text>
+<g transform="translate(306.0 0)"><rect x="0" y="0" width="70" height="34" rx="6" class="bd-bg"/>
 <circle cx="17.0" cy="17.0" r="7.4" class="bead-gap"/>
 <circle cx="35.0" cy="17.0" r="7.4" class="bead-gap"/>
 <circle cx="53.0" cy="17.0" r="7.4" class="bead-gap"/></g>
-<text x="323.0" y="54" class="flabel">其他颜色</text>
-<text x="323.0" y="70" class="flabel">待定</text>
+<text x="341.0" y="54" class="flabel">其他颜色</text>
+<text x="341.0" y="70" class="flabel">待定</text>
 </svg>
     </div>
     <p class="exp-text">每种颜色排一条 3 颗的色卡条。熨前、熨后在固定光照下拍照，每颗豆取一圈环形区域的颜色转成 Lab，和熨前比、也和色卡标称值比，算 ΔE。结果直接用于第 1 步选色。</p>
@@ -280,7 +280,7 @@ th,td{padding:12px 14px}
   <div class="exp">
     <div class="exp-h"><span class="num">E2</span><h3>尺寸</h3><span class="exp-goal">1 膨胀补偿 · 2 外观 · 2 变形</span></div>
     <div class="exp-fig">
-<svg viewBox="-2 -2 561 260" width="720" class="expfig" role="img" aria-label="E2 尺寸实验样品示意">
+<svg viewBox="-2 -2 807 162" width="1049" style="min-width:686px" class="expfig" role="img" aria-label="E2 尺寸实验样品示意">
 <g transform="translate(0.0 0)"><circle cx="56" cy="44" r="32" fill="#e8823a" class="bead"/>
 <circle cx="56" cy="44" r="13" class="hole-z"/>
 <path d="M24 84H88M24 80v8M88 80v8" class="dim"/>
@@ -288,11 +288,11 @@ th,td{padding:12px 14px}
 <path d="M43 44H69" class="dim-in"/>
 <text x="56" y="40" class="dimt dimt-in">d</text></g>
 <text x="56.0" y="120" class="flabel">单颗放大</text>
-<g transform="translate(153.5 0)"><rect x="0" y="0" width="34" height="34" rx="6" class="bd-bg"/>
+<g transform="translate(159.5 0)"><rect x="0" y="0" width="34" height="34" rx="6" class="bd-bg"/>
 <circle cx="17.0" cy="17.0" r="7.4" fill="#e8823a" class="bead"/>
 <circle cx="17.0" cy="17.0" r="3.0" class="hole"/></g>
-<text x="170.5" y="54" class="flabel">单颗孤立豆</text>
-<g transform="translate(229.0 0)"><rect x="0" y="0" width="106" height="106" rx="6" class="bd-bg"/>
+<text x="176.5" y="54" class="flabel">单颗孤立豆</text>
+<g transform="translate(241.0 0)"><rect x="0" y="0" width="106" height="106" rx="6" class="bd-bg"/>
 <circle cx="17.0" cy="17.0" r="7.4" fill="#e8823a" class="bead"/>
 <circle cx="17.0" cy="17.0" r="3.0" class="hole"/>
 <circle cx="35.0" cy="17.0" r="7.4" fill="#e8823a" class="bead"/>
@@ -345,8 +345,8 @@ th,td{padding:12px 14px}
 <circle cx="89.0" cy="89.0" r="3.0" class="hole"/>
 <path d="M8 112v8M98 112v8M8 116H98" class="dim"/>
 <text x="53.0" y="131" class="dimt">L 边长</text></g>
-<text x="282.0" y="154" class="flabel">5×5 实心块</text>
-<g transform="translate(361.0 0)"><rect x="0" y="0" width="196" height="34" rx="6" class="bd-bg"/>
+<text x="294.0" y="154" class="flabel">5×5 实心块</text>
+<g transform="translate(379.0 0)"><rect x="0" y="0" width="196" height="34" rx="6" class="bd-bg"/>
 <circle cx="17.0" cy="17.0" r="7.4" fill="#e8823a" class="bead"/>
 <circle cx="17.0" cy="17.0" r="3.0" class="hole"/>
 <circle cx="35.0" cy="17.0" r="7.4" fill="#e8823a" class="bead"/>
@@ -369,8 +369,8 @@ th,td{padding:12px 14px}
 <circle cx="179.0" cy="17.0" r="3.0" class="hole"/>
 <path d="M8 40v8M188 40v8M8 44H188" class="dim"/>
 <text x="98.0" y="59" class="dimt">L 长度</text></g>
-<text x="459.0" y="82" class="flabel">1 格宽直线，长 10</text>
-<g transform="translate(0.0 180)"><rect x="0" y="0" width="196" height="52" rx="6" class="bd-bg"/>
+<text x="477.0" y="82" class="flabel">1 格宽直线，长 10</text>
+<g transform="translate(607.0 0)"><rect x="0" y="0" width="196" height="52" rx="6" class="bd-bg"/>
 <circle cx="17.0" cy="17.0" r="7.4" fill="#e8823a" class="bead"/>
 <circle cx="17.0" cy="17.0" r="3.0" class="hole"/>
 <circle cx="35.0" cy="17.0" r="7.4" fill="#e8823a" class="bead"/>
@@ -411,7 +411,7 @@ th,td{padding:12px 14px}
 <circle cx="161.0" cy="35.0" r="3.0" class="hole"/>
 <circle cx="179.0" cy="35.0" r="7.4" fill="#e8823a" class="bead"/>
 <circle cx="179.0" cy="35.0" r="3.0" class="hole"/></g>
-<text x="98.0" y="252" class="flabel">2 格宽直线，长 10</text>
+<text x="705.0" y="72" class="flabel">2 格宽直线，长 10</text>
 </svg>
     </div>
     <p class="exp-text">每个样品熨前、熨后各拍一次，在对齐后的照片上量：单颗豆的外径 D 和孔径 d 怎么变；5×5 实心块的边长和长 10 的直线熨后缩了多少，换算成整体收缩率。高度只能用游标卡尺量。实心块和 2 格宽直线另外放在平面上量最高翘起点，看翘曲。</p>
@@ -424,7 +424,7 @@ th,td{padding:12px 14px}
   <div class="exp">
     <div class="exp-h"><span class="num">E3</span><h3>粘合</h3><span class="exp-goal">2 连通 𝒩 · 2 外观</span></div>
     <div class="exp-fig">
-<svg viewBox="-2 -2 334 114" width="434" class="expfig" role="img" aria-label="E3 粘合实验样品示意">
+<svg viewBox="-2 -2 352 114" width="458" style="min-width:299px" class="expfig" role="img" aria-label="E3 粘合实验样品示意">
 <g transform="translate(0.0 0)"><rect x="0" y="0" width="52" height="34" rx="6" class="bd-bg"/>
 <circle cx="17.0" cy="17.0" r="7.4" fill="#e8823a" class="bead"/>
 <circle cx="17.0" cy="17.0" r="3.0" class="hole"/>
@@ -433,22 +433,22 @@ th,td{padding:12px 14px}
 <path d="M8 40v8M44 40v8M8 44H44" class="dim"/>
 <text x="26.0" y="59" class="dimt">c 颈部</text></g>
 <text x="26.0" y="82" class="flabel">边相邻</text>
-<g transform="translate(78.0 0)"><rect x="0" y="0" width="52" height="52" rx="6" class="bd-bg"/>
+<g transform="translate(84.0 0)"><rect x="0" y="0" width="52" height="52" rx="6" class="bd-bg"/>
 <circle cx="17.0" cy="17.0" r="7.4" fill="#e8823a" class="bead"/>
 <circle cx="17.0" cy="17.0" r="3.0" class="hole"/>
 <circle cx="35.0" cy="17.0" r="1.4" class="peg"/>
 <circle cx="17.0" cy="35.0" r="1.4" class="peg"/>
 <circle cx="35.0" cy="35.0" r="7.4" fill="#e8823a" class="bead"/>
 <circle cx="35.0" cy="35.0" r="3.0" class="hole"/></g>
-<text x="104.0" y="72" class="flabel">对角相邻</text>
-<g transform="translate(156.0 0)"><rect x="0" y="0" width="70" height="34" rx="6" class="bd-bg"/>
+<text x="110.0" y="72" class="flabel">对角相邻</text>
+<g transform="translate(168.0 0)"><rect x="0" y="0" width="70" height="34" rx="6" class="bd-bg"/>
 <circle cx="17.0" cy="17.0" r="7.4" fill="#e8823a" class="bead"/>
 <circle cx="17.0" cy="17.0" r="3.0" class="hole"/>
 <circle cx="35.0" cy="17.0" r="7.4" class="bead-gap"/>
 <circle cx="53.0" cy="17.0" r="7.4" fill="#e8823a" class="bead"/>
 <circle cx="53.0" cy="17.0" r="3.0" class="hole"/></g>
-<text x="191.0" y="54" class="flabel">隔一格</text>
-<g transform="translate(256.0 0)"><rect x="0" y="0" width="70" height="70" rx="6" class="bd-bg"/>
+<text x="203.0" y="54" class="flabel">隔一格</text>
+<g transform="translate(274.0 0)"><rect x="0" y="0" width="70" height="70" rx="6" class="bd-bg"/>
 <circle cx="17.0" cy="17.0" r="7.4" fill="#e8823a" class="bead"/>
 <circle cx="17.0" cy="17.0" r="3.0" class="hole"/>
 <circle cx="35.0" cy="17.0" r="1.4" class="peg"/>
@@ -463,8 +463,8 @@ th,td{padding:12px 14px}
 <circle cx="35.0" cy="53.0" r="1.4" class="peg"/>
 <circle cx="53.0" cy="53.0" r="7.4" fill="#e8823a" class="bead"/>
 <circle cx="53.0" cy="53.0" r="3.0" class="hole"/></g>
-<text x="291.0" y="90" class="flabel">X 形</text>
-<text x="291.0" y="106" class="flabel">只有对角接触</text>
+<text x="309.0" y="90" class="flabel">X 形</text>
+<text x="309.0" y="106" class="flabel">只有对角接触</text>
 </svg>
     </div>
     <p class="exp-text">四种样品只差两颗豆的相对位置。完全冷却后轻轻提起其中一颗，另一颗跟着起来就算粘上；X 形全靠对角接触，看整个能不能一起提起。边相邻的两颗再量颈部宽度 c。每个时间档记 k / n，最早粘上的时间档就是首次粘合时间。</p>
@@ -478,7 +478,7 @@ th,td{padding:12px 14px}
     <div class="exp-h"><span class="num">E4</span><h3>强度</h3><span class="exp-goal">2 承载力</span></div>
     <p class="figcap">提起：能不能拿起</p>
     <div class="exp-fig">
-<svg viewBox="-2 -2 422 134" width="549" class="expfig" role="img" aria-label="E4 强度实验样品示意 · 提起：能不能拿起">
+<svg viewBox="-2 -2 428 134" width="556" style="min-width:364px" class="expfig" role="img" aria-label="E4 强度实验样品示意 · 提起：能不能拿起">
 <g transform="translate(0.0 0)"><rect x="0" y="0" width="196" height="106" rx="6" class="bd-bg"/>
 <circle cx="17.0" cy="17.0" r="7.4" fill="#e8823a" class="bead"/>
 <circle cx="17.0" cy="17.0" r="3.0" class="hole"/>
@@ -549,7 +549,7 @@ th,td{padding:12px 14px}
 <circle cx="179.0" cy="89.0" r="7.4" fill="#e8823a" class="bead"/>
 <circle cx="179.0" cy="89.0" r="3.0" class="hole"/></g>
 <text x="98.0" y="126" class="flabel">1 格宽，长 3 / 5 / 10</text>
-<g transform="translate(222.0 0)"><rect x="0" y="0" width="196" height="52" rx="6" class="bd-bg"/>
+<g transform="translate(228.0 0)"><rect x="0" y="0" width="196" height="52" rx="6" class="bd-bg"/>
 <circle cx="17.0" cy="17.0" r="7.4" fill="#e8823a" class="bead"/>
 <circle cx="17.0" cy="17.0" r="3.0" class="hole"/>
 <circle cx="35.0" cy="17.0" r="7.4" fill="#e8823a" class="bead"/>
@@ -590,12 +590,12 @@ th,td{padding:12px 14px}
 <circle cx="161.0" cy="35.0" r="3.0" class="hole"/>
 <circle cx="179.0" cy="35.0" r="7.4" fill="#e8823a" class="bead"/>
 <circle cx="179.0" cy="35.0" r="3.0" class="hole"/></g>
-<text x="320.0" y="72" class="flabel">2 格宽，长 10</text>
+<text x="326.0" y="72" class="flabel">2 格宽，长 10</text>
 </svg>
     </div>
     <p class="figcap">挂砝码：断裂载荷和断裂位置</p>
     <div class="exp-fig">
-<svg viewBox="-2 -2 686 462" width="720" class="expfig" role="img" aria-label="E4 强度实验样品示意 · 挂砝码：断裂载荷和断裂位置">
+<svg viewBox="-2 -2 908 222" width="1180" style="min-width:772px" class="expfig" role="img" aria-label="E4 强度实验样品示意 · 挂砝码：断裂载荷和断裂位置">
 <g transform="translate(0.0 0)"><rect x="0" y="0" width="196" height="34" rx="6" class="bd-bg"/>
 <circle cx="17.0" cy="17.0" r="7.4" fill="#e8823a" class="bead"/>
 <circle cx="17.0" cy="17.0" r="3.0" class="hole"/>
@@ -620,7 +620,7 @@ th,td{padding:12px 14px}
 <rect x="6.5" y="6.5" width="21" height="21" class="mark-f"/>
 <circle cx="179.0" cy="17.0" r="11" class="mark-w"/></g>
 <text x="98.0" y="54" class="flabel">1 格宽，长 10</text>
-<g transform="translate(222.0 0)"><rect x="0" y="0" width="196" height="52" rx="6" class="bd-bg"/>
+<g transform="translate(228.0 0)"><rect x="0" y="0" width="196" height="52" rx="6" class="bd-bg"/>
 <circle cx="17.0" cy="17.0" r="7.4" fill="#e8823a" class="bead"/>
 <circle cx="17.0" cy="17.0" r="3.0" class="hole"/>
 <circle cx="35.0" cy="17.0" r="7.4" fill="#e8823a" class="bead"/>
@@ -663,8 +663,8 @@ th,td{padding:12px 14px}
 <circle cx="179.0" cy="35.0" r="3.0" class="hole"/>
 <rect x="6.5" y="6.5" width="21" height="21" class="mark-f"/>
 <circle cx="179.0" cy="35.0" r="11" class="mark-w"/></g>
-<text x="320.0" y="72" class="flabel">2 格宽，长 10</text>
-<g transform="translate(444.0 0)"><rect x="0" y="0" width="142" height="142" rx="6" class="bd-bg"/>
+<text x="326.0" y="72" class="flabel">2 格宽，长 10</text>
+<g transform="translate(456.0 0)"><rect x="0" y="0" width="142" height="142" rx="6" class="bd-bg"/>
 <circle cx="17.0" cy="17.0" r="7.4" fill="#e8823a" class="bead"/>
 <circle cx="17.0" cy="17.0" r="3.0" class="hole"/>
 <circle cx="35.0" cy="17.0" r="1.4" class="peg"/>
@@ -723,8 +723,8 @@ th,td{padding:12px 14px}
 <circle cx="125.0" cy="125.0" r="3.0" class="hole"/>
 <rect x="6.5" y="6.5" width="21" height="21" class="mark-f"/>
 <circle cx="125.0" cy="125.0" r="11" class="mark-w"/></g>
-<text x="515.0" y="162" class="flabel">对角链，长 7</text>
-<g transform="translate(612.0 0)"><rect x="0" y="0" width="70" height="178" rx="6" class="bd-bg"/>
+<text x="527.0" y="162" class="flabel">对角链，长 7</text>
+<g transform="translate(630.0 0)"><rect x="0" y="0" width="70" height="178" rx="6" class="bd-bg"/>
 <circle cx="17.0" cy="17.0" r="7.4" fill="#e8823a" class="bead"/>
 <circle cx="17.0" cy="17.0" r="3.0" class="hole"/>
 <circle cx="35.0" cy="17.0" r="7.4" fill="#e8823a" class="bead"/>
@@ -781,9 +781,9 @@ th,td{padding:12px 14px}
 <circle cx="53.0" cy="161.0" r="3.0" class="hole"/>
 <rect x="24.5" y="6.5" width="21" height="21" class="mark-f"/>
 <circle cx="35.0" cy="161.0" r="11" class="mark-w"/></g>
-<text x="647.0" y="198" class="flabel">3×9 板</text>
-<text x="647.0" y="214" class="flabel">挂底边中间</text>
-<g transform="translate(0.0 240)"><rect x="0" y="0" width="70" height="178" rx="6" class="bd-bg"/>
+<text x="665.0" y="198" class="flabel">3×9 板</text>
+<text x="665.0" y="214" class="flabel">挂底边中间</text>
+<g transform="translate(732.0 0)"><rect x="0" y="0" width="70" height="178" rx="6" class="bd-bg"/>
 <circle cx="17.0" cy="17.0" r="7.4" fill="#e8823a" class="bead"/>
 <circle cx="17.0" cy="17.0" r="3.0" class="hole"/>
 <circle cx="35.0" cy="17.0" r="7.4" fill="#e8823a" class="bead"/>
@@ -840,9 +840,9 @@ th,td{padding:12px 14px}
 <circle cx="53.0" cy="161.0" r="3.0" class="hole"/>
 <rect x="24.5" y="6.5" width="21" height="21" class="mark-f"/>
 <circle cx="53.0" cy="161.0" r="11" class="mark-w"/></g>
-<text x="35.0" y="438" class="flabel">3×9 板</text>
-<text x="35.0" y="454" class="flabel">挂底边角</text>
-<g transform="translate(96.0 240)"><rect x="0" y="0" width="70" height="178" rx="6" class="bd-bg"/>
+<text x="767.0" y="198" class="flabel">3×9 板</text>
+<text x="767.0" y="214" class="flabel">挂底边角</text>
+<g transform="translate(834.0 0)"><rect x="0" y="0" width="70" height="178" rx="6" class="bd-bg"/>
 <circle cx="17.0" cy="17.0" r="7.4" fill="#e8823a" class="bead"/>
 <circle cx="17.0" cy="17.0" r="3.0" class="hole"/>
 <circle cx="35.0" cy="17.0" r="7.4" fill="#e8823a" class="bead"/>
@@ -899,8 +899,8 @@ th,td{padding:12px 14px}
 <circle cx="53.0" cy="161.0" r="3.0" class="hole"/>
 <rect x="24.5" y="6.5" width="21" height="21" class="mark-f"/>
 <circle cx="53.0" cy="89.0" r="11" class="mark-w"/></g>
-<text x="131.0" y="438" class="flabel">3×9 板</text>
-<text x="131.0" y="454" class="flabel">挂侧边中间</text>
+<text x="869.0" y="198" class="flabel">3×9 板</text>
+<text x="869.0" y="214" class="flabel">挂侧边中间</text>
 </svg>
     </div>
     <p class="figlegend">□ 固定端（夹住）　○ 挂砝码的位置</p>
@@ -914,13 +914,13 @@ th,td{padding:12px 14px}
   <div class="exp">
     <div class="exp-h"><span class="num">E5</span><h3>闭孔</h3><span class="exp-goal">2 外观</span></div>
     <div class="exp-fig">
-<svg viewBox="-2 -2 219 150" width="285" class="expfig" role="img" aria-label="E5 闭孔实验样品示意">
+<svg viewBox="-2 -2 225 150" width="292" style="min-width:191px" class="expfig" role="img" aria-label="E5 闭孔实验样品示意">
 <g transform="translate(9.5 0)"><rect x="0" y="0" width="34" height="34" rx="6" class="bd-bg"/>
 <circle cx="17.0" cy="17.0" r="7.4" fill="#e8823a" class="bead"/>
 <text x="17.0" y="20.6" class="bnum">0</text></g>
 <text x="26.5" y="54" class="flabel">孤立豆</text>
 <text x="26.5" y="70" class="flabel">0 个邻居</text>
-<g transform="translate(94.0 0)"><rect x="0" y="0" width="106" height="106" rx="6" class="bd-bg"/>
+<g transform="translate(100.0 0)"><rect x="0" y="0" width="106" height="106" rx="6" class="bd-bg"/>
 <circle cx="17.0" cy="17.0" r="7.4" fill="#e8823a" class="bead"/>
 <text x="17.0" y="20.6" class="bnum">2</text>
 <circle cx="35.0" cy="17.0" r="7.4" fill="#e8823a" class="bead"/>
@@ -971,8 +971,8 @@ th,td{padding:12px 14px}
 <circle cx="71.0" cy="89.0" r="3.0" class="hole"/>
 <circle cx="89.0" cy="89.0" r="7.4" fill="#e8823a" class="bead"/>
 <circle cx="89.0" cy="89.0" r="3.0" class="hole"/></g>
-<text x="147.0" y="126" class="flabel">5×5 实心块</text>
-<text x="147.0" y="142" class="flabel">角 2 · 边 3 · 中心 4</text>
+<text x="153.0" y="126" class="flabel">5×5 实心块</text>
+<text x="153.0" y="142" class="flabel">角 2 · 边 3 · 中心 4</text>
 </svg>
     </div>
     <p class="exp-text">同样是一颗豆，周围的邻居数不同：孤立的 0 个，实心块角上 2 个、边上 3 个、中心 4 个（图中数字）。每个时间档看这几颗豆的孔有没有完全闭合，量孔径 d，比较闭孔时间是否依赖邻居数。</p>
@@ -985,7 +985,7 @@ th,td{padding:12px 14px}
   <div class="exp">
     <div class="exp-h"><span class="num">E6</span><h3>多色</h3><span class="exp-goal">2 外观</span></div>
     <div class="exp-fig">
-<svg viewBox="-2 -2 170 98" width="221" class="expfig" role="img" aria-label="E6 多色实验样品示意">
+<svg viewBox="-2 -2 176 98" width="229" style="min-width:150px" class="expfig" role="img" aria-label="E6 多色实验样品示意">
 <g transform="translate(0.0 0)"><rect x="0" y="0" width="70" height="70" rx="6" class="bd-bg"/>
 <circle cx="17.0" cy="17.0" r="7.4" fill="#f4f4f0" class="bead bead-w"/>
 <circle cx="17.0" cy="17.0" r="3.0" class="hole"/>
@@ -1007,7 +1007,7 @@ th,td{padding:12px 14px}
 <circle cx="53.0" cy="53.0" r="3.0" class="hole"/>
 <circle cx="35.0" cy="35.0" r="11" class="mark-w"/></g>
 <text x="35.0" y="90" class="flabel">白中一颗红</text>
-<g transform="translate(96.0 0)"><rect x="0" y="0" width="70" height="70" rx="6" class="bd-bg"/>
+<g transform="translate(102.0 0)"><rect x="0" y="0" width="70" height="70" rx="6" class="bd-bg"/>
 <circle cx="17.0" cy="17.0" r="7.4" fill="#2b2b2b" class="bead"/>
 <circle cx="17.0" cy="17.0" r="3.0" class="hole"/>
 <circle cx="35.0" cy="17.0" r="7.4" fill="#2b2b2b" class="bead"/>
@@ -1027,7 +1027,7 @@ th,td{padding:12px 14px}
 <circle cx="53.0" cy="53.0" r="7.4" fill="#2b2b2b" class="bead"/>
 <circle cx="53.0" cy="53.0" r="3.0" class="hole"/>
 <circle cx="35.0" cy="35.0" r="11" class="mark-w"/></g>
-<text x="131.0" y="90" class="flabel">黑中一颗白</text>
+<text x="137.0" y="90" class="flabel">黑中一颗白</text>
 </svg>
     </div>
     <p class="exp-text">一颗豆被另一种颜色包围（圈出的那颗）。熨后量这颗豆的颜色，看多色相邻时单颗颜色怎么变。</p>
@@ -1040,7 +1040,7 @@ th,td{padding:12px 14px}
   <div class="exp">
     <div class="exp-h"><span class="num">E7</span><h3>排布</h3><span class="exp-goal">2 外观</span></div>
     <div class="exp-fig">
-<svg viewBox="-2 -2 620 116" width="720" class="expfig" role="img" aria-label="E7 排布实验样品示意">
+<svg viewBox="-2 -2 644 116" width="837" style="min-width:547px" class="expfig" role="img" aria-label="E7 排布实验样品示意">
 <g transform="translate(0.0 0)"><rect x="0" y="0" width="124" height="88" rx="6" class="bd-bg"/>
 <circle cx="17.0" cy="17.0" r="7.4" fill="#2b2b2b" class="bead"/>
 <circle cx="17.0" cy="17.0" r="3.0" class="hole"/>
@@ -1091,7 +1091,7 @@ th,td{padding:12px 14px}
 <circle cx="107.0" cy="71.0" r="7.4" fill="#f4f4f0" class="bead bead-w"/>
 <circle cx="107.0" cy="71.0" r="3.0" class="hole"/></g>
 <text x="62.0" y="108" class="flabel">黑/白 直线交界</text>
-<g transform="translate(150.0 0)"><rect x="0" y="0" width="124" height="88" rx="6" class="bd-bg"/>
+<g transform="translate(156.0 0)"><rect x="0" y="0" width="124" height="88" rx="6" class="bd-bg"/>
 <circle cx="17.0" cy="17.0" r="7.4" fill="#d23a32" class="bead"/>
 <circle cx="17.0" cy="17.0" r="3.0" class="hole"/>
 <circle cx="35.0" cy="17.0" r="7.4" fill="#d23a32" class="bead"/>
@@ -1140,8 +1140,8 @@ th,td{padding:12px 14px}
 <circle cx="89.0" cy="71.0" r="3.0" class="hole"/>
 <circle cx="107.0" cy="71.0" r="7.4" fill="#f4f4f0" class="bead bead-w"/>
 <circle cx="107.0" cy="71.0" r="3.0" class="hole"/></g>
-<text x="212.0" y="108" class="flabel">红/白 直线交界</text>
-<g transform="translate(300.0 0)"><rect x="0" y="0" width="88" height="88" rx="6" class="bd-bg"/>
+<text x="218.0" y="108" class="flabel">红/白 直线交界</text>
+<g transform="translate(312.0 0)"><rect x="0" y="0" width="88" height="88" rx="6" class="bd-bg"/>
 <circle cx="17.0" cy="17.0" r="7.4" fill="#f4f4f0" class="bead bead-w"/>
 <circle cx="17.0" cy="17.0" r="3.0" class="hole"/>
 <circle cx="35.0" cy="17.0" r="7.4" fill="#2b2b2b" class="bead"/>
@@ -1174,8 +1174,8 @@ th,td{padding:12px 14px}
 <circle cx="53.0" cy="71.0" r="3.0" class="hole"/>
 <circle cx="71.0" cy="71.0" r="7.4" fill="#f4f4f0" class="bead bead-w"/>
 <circle cx="71.0" cy="71.0" r="3.0" class="hole"/></g>
-<text x="344.0" y="108" class="flabel">棋盘</text>
-<g transform="translate(414.0 0)"><rect x="0" y="0" width="88" height="88" rx="6" class="bd-bg"/>
+<text x="356.0" y="108" class="flabel">棋盘</text>
+<g transform="translate(432.0 0)"><rect x="0" y="0" width="88" height="88" rx="6" class="bd-bg"/>
 <circle cx="17.0" cy="17.0" r="7.4" fill="#2b2b2b" class="bead"/>
 <circle cx="17.0" cy="17.0" r="3.0" class="hole"/>
 <circle cx="35.0" cy="17.0" r="7.4" fill="#f4f4f0" class="bead bead-w"/>
@@ -1208,8 +1208,8 @@ th,td{padding:12px 14px}
 <circle cx="53.0" cy="71.0" r="3.0" class="hole"/>
 <circle cx="71.0" cy="71.0" r="7.4" fill="#f4f4f0" class="bead bead-w"/>
 <circle cx="71.0" cy="71.0" r="3.0" class="hole"/></g>
-<text x="458.0" y="108" class="flabel">1 格宽条纹</text>
-<g transform="translate(528.0 0)"><rect x="0" y="0" width="88" height="88" rx="6" class="bd-bg"/>
+<text x="476.0" y="108" class="flabel">1 格宽条纹</text>
+<g transform="translate(552.0 0)"><rect x="0" y="0" width="88" height="88" rx="6" class="bd-bg"/>
 <circle cx="17.0" cy="17.0" r="7.4" fill="#2b2b2b" class="bead"/>
 <circle cx="17.0" cy="17.0" r="3.0" class="hole"/>
 <circle cx="35.0" cy="17.0" r="7.4" fill="#2b2b2b" class="bead"/>
@@ -1242,7 +1242,7 @@ th,td{padding:12px 14px}
 <circle cx="53.0" cy="71.0" r="3.0" class="hole"/>
 <circle cx="71.0" cy="71.0" r="7.4" fill="#f4f4f0" class="bead bead-w"/>
 <circle cx="71.0" cy="71.0" r="3.0" class="hole"/></g>
-<text x="572.0" y="108" class="flabel">2 格宽条纹</text>
+<text x="596.0" y="108" class="flabel">2 格宽条纹</text>
 </svg>
     </div>
     <p class="exp-text">同一对颜色（黑/白）换四种排布：直线交界、棋盘、1 格宽条纹、2 格宽条纹，再加一组红/白直线交界。沿垂直于颜色交界的方向取颜色曲线，量从一种颜色过渡到另一种颜色的宽度，看晕染是否依赖排布。</p>

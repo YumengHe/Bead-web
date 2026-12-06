@@ -176,16 +176,20 @@ figcaption b { color: var(--ink); }
 .grid-figs { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(var(--min, 180px), 1fr)); }
 .grid-figs figure figcaption { font-size: 12px; }
 
-/* comparison grid: three rows per image (original + methods / controlled methods / tools), images capped at 132px so one image fits one screen; group shown by the caption name (same labels as the averages table) */
-.cmp-title { margin: 18px 0 8px; }
-.cmp-row { display: grid; grid-template-columns: repeat(7, minmax(0, 132px)); gap: 8px 10px; align-items: start; }
-.cmp-row .row-start { grid-column: 1; }
+/* comparison grid: original alone in column 1 aligned with the S row, image name centred above it; to its right three rows: D methods / S methods / T tools, images capped at 132px so one image fits one screen; group shown by the caption name (same labels as the averages table) */
+.cmp-row { margin-top: 28px; }
+.cmp-row .cmp-title { grid-column: 1; grid-row: 1; align-self: end; margin: 0; justify-self: center; width: max-content; text-align: center; font-size: 15px; line-height: 1.25; white-space: nowrap; }
+@media (max-width: 1000px) { .cmp-row .cmp-title { font-size: 13px; } }
+.cmp-row { display: grid; grid-template-columns: repeat(8, minmax(0, 132px)); gap: 8px 10px; align-items: start; }
+.cmp-row .orig { grid-column: 1; grid-row: 2; }
+.cmp-row .row-start { grid-column: 2; }
 .cmp-row figure { gap: 4px; }
 .cmp-row figure figcaption { font-size: 11px; line-height: 1.35; }
 .cmp-pending .ph { display: flex; align-items: center; justify-content: center; border: 2px dashed var(--muted); background: var(--surface); color: var(--muted); font-family: var(--pixel); font-size: 13px; }
 @media (max-width: 640px) {
   .cmp-row { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .cmp-row .row-start { grid-column: auto; }
+  .cmp-row .row-start, .cmp-row .orig, .cmp-row .cmp-title { grid-column: auto; grid-row: auto; }
+  .cmp-row .cmp-title { grid-column: 1 / -1; }
 }
 @media (max-width: 420px) {
   .cmp-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }

@@ -1431,25 +1431,25 @@ window.SURVEY = {
    "short": "CycleGAN Image-to-Pixel-Art",
    "tier": "B",
    "title": "Image-to-pixel-art Translation Based on CycleGAN",
-   "authors": "未确认",
+   "authors": "Yifei Hang（University of Washington）",
    "links": [
     {
      "label": "Paper",
-     "url": "https://www.researchgate.net/publication/390817302_Image-to-pixel-art_Translation_Based_on_CycleGAN"
+     "url": "https://doi.org/10.54254/2753-8818/2025.20028"
     }
    ],
    "year": 2025,
    "yearText": "2025",
-   "venue": "未确认",
-   "input": "照片",
-   "task": "用 CycleGAN 做照片到像素画的非配对翻译。",
-   "value": "前馈像素化方向的近期工作。",
-   "diff": "只看到摘要；代码未确认；不能指定色卡。",
+   "venue": "Theoretical and Natural Science 83(1):110–117（CICIAP 2025 会议论文集），DOI 10.54254/2753-8818/2025.20028",
+   "input": "真实风景照片（非配对的风景集与像素画集）",
+   "task": "PL-CycleGAN：用 CycleGAN（adversarial + cycle consistency + identity loss）做风景照片到像素画的非配对翻译。FID 85.472、KID 0.0366，比插值下采样分别低 52.46% 和 64.98%。",
+   "value": "前馈像素化的一个近期 baseline；说明简单下采样不能得到像素画，需要改形状和颜色。",
+   "diff": "与 Kuang 2021（IMCEC）不是同一篇；只针对风景；不能指定网格或色卡，没有硬约束；只用 FID/KID 评价；代码未确认；只看到前 3 页正文。",
    "stages": [
     "1"
    ],
-   "venueShort": "未确认",
-   "gist": "CycleGAN 照片到像素画",
+   "venueShort": "Theor. Nat. Sci.",
+   "gist": "PL-CycleGAN 风景照片到像素画",
    "cats": [
     "gen"
    ]
@@ -1458,8 +1458,8 @@ window.SURVEY = {
    "id": 48,
    "short": "AOP",
    "tier": "B",
-   "title": "AOP: Art-Oriented Pixelation",
-   "authors": "未确认",
+   "title": "An Art-Oriented Pixelation Method for Cartoon Images",
+   "authors": "Peng Lei, Shuchang Xu, Sanyuan Zhang（浙江大学、杭州师范大学）",
    "links": [
     {
      "label": "Paper",
@@ -1468,16 +1468,16 @@ window.SURVEY = {
    ],
    "year": 2024,
    "yearText": "2024",
-   "venue": "The Visual Computer（2024 卷）",
-   "input": "卡通图像",
-   "task": "面向卡通图像的迭代像素化算法。",
-   "value": "非学习的卡通像素化方法。",
-   "diff": "代码未确认；网格与调色板控制未确认。",
+   "venue": "The Visual Computer 40:27–39（2024），DOI 10.1007/s00371-022-02763-0",
+   "input": "二维卡通图像（测试用 1080×1080，北京 Dailybread 提供）；输出宽高",
+   "task": "非学习、迭代：先按输出尺寸划分像素块（块宽 Gpixel 取整），Canny + findContours 提取轮廓并用众数估计主轮廓线宽 Wline；按 Wline 与 Gpixel、块对角线 Gdiagonal 的关系选\"线\"或\"色块\"方案；以 50% 覆盖率阈值模仿手工抗锯齿；每块用 k-means（k=2 或 3）取色，以 HSV 的 V 值定 real color；再按\"像素线按几何比例逐级增减\"（如 3-2-1-2-3）美化线条。",
+   "value": "把像素画画师规则（50% 覆盖、线条台阶逐级增减、real/imaginary color）写成显式算法，可借鉴到拼豆图纸的轮廓处理；无需训练、可任意尺寸。25 人打分：64×64 时 AOP 7.464、PixelMe 6.04、画师 7.712。",
+   "diff": "只适用于二维卡通；对立体感强、渐变多、细节多的图失败（论文自报）；不支持指定色卡（颜色由每块 k-means 决定）；用户研究参与者大多不懂像素画；代码未确认。",
    "stages": [
     "1"
    ],
    "venueShort": "The Visual Computer",
-   "gist": "面向卡通图的迭代像素化",
+   "gist": "把画师规则写成算法的卡通图像素化",
    "cats": [
     "gen"
    ]
@@ -1716,8 +1716,8 @@ window.SURVEY = {
    "id": 57,
    "short": "Stacked-Filament Colour Prediction",
    "tier": "A",
-   "title": "Stacked-filament colour prediction",
-   "authors": "未确认",
+   "title": "Predicting Stacked-Filament Color from Independently Measured Filament Properties",
+   "authors": "Garnet Liu",
    "links": [
     {
      "label": "Paper",
@@ -1727,10 +1727,10 @@ window.SURVEY = {
    "year": 2026,
    "yearText": "2026",
    "venue": "engrXiv（预印本）",
-   "input": "每种 filament 的 nominal RGB、透射距离、衰减系数 + 一块校准板照片",
-   "task": "用解析前向模型预测叠层打印后的颜色；用一块校准板和手机相机拟合参数，256-cell 板上色差从 47.2 降到 18.6 ΔE00。",
-   "value": "\"少量测量 + 校准板 + ΔE00 评价\"的外观前向模型流程，可参考用于熔合模型标定。",
-   "diff": "面向 FDM 叠层，不是拼豆；代码未确认；未经同行评审。",
+   "input": "每种 filament 的 nominal RGB 与逐通道透射距离（单材料 staircase 测得）；只有标量 TD 时再加一块双背景校准板；手机或 RAW 相机照片",
+   "task": "解析前向模型：单层透射 T=10^(−d/TD)（逐通道）或 exp(−(αs/TD + kc·A)·d)，再用 loss-allocation 叠层规则合成颜色。透明板上不拟合任何参数：18.6 vs 47.2 ΔE00（降 42–60%）；5 种任意新 filament 只拟合 8 个标量，780 格 6.9 ΔE00；ColorChecker 实测 16.69 vs 社区 TD-table 公式 30.92。",
+   "value": "\"每种材料单独测一次 + 共享前向模型预测任意组合\"的思路，可直接对应拼豆的熔合模型标定；手机拍摄 + 双背景板 + ΔE00 评价流程可复用；只换叠层规则误差就差 10 ΔE00，说明合成规则本身要单独验证。",
+   "diff": "面向 FDM 叠层透射，不是拼豆的熔合与形变；系数是与打印/拍摄条件绑定的有效值（sRGB 编码域），不是物理量；固定 CMYWK 色板上校准过的单系数标量模型误差相当（15.91 vs 15.96）；论文称代码与数据在项目仓库，但未给链接；未经同行评审。",
    "stages": [
     "0"
    ],

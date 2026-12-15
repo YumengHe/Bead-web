@@ -1345,20 +1345,20 @@ window.SURVEY = {
    "short": "PixDiff-PIG",
    "tier": "B",
    "title": "PixDiff-PIG: Palette-Informed Diffusion for Pixel Art Generation",
-   "authors": "Li",
+   "authors": "Lang Li（独立研究者，上海）",
    "links": [
     {
      "label": "Paper",
-     "url": "https://www.researchgate.net/publication/398825200_PixDiff-PIG_Palette-Informed_Diffusion_for_Pixel_Art_Generation"
+     "url": "https://doi.org/10.54254/2755-2721/2026.TJ30678"
     }
    ],
    "year": 2025,
    "yearText": "2025",
-   "venue": "Applied and Computational Engineering",
-   "input": "未确认",
-   "task": "据摘要：带调色板约束重建步骤的 diffusion 像素画生成。",
-   "value": "调色板约束 diffusion 的另一种做法。",
-   "diff": "只看到摘要；代码、输入方式和硬件都未确认。",
+   "venue": "Applied and Computational Engineering 211(1):217–224（CONF-SPML 2026 / NCAW 2025），DOI 10.54254/2755-2721/2026.TJ30678",
+   "input": "训练：42k sprite，每张压成 feature bundle（k-means 量化调色板、调色板索引图、亮度通道、BLIP caption）；推理：文本提示",
+   "task": "在 OKLab 空间训练小型 TinyUNet DDPM，调色板作为一等条件；采样时可选 CLIP guidance 对齐文本。FID 19.6（StyleGAN2 41.7、latent diffusion 28.4），Palette Consistency 0.82，Prompt Alignment 0.68；有像素画师用户研究。",
+   "value": "把\"调色板 + 索引图\"作为生成表示，并在 OKLab 中建模颜色，可借鉴到拼豆色卡表示；可在普通硬件上训练。",
+   "diff": "需要在像素画数据集上训练，换分辨率或调色板可能要重训；不是硬约束；只看到摘要和引言前半；代码未确认。",
    "stages": [
     "1"
    ],
@@ -1655,7 +1655,7 @@ window.SURVEY = {
    "short": "Co-Dithering",
    "tier": "A",
    "title": "Co-Dithering for Jacquard Knitting",
-   "authors": "Textiles Lab（CMU）",
+   "authors": "Yue Xu（University of Washington）, James McCann（CMU）",
    "links": [
     {
      "label": "Paper",
@@ -1668,11 +1668,11 @@ window.SURVEY = {
    ],
    "year": 2025,
    "yearText": "2025",
-   "venue": "SCF 2025",
-   "input": "图像 + 固定纱线颜色表 + 制造约束",
-   "task": "把纱线使用、换线代价等制造约束放进 dithering，用动态规划求最优解；指出逐像素取最近色会造成色带（banding）。",
-   "value": "在固定材料颜色和制造约束下求最优离散图案，可借鉴到豆子库存与颜色数约束。",
-   "diff": "面向针织，不涉及热熔合；代码为非商业 license。",
+   "venue": "ACM SCF 2025，DOI 10.1145/3745778.3766646",
+   "input": "正面与背面两张目标图 + 可选纱线颜色（拍照测色）+ 两个窗口参数 U（use-within）、X（cross-within）",
+   "task": "把双面 Jacquard 针织写成约束优化：最小化 OKLab 色差，约束为每 U 针内每种纱线都要用到（防长浮线）、每 X 针内至少一次换床（防两层分离）；逐行动态规划求精确最优解，复杂度 O(U^|Y| X |Y| w h)；行间加 Floyd–Steinberg 式误差扩散；自动挑选最优纱线子集。默认 U=9、X=24。",
+   "value": "\"固定材料色 + 局部制造约束 + 逐行 DP 求最优 dithering\"的范式可直接借鉴到拼豆（色卡、库存、连通性约束）；颜色数变多在约束下反而变差，提示约束与色数要联合考虑；测色流程（光箱拍照 + 线性化）可参考。",
+   "diff": "面向针织，不涉及热熔合；约束只在单行内，误差扩散只在行间，行内无扩散；状态空间随纱线数和 U 指数增长（U=11、9 色已耗尽 96GB 内存）；没有 gamut mapping；有\"另一面图像的残影\"问题；代码为非商业 license。",
    "stages": [
     "1"
    ],

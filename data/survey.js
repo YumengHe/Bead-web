@@ -1801,6 +1801,271 @@ window.SURVEY = {
    "cats": [
     "gen"
    ]
+  },
+  {
+   "id": 60,
+   "short": "APIP",
+   "tier": "A",
+   "title": "Automatic Portrait Image Pixelization",
+   "authors": "Y. Shang, H.-C. Wong；Macau University of Science and Technology",
+   "links": [
+    {
+     "label": "Paper",
+     "url": "https://doi.org/10.1016/j.cag.2021.01.008"
+    }
+   ],
+   "year": 2021,
+   "yearText": "2021",
+   "venue": "Computers & Graphics 95, 47–59，DOI 10.1016/j.cag.2021.01.008",
+   "input": "人像照片",
+   "task": "将真人照片自动转换为边缘清晰、颜色有限的像素画，并由算法自动决定输出尺寸与调色板大小。以 SLIC 超像素进行降采样，以 FISODATA 从单一颜色开始分裂提取调色板；加入超像素重排序使网格趋于 4 邻接，以 Viola-Jones 检测眼睛，使种子点落在眼睛中心并由眼睛占画面比例决定输出分辨率，以双边滤波减少边缘中间色，以 Sobel 加开运算增强鼻子区域。87 人有效的用户实验中，人像结果明显受偏好；局限为强光或暗光下轮廓丢失、调色板受环境光影响、前景与背景颜色接近时边缘不清。",
+   "value": "对应第 1 步图纸初始化与第 2 步视觉重要性图 V。① 关键特征（眼睛）落在格子中心，可转化为调整图片缩放与平移、使五官对齐钉位；② 提色前的双边滤波可减少边缘杂色豆；③ 只对特定部位做局部增强，与 V 中的用户标注思路一致；④ 以重复题检查一致性的用户实验设计。",
+   "diff": "输出为不规则超像素后再对齐，调色板取自原图而非固定调色板，不满足网格与调色板硬约束；与 #15 同属 SLIC 路线；不涉及制造与结构。",
+   "stages": [
+    "1",
+    "2"
+   ],
+   "venueShort": "Computers & Graphics",
+   "gist": "人像像素化；五官对齐网格、自动定输出尺寸",
+   "cats": [
+    "gen"
+   ]
+  },
+  {
+   "id": 61,
+   "short": "Pixelator",
+   "tier": "A",
+   "title": "Pixelating Vector Line Art",
+   "authors": "T. C. Inglis, C. S. Kaplan；University of Waterloo",
+   "links": [
+    {
+     "label": "Paper",
+     "url": "https://diglib.eg.org/items/3468d785-2fb6-498f-8947-e1fc587f6675"
+    }
+   ],
+   "year": 2012,
+   "yearText": "2012",
+   "venue": "NPAR 2012",
+   "input": "矢量线稿（三次 Bézier 路径）",
+   "task": "将矢量线稿（三次 Bézier 路径）像素化为单像素宽的线条，并遵循像素画师的画线约定：线条由水平或竖直的 span 在对角处相连，直线要求 span 相同，斜率单调的曲线要求 span 的宽和高都单调；违反时出现 jaggies，曲线转向处突出的单个像素称为 blip。方法先按局部极值与不可导点把路径切成光滑单调段；把各段端点平移到像素中心并做非均匀缩放以去除 blip（足够直的短段替换为直线）；用曲线与网格线的交点求折线近似；对无拐点的段按斜率排序重组以去除 jaggies。用户实验分绘制与评分两阶段：148 人在 20×20 和 30×30 网格上手绘 8 张图，200 人做两两比较（好看程度与相似度），统计检验得到 Pixelator 优于 Illustrator、Photoshop 及各组人类平均。局限：不考虑拓扑，密集曲线平移后可能合并；锐角、对称、极低分辨率（如 15×15）下的取舍无法处理；斜率 1 与 1/2 相邻时排序反而产生 jaggie。",
+   "value": "① 给出像素画线条约定的明确定义（span 对角相连、span 单调、blip），可作为第 2 步线条视觉质量的评价项；② 用于线稿 / 卡通输入的描边初始化；③ 两阶段用户实验与两两比较的统计检验方法。",
+   "diff": "线条约定要求 span 只在对角处相连，即单像素宽的斜线依靠 8 邻接；拼豆的对角接触是否熔合待标定（𝒩），视觉约定与结构连通可能冲突；只处理线稿，不涉及填色、调色板与制造。",
+   "stages": [
+    "1",
+    "2"
+   ],
+   "venueShort": "NPAR",
+   "gist": "像素画画线约定（span、jaggies、blip）的形式化；单像素宽线依赖对角连接",
+   "cats": [
+    "gen"
+   ]
+  },
+  {
+   "id": 62,
+   "short": "Superpixelator",
+   "tier": "A",
+   "title": "Rasterizing and Antialiasing Vector Line Art in the Pixel Art Style",
+   "authors": "T. C. Inglis, D. Vogel, C. S. Kaplan；University of Waterloo",
+   "links": [
+    {
+     "label": "Paper",
+     "url": "https://doi.org/10.1145/2486042.2486044"
+    }
+   ],
+   "year": 2013,
+   "yearText": "2013",
+   "venue": "NPAR 2013",
+   "input": "矢量线稿与几何形状；可选有限灰阶调色板",
+   "task": "在 Pixelator（#40）基础上，将矢量线稿以像素画风格栅格化并支持\"手工抗锯齿\"。列出低分辨率栅格化的四类瑕疵：blip、missing pixels、extra pixels（含 L 形拐角与像素团）、jaggies（span 斜率未按曲线 slope order 排列）。改进：① 包围盒调整——对候选包围盒按对称、尺寸、位置、锐角落在像素中心、宽高比的加权代价（k_s=10000, k_d=40, k_p=1, k_a=10, k_r=1）择优，保持对称与锐角；② 在拐点处也切分并修正切线以避免斜率不连续；③ 部分排序——以 C = 3D_p + 3D_s + S（位置偏差、斜率偏差、已排序 span 对数）为代价，通过移动、拆分、合并像素的贪心局部搜索去除 jaggies 并限制偏离（50×50 以内 10 步内收敛）；先去掉同时有水平和竖直邻居的多余像素；④ 手工抗锯齿——水平、竖直、斜率 ±1 线不抗锯齿，其余以 0.75 粗细超采样、按行列不透明度之和归一化\"视觉粗细\"、量化到有限灰阶后再归一化。评估：24 个旋转几何形状，两位职业像素画师评价，不抗锯齿结果优于 Java2D、Illustrator、CorelDRAW，与手绘相当；画师指出直线应使用重复的 span 模式（如 {1,1,2}），且画师会用 L 形拐角表现钝角。局限：每条路径独立处理，路径相接处产生像素团；未处理路径间的整体拓扑。",
+   "value": "① 加权代价 + 邻域贪心搜索（移动、拆分、合并像素且保持连通）与第 2 步联合优化的局部搜索形式相近，可直接参考其邻域定义；② 包围盒对称 / 尺寸 / 锐角的代价项可用于第 1 步放置（缩放与平移）；③ 瑕疵分类（blip、多余像素、jaggies）可作为第 2 步线条视觉评价项；④ 有限颜色的手工抗锯齿 + 视觉粗细归一化，可用于拼豆描边过渡色的设计。",
+   "diff": "只处理线稿；\"多余像素\"定义为可删除而不断开 8 连通的像素，删除后线条只靠对角相连，与拼豆对角熔合待标定（𝒩）的结构要求冲突，而画师保留的 L 形拐角反而对结构有利；抗锯齿的中间色在拼豆熨烫后可能与晕染叠加；不涉及调色板约束与制造。",
+   "stages": [
+    "1",
+    "2"
+   ],
+   "venueShort": "NPAR",
+   "gist": "像素画线稿栅格化：对称保持、部分排序去 jaggies、手工抗锯齿",
+   "cats": [
+    "gen"
+   ]
+  },
+  {
+   "id": 63,
+   "short": "Pixel2Brick",
+   "tier": "S",
+   "title": "Pixel2Brick: Constructing Brick Sculptures from Pixel Art",
+   "authors": "M.-H. Kuo, Y.-E. Lin, H.-K. Chu, R.-R. Lee, Y.-L. Yang；National Tsing Hua University, University of Bath",
+   "links": [
+    {
+     "label": "Paper",
+     "url": "https://doi.org/10.1111/cgf.12772"
+    }
+   ],
+   "year": 2015,
+   "yearText": "2015",
+   "venue": "Computer Graphics Forum 34(7), 339–348（Pacific Graphics 2015），DOI 10.1111/cgf.12772",
+   "input": "像素画；26 色 LEGO 调色板；单位宽度标准砖",
+   "task": "由像素画自动生成可实际搭建、可自立的 2.5D LEGO 砖雕（单位宽度砖逐层堆叠，深度一致）。设计准则分三类：平衡（可自立）、外观（逼近原图颜色分布）、稳定（偏好大砖；相邻层覆盖竖缝；覆盖砖的中点尽量对准竖缝，改编自 Gower 的六条启发式）。流程：① 平衡——以底行像素为支撑线、像素平均位置为质心做投影检查；不平衡时先 ARAP 变形把部分局部最低点拉平以延长支撑线（最大化 E_supp = L_supp / E_distort），再迭代水平移动控制点平移质心（最大化 Δcentroid / E_distort，E_distort > 0.2 或单步超 2 像素即停），极端时加支撑杆；② 颜色映射——flood fill 得连通色块，映射到 26 色 LEGO 调色板，以 MRF 形式 E_data（面积加权色差）+ α·E_smooth（w_ij = exp(‖c_i − c_j‖/5)，α = 0.5，CIELAB）用多标签 graph cut 求解，优于最近邻；③ 悬空部分消除——建图（竖直相邻，或水平相邻且同色），最大连通分量为主体，其余为悬空部分，沿边界以 2×2 窗口按四类模式穷举改色 / 加像素操作，最小化 E = 1.0·改动像素数 + 1.0·与四邻色差 + 0.5·引入非法砖；④ 砖块布局——每层同色水平段的切分作为 cutting-stock 问题用 ILP 求解（少切、大砖），竖缝位置用随机优化最小化 E_seam = 1·Σ S(x_i) + 1000·新悬空数，S = |L_l − L_r|/(L_l + L_r)（未覆盖为 1），15 个候选取最优。共 116 个结果，约 50% 原图不平衡（其中 75% 只需延长支撑线，8% 需移动质心）；实物搭建验证；与 BS、CA、GB 比较竖缝覆盖更好、大砖更多；64×64 图平衡约 20 s，其余 < 1 s。局限：砖块宽高比不为 1 导致拉伸；细部即使连通仍可能脆弱（建议引入物理仿真）；变形与改色可能打断描边；假设砖块数量无限。",
+   "value": "与 Bead 问题结构最接近的已有工作（像素画 → 实物，同时满足外观与结构）。① 连通图定义\"竖直相邻或水平同色相邻\"对应拼豆的邻接 𝒩，主体 / 悬空部分检测可直接作为第 2 步连通 gate；② 2×2 窗口的局部修补 + 以改动数和色差为代价，可作为悬空 / 断裂的修复算子；③ MRF + graph cut 的平滑颜色映射可替代第 1 步的最近邻量化，并处理固定调色板；④ 明确指出像素画的黑色描边与 dithering 会导致结构断开，与拼豆的视觉—结构冲突相同；⑤ 平衡检查与小变形的思路可用于立体或立放拼豆。",
+   "diff": "LEGO 靠凸点与砖块覆盖连接，结构是逐层砖缝问题；拼豆靠熨烫熔合，连通取决于熔合模型 𝓕、对角熔合与熨烫噪声 δ；颜色在 LEGO 中不影响连接（同色才能合并为一块砖），拼豆中颜色与熔合无关但存在晕染；无标定与物理回合。",
+   "stages": [
+    "1",
+    "2"
+   ],
+   "venueShort": "Pacific Graphics (CGF)",
+   "gist": "像素画→LEGO 实物；平衡、graph cut 颜色映射、悬空部分检测与修补",
+   "cats": [
+    "design"
+   ]
+  },
+  {
+   "id": 64,
+   "short": "Feature-Aware Pixel Art Animation",
+   "tier": "B",
+   "title": "Feature-Aware Pixel Art Animation",
+   "authors": "M.-H. Kuo, Y.-L. Yang, H.-K. Chu；National Tsing Hua University, University of Bath",
+   "links": [
+    {
+     "label": "Paper",
+     "url": "https://doi.org/10.1111/cgf.13038"
+    }
+   ],
+   "year": 2016,
+   "yearText": "2016",
+   "venue": "Computer Graphics Forum 35(7), 411–420（Pacific Graphics 2016），DOI 10.1111/cgf.13038",
+   "input": "一张像素画；用户设定的关键帧",
+   "task": "由一张像素画生成关键帧动画。预处理：提取近黑色（RGB 阈值 20）特征像素，以 8 邻域内端点 / 交叉点为终端把像素分组为特征线并向量化为折线；嵌入 Delaunay 三角网格，用 ARAP 变形设定关键帧、ARAP 插值生成中间帧，Bresenham 栅格化得到初始序列。优化：目标为加权和 E = w_so·E_so + w_sc·E_sc + w_qs·E_qs + w_qj·E_qj + w_tc·E_tc（1.0, 0.5, 1.0, 0.5, 2.0），分别为转角函数方向相似、10× 高分辨率覆盖率、spiky（不合理局部极值）、jaggy（相邻三 span 斜率非单调计数）、相邻帧以 span 级编辑距离衡量的时间一致性；以像素级 add / delete / shift / merge / split 算子贪心下降，先优化单条特征线（固定交叉点），再在 8 邻域内扰动交叉点；最后按变形后的原图最近邻填色。31 个动画示例；50 人 × 15 例用户实验中显著优于最近邻、覆盖率降采样与 Superpixelator（p < 0.01）。局限：强抗锯齿输入难以提取特征线；不建模特征线间空间关系（相邻线可能合并）；不保持对称；不支持拓扑变化。",
+   "value": "① 加权多项能量 + 像素级算子贪心局部搜索 + 消融实验，是第 2 步联合优化的又一实现参考，其\"先单线、后交叉点\"的分层搜索可用于保持拓扑；② spiky / jaggy 的可计算定义可作为线条视觉项；③ 以编辑操作代价衡量两张像素图差异的思路，可用于比较设计图与熨烫后扫描图。",
+   "diff": "任务是动画与时间一致性，与静态图纸无关；只优化黑色描边，填色为最近邻；特征线按 8 邻接组织，同样依赖对角连接；不涉及调色板与制造。",
+   "stages": [
+    "2"
+   ],
+   "venueShort": "Pacific Graphics (CGF)",
+   "gist": "像素画动画；特征线多项能量 + 像素算子局部搜索",
+   "cats": [
+    "gen"
+   ]
+  },
+  {
+   "id": 65,
+   "short": "Interactive Depixelization (Spring)",
+   "tier": "B",
+   "title": "Interactive Depixelization of Pixel Art through Spring Simulation",
+   "authors": "M. Matusovic, A. D. Parakkat, E. Eisemann；TU Delft 等",
+   "links": [
+    {
+     "label": "Paper",
+     "url": "https://doi.org/10.1111/cgf.14743"
+    }
+   ],
+   "year": 2023,
+   "yearText": "2023",
+   "venue": "Computer Graphics Forum 42(2), 51–60，DOI 10.1111/cgf.14743",
+   "input": "像素画；可选用户交互（连接、锐角、平滑）",
+   "task": "将像素画交互式地转换为矢量图（反方向任务）。① 聚类：在 1 环邻域内按 RGB 欧氏距离阈值建相似图；对角边与反对角边交叉时，用单一规则消歧——删除两边后保留连接到较小连通分量的那条边（避免留下孤立碎片），用户可手动增删连接。② 路径生成：沿簇边界放置角点与边点（每条像素边 3 个），对角相连处把角点拆成两个以表达连接。③ 弹簧模拟：原位力 F_O（刚度 K_O，角点 / 边点分别设置）、邻居拉力 F_N（K_N，平滑）、面积保持力 F_A（防收缩），自适应步长迭代至最大力小于阈值；用户用笔刷逐点修改 K_O（锐角）与 K_N（平滑）。④ 输出：Bézier 拟合、曲线分组、按包含关系分层、簇平均色重新上色。消融显示缺 F_O 会变圆鼓、缺 F_A 小区域收缩。10 人用户实验（交互性、可编辑性、视觉质量）：自动结果与 Inkscape 相当、略逊于 DPA，交互后优于各方法，每图交互 1–3 分钟。",
+   "value": "① 明确指出像素画的连接关系（尤其对角连接）本身有歧义，需用户或规则消歧，可支撑\"对角连接需单独建模 / 标定\"的论述；② \"删交叉对角边、保留避免孤立碎片的那条\"这一规则可直接用于第 2 步连通性判断中对角接触的取舍；③ 面积保持 + 原位约束的弹簧模型，可参考用于熨烫收缩 / 形变的简化模拟（𝓕）；④ 少量点击即可修改锐角与平滑的交互方式，可用于 V 的用户标注界面。",
+   "diff": "方向相反（像素 → 矢量），输出不受网格与调色板约束；对角连接在此为视觉解释问题，而在拼豆中是物理熔合问题；不涉及制造。",
+   "stages": [
+    "2"
+   ],
+   "venueShort": "CGF",
+   "gist": "像素画→矢量；对角连接消歧 + 弹簧模拟 + 交互",
+   "cats": [
+    "gen"
+   ]
+  },
+  {
+   "id": 66,
+   "short": "Deep Unsupervised Pixelization",
+   "tier": "B",
+   "title": "Deep Unsupervised Pixelization",
+   "authors": "C. Han, Q. Wen, S. He, Q. Zhu, Y. Tan, G. Han, T.-T. Wong；South China University of Technology, The Chinese University of Hong Kong",
+   "links": [
+    {
+     "label": "Paper",
+     "url": "https://doi.org/10.1145/3272127.3275082"
+    }
+   ],
+   "year": 2018,
+   "yearText": "2018",
+   "venue": "ACM TOG 37(6), Article 243（SIGGRAPH Asia 2018），DOI 10.1145/3272127.3275082",
+   "input": "卡通图 / 照片（无配对训练数据）",
+   "task": "以无配对数据（网上收集 900 张卡通图 + 900 张像素画）训练卡通图 → 像素画的网络。级联三个子网络：GridNet（卷积 + 残差块，输出 1/4、3/16、1/8 三个尺度的网格化初始结果）、PixelNet（全卷积，生成锐利边缘与抽象化内容）、DepixelNet（结构同 PixelNet，像素画 → 卡通图）。双向训练（C → P → C′，P → C → P′），损失为 GAN + L1（颜色）+ 梯度（边缘）+ mirror loss（GridNet 与 DepixelNet 对应层特征图、输入与重建之间的 L1，使网络可逆）。网络输出与输入同分辨率、呈约 1/6 的像素外观，再以多数投票降采样得到真正的低分辨率结果。与 bicubic、Perceptual、Content-adaptive（#16）、Gerstner 等比较：边缘最锐利、细线（眼睛、描边）被\"放大\"保留；消融显示去掉梯度、mirror、GAN 或多尺度都会变差，CycleGAN 会学到网格线伪影。训练约 12 小时（GTX 1080 Ti），推理约 0.6 s。局限：输出尺度固定为 1/6（需先缩放输入）；GAN 带来不可预测伪影；颜色不保证与原图一致；无调色板约束（照片需另做 16 色 k-means）。",
+   "value": "① 学习式像素化的代表方法，可作为第 1 步初始化的一个基线；② 梯度损失与\"细边缘放大\"说明少数色（描边）在降采样中易被周围多数色吞没，对应拼豆中细描边的保留问题；③ 多数投票把高分辨率输出落到网格上的后处理，可用于将任意生成结果落到钉板网格；④ 指出画师会改变结构和颜色、不严格忠于原图，因此配对数据难以获得。",
+   "diff": "无固定调色板与颜色数约束，颜色可能偏移；输出尺度固定；GAN 伪影不可控；不涉及连通、熔合与制造。",
+   "stages": [
+    "1"
+   ],
+   "venueShort": "SIGGRAPH Asia (TOG)",
+   "gist": "无配对 GAN 像素化；双向级联网络 + mirror loss",
+   "cats": [
+    "gen"
+   ]
+  },
+  {
+   "id": 67,
+   "short": "VectorFusion",
+   "tier": "A",
+   "title": "VectorFusion: Text-to-SVG by Abstracting Pixel-Based Diffusion Models",
+   "authors": "A. Jain, A. Xie, P. Abbeel；UC Berkeley",
+   "links": [
+    {
+     "label": "Paper",
+     "url": "https://arxiv.org/abs/2211.11018"
+    },
+    {
+     "label": "Project",
+     "url": "https://ajayj.com/vectorfusion"
+    }
+   ],
+   "year": 2023,
+   "yearText": "2023",
+   "venue": "CVPR 2023",
+   "input": "文本提示；可选 SD 采样初始化；图元类型（闭合路径 / 方块 / 笔画）",
+   "task": "以只在栅格图上训练的 Stable Diffusion 生成可导出 SVG 的矢量图。基线为\"SD 采样 → LIVE 自动矢量化\"，但采样图常难以用少量路径表达或与文本不符。方法：用 DiffVG 渲染路径，经透视与随机裁剪增强后由 SD 编码器得到 latent，提出 latent 空间的 Score Distillation（LSDS，t ∼ U(50, 950)，编码器 Jacobian 用 FP32），反传更新路径控制点与颜色；可从随机路径或 SD + LIVE 结果初始化（K = 4 次 CLIP 重排序）；以 LIVE 的自交正则约束路径，并周期性重置透明度或面积过小的路径。通过限定图元控制风格：图标（64 条闭合 Bézier 路径）、像素画（32×32 方块，只优化颜色，加 L2 防过饱和）、线稿（16 条固定宽度黑色笔画）。在 128 条文本上以 CLIP R-Precision / 相似度评估，优于 SD + LIVE，接近 SD 栅格上限；定性优于 CLIPDraw、ES-CLIP；像素画优于 SD 采样后以 L1 拟合 32×32 网格的结果。局限：计算开销大于 CLIP 方法；质量与偏差受限于 SD。",
+   "value": "SD-πXL（#1）所用 latent score distillation 的直接来源；① 证明\"生成后再量化到网格\"（SD + L1 像素化）会模糊且难以辨认，直接在受约束表示上做 SDS 优化效果更好，支持第 2 步在拼豆网格上直接优化；② 以 CLIP 重排序初始化再 SDS 微调的两阶段流程，可用于第 1 步初始化；③ 通过限定图元（方块、调色）控制风格，对应拼豆的格点与调色板约束；④ CLIP R-Precision 评估可参考第 2 步的可识别性 gate。",
+   "diff": "像素画颜色连续、无固定调色板（SD-πXL 以 Gumbel-softmax 补上）；无连通、熔合与制造约束；评估只用 CLIP 指标。",
+   "stages": [
+    "1",
+    "2"
+   ],
+   "venueShort": "CVPR",
+   "gist": "Latent SDS + 可微矢量渲染；SD-πXL 的方法来源，含 32×32 像素画",
+   "cats": [
+    "gen"
+   ]
+  },
+  {
+   "id": 68,
+   "short": "GameTileNet",
+   "tier": "B",
+   "title": "GameTileNet: A Semantic Dataset for Low-Resolution Game Art in Procedural Content Generation",
+   "authors": "Y.-C. Chen, A. Jhala；Yale University, North Carolina State University",
+   "links": [
+    {
+     "label": "Paper",
+     "url": "https://arxiv.org/abs/2507.02941"
+    },
+    {
+     "label": "Data",
+     "url": "https://github.com/RimiChen/2024-GameTileNet"
+    }
+   ],
+   "year": 2025,
+   "yearText": "2025",
+   "venue": "AIIDE 2025，arXiv:2507.02941",
+   "input": "32×32 俯视角像素画游戏素材（OpenGameArt.org，CC 授权）",
+   "task": "为低分辨率（32×32）俯视角像素画游戏素材建立语义数据集，服务于叙事驱动的程序化内容生成。素材来自 OpenGameArt.org（CC0 / CC-BY / CC-BY-SA），67 个 tileset、15 组作者，2142 个标注对象 + 1898 个作者标注对象；标注含四级语义（具体名称、组标签、超类、affordance）、五类 affordance（地形、环境物、可交互物、物品、角色，改编自 VGDL）、完整 / 部分 / 纹理类型、8 方向连接性、边缘相邻性（200 对）。自动流程：区域生长分割 tileset（可用率 56.8%）；ResNet18 完整性分类（测试 92.2%）；alpha 透明度 + 边缘 SSIM（阈值约 0.6）判定连接（与人工比 F1 0.63、完全一致 43%）；CLIP ViT-B/32 + MLP 多标签 affordance 分类（micro / macro F1 0.92 / 0.86，可交互物仅 0.56）。识别实验：32×32 原图上 COCO 预训练 YOLO 无检出，放大（bicubic、Real-ESRGAN、SwinIR、SD）后有检出但与目标标签零匹配；BLIP 字幕与标签的语义匹配在超分后明显提升（Real-ESRGAN 最佳）。演示：LLM 生成故事 → 谓词 → 知识图谱 → 元胞自动机地形 + 规则放置，无定量评估。局限：领域词表不匹配、可交互物等歧义类别难、叙事模块未评估。",
+   "value": "① 低分辨率像素画上通用视觉模型表现差的直接证据（YOLO 零匹配、需超分后 BLIP 才对齐），支持我们须先验证 CLIP 在拼豆分辨率下的可识别性 gate 是否可靠，并提示可在评估前做放大；② \"CLIP 嵌入 + 小 MLP\"在 32×32 上达到 F1 0.92，说明 CLIP 特征在此分辨率仍有判别力（但只在粗类别上）；③ 公开的 CC 授权 32×32 像素画数据可作为测试图集；④ 以边缘 SSIM 判断相邻格是否属于同一物体，可借鉴到连通性 / 同色区域判定。",
+   "diff": "任务是数据集与语义标注，不生成像素画；\"连接性\"指游戏素材的拼接，与物理连通无关；无调色板与制造约束。",
+   "stages": [
+    "2"
+   ],
+   "venueShort": "AIIDE",
+   "gist": "32×32 像素画语义数据集；低分辨率下 YOLO / BLIP / CLIP 识别能力",
+   "cats": [
+    "gen"
+   ]
   }
  ],
  "summary": "现有工作可分为五类：限色或低分辨率图像生成、分辨率变换与视觉抽象（1、3、15–21），考虑可制造性约束的计算设计（2、4、6、8–13、24、26），制造过程建模与自动化（5、7、14、27–30），用于连通性检查、断裂与结构分析的算法（22、23、25），以及外观反推、制造反馈测量与模型校准（31–38）。另外补充了 2024–2026 年的像素化与限色生成相关工作，以及制造约束 dithering、拼豆与打印颜色预测等相邻工作（39–59）。其中，部分工作已处理离散媒介的连通性（2、4、8–10），但均通过几何构造或刚性连接实现；热过程建模（5）则针对连续材料；聚合物熔接与连接强度研究（27–30）针对 FDM 丝材的冷却过程，未涉及从上方加热的离散颗粒阵列及其外观。目前尚无工作对热熔合如何改变离散布局的外观与连通性进行建模，并据此优化设计。"

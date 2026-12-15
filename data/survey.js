@@ -1195,9 +1195,9 @@ window.SURVEY = {
   {
    "id": 39,
    "short": "PAPify",
-   "tier": "A",
+   "tier": "S",
    "title": "Image Diffusion Models Are Training-Free Pixel Art Generators If Constrained",
-   "authors": "未确认",
+   "authors": "Arthus de Senneville, Adhemar de Senneville",
    "links": [
     {
      "label": "Paper",
@@ -1208,9 +1208,9 @@ window.SURVEY = {
    "yearText": "2026",
    "venue": "arXiv 2611.40102（预印本，2026-11）",
    "input": "参考图像或文本；block 宽度 p 与画布大小（网格 R×R）；固定调色板或最大颜色数",
-   "task": "Training-free：在 diffusion 去噪循环中反复把中间预测投影（Pixel Art Projection）到固定网格与调色板。像素化时先把参考图投影到网格/调色板，再用文字描述做 refinement。T4 上约 17 s/张，约 5–9 GiB 显存。",
-   "value": "同时满足输入照片、指定网格与固定调色板，投影思路可用于拼豆图纸生成。",
-   "diff": "未找到代码；论文只测了正方形网格；网格过粗或调色板对比度低时，小物体会被抹掉、区域会合并（论文自报）；未建模熨烫。",
+   "task": "Training-free：两阶段推理。第一阶段生成参考图并做 PAP（下采样到 p×p 块 + 调色板量化），再部分加噪；第二阶段每 k_skip 步把模型的 clean prediction 解码、PAP、再编码，用 Full PAP Update 整体替换 clean latent 分量。按块宽 p 放大 flow shift（块平均使噪声 std 降为 1/p）。像素化只用第二阶段。调色板支持无约束、固定调色板（RGB + 饱和度加权色相距离）或最大颜色数（加权 k-means）。T4 上像素化约 5–42 s，SDXL 64×64 约 39 s，比 SD-πXL 快约 140×。",
+   "value": "摘要与引言明确把 fuse-bead mosaics 列为应用；同时满足硬网格与固定调色板，正对应拼豆图纸。投影可替换为拼豆专用算子（论文结论也提出可用更复杂的 PAP 算子）；flow shift 随块宽缩放、k_skip 控制保真度与风格化的取舍，可直接借鉴。对 SD-πXL 胜率 62%、对 VectorFusion 90%（GPT 自动评审）。",
+   "diff": "未找到代码；只测正方形网格；评测只用 GPT-6.1 Sol 两两比较美学，无人工评测、无语义指标；像素化 128×128 时输给 GPTImage；网格过粗或调色板颜色少（如 5 色 Merlot）时小物体被抹掉、区域合并；块宽 p<8 时 VAE 保不住细节；未建模熨烫与物理连接。",
    "stages": [
     "1"
    ],

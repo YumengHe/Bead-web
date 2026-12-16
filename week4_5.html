@@ -60,7 +60,7 @@
         <h2 id="c-h"><span class="k">02</span> 跑代码</h2>
 
         <h3 id="nocap103">Perler 103 色 · 不限色数</h3>
-        <p>研究方法直接在 Perler 103 色里选色（不先学调色板再映射），不限颜色数。宽 58 颗，高按原图比例；随机种子 0；不做抖动；透明度低于 50% 的格子留空。Constrained SD 目前只跑完蓝莓，其余图片在排队；SD-πXL 还没有跑。</p>
+        <p>研究方法直接在 Perler 103 色里选色（不先学调色板再映射），不限颜色数。宽 58 颗，高按原图比例；随机种子 0；不做抖动；透明度低于 50% 的格子留空。Constrained SD 7 张图都已跑完；SD-πXL 还没有跑。</p>
 
         <div class="tbl-wrap">
           <table class="tbl">
@@ -74,7 +74,7 @@
               <tr><td class="n">5</td><td>Proper Pixel Art</td><td class="nowrap">2025</td><td class="nowrap"><a href="https://github.com/KennethJAllen/proper-pixel-art" target="_blank" rel="noopener">code</a></td><td>用作者的 palette 颜色模式，调色板固定为 103 色：每个像素先取 103 色里 CIEDE2000 最近的颜色，每格再取出现最多的颜色</td><td class="nowrap">96.9s</td></tr>
               <tr><td class="n">6</td><td>PAPify</td><td class="nowrap">2026</td><td class="nowrap"><a href="https://arxiv.org/abs/2611.40102" target="_blank" rel="noopener">paper</a></td><td>PAP：每 8×8 像素块取平均色，再按论文的颜色得分在 103 色里选最近的颜色；去噪中每 5 步做一次，最后再做一次（起始噪声 s = 0.818）</td><td class="nowrap">28.3s</td></tr>
               <tr><td class="n">7</td><td>PAPify · start_shift 12</td><td class="nowrap">2026</td><td class="nowrap"><a href="https://arxiv.org/abs/2611.40102" target="_blank" rel="noopener">paper</a></td><td>同 PAPify，起始噪声 s = 0.947</td><td class="nowrap">55.8s</td></tr>
-              <tr><td class="n">8</td><td>Constrained SD</td><td class="nowrap">2025</td><td class="nowrap"><a href="https://arxiv.org/abs/2502.05625" target="_blank" rel="noopener">paper</a> · <a href="https://github.com/RAISELab-atUVA/Constrained-Stable-Diffusion" target="_blank" rel="noopener">code</a></td><td>投影 P：每 16×16 像素块取平均色，取 103 色里 CIEDE2000 最近的颜色；去噪中用作者的修正循环把图像拉向 P，最终输出 P(解码图)</td><td class="nowrap">2426.2s（只有蓝莓）</td></tr>
+              <tr><td class="n">8</td><td>Constrained SD</td><td class="nowrap">2025</td><td class="nowrap"><a href="https://arxiv.org/abs/2502.05625" target="_blank" rel="noopener">paper</a> · <a href="https://github.com/RAISELab-atUVA/Constrained-Stable-Diffusion" target="_blank" rel="noopener">code</a></td><td>投影 P：每 16×16 像素块取平均色，取 103 色里 CIEDE2000 最近的颜色；去噪中用作者的修正循环把图像拉向 P，最终输出 P(解码图)</td><td class="nowrap">2707.6s</td></tr>
               <tr><td class="n">9</td><td>SD-πXL</td><td class="nowrap">2024</td><td class="nowrap"><a href="https://arxiv.org/abs/2410.06236" target="_blank" rel="noopener">paper</a> · <a href="https://github.com/AlexandreBinninger/SD-piXL" target="_blank" rel="noopener">code</a></td><td>每格一组 103 维 logits，通过 Gumbel-softmax 从 103 色里选</td><td class="nowrap">未跑</td></tr>
             </tbody>
           </table>
@@ -90,7 +90,7 @@
           <figure><img src="assets/week3/Albert_Einstein/nocap_08_proper_pixel_art.png" alt="Albert_Einstein：Proper Pixel Art" loading="lazy"><figcaption><b>Proper Pixel Art</b><br>Perler 103 · 58×74<br>6 色 · 4292 颗 · 39.9s</figcaption></figure>
           <figure><img src="assets/week3/Albert_Einstein/nocap_09_papify.png" alt="Albert_Einstein：PAPify" loading="lazy"><figcaption><b>PAPify</b><br>Perler 103 · 58×74<br>10 色 · 4292 颗 · 30.3s</figcaption></figure>
           <figure><img src="assets/week3/Albert_Einstein/nocap_09_papify_start_s12.png" alt="Albert_Einstein：PAPify · start_shift 12" loading="lazy"><figcaption><b>PAPify · start_shift 12</b><br>Perler 103 · 58×74<br>9 色 · 4292 颗 · 60.9s</figcaption></figure>
-          <figure class="cmp-pending row-start"><div class="ph" style="aspect-ratio: 58 / 74" role="img" aria-label="Albert_Einstein：Constrained SD 未跑完">未跑完</div><figcaption><b>Constrained SD</b><br>Perler 103 · 58×74<br>未跑完</figcaption></figure>
+          <figure class="row-start"><img src="assets/week3/Albert_Einstein/nocap_csd.png" alt="Albert_Einstein：Constrained SD" loading="lazy"><figcaption><b>Constrained SD</b><br>Perler 103 · 58×74<br>43 色 · 4292 颗 · 7108.5s</figcaption></figure>
           <figure class="cmp-pending"><div class="ph" style="aspect-ratio: 58 / 74" role="img" aria-label="Albert_Einstein：SD-πXL 未跑">未跑</div><figcaption><b>SD-πXL</b><br>Perler 103 · 58×74<br>未跑</figcaption></figure>
         </div>
 
@@ -104,7 +104,7 @@
           <figure><img src="assets/week3/Christmas_tree/nocap_08_proper_pixel_art.png" alt="Christmas tree：Proper Pixel Art" loading="lazy"><figcaption><b>Proper Pixel Art</b><br>Perler 103 · 58×65<br>6 色 · 2149 颗 · 49.6s</figcaption></figure>
           <figure><img src="assets/week3/Christmas_tree/nocap_09_papify.png" alt="Christmas tree：PAPify" loading="lazy"><figcaption><b>PAPify</b><br>Perler 103 · 58×65<br>28 色 · 2149 颗 · 25.1s</figcaption></figure>
           <figure><img src="assets/week3/Christmas_tree/nocap_09_papify_start_s12.png" alt="Christmas tree：PAPify · start_shift 12" loading="lazy"><figcaption><b>PAPify · start_shift 12</b><br>Perler 103 · 58×65<br>36 色 · 2149 颗 · 51.9s</figcaption></figure>
-          <figure class="cmp-pending row-start"><div class="ph" style="aspect-ratio: 58 / 65" role="img" aria-label="Christmas tree：Constrained SD 未跑完">未跑完</div><figcaption><b>Constrained SD</b><br>Perler 103 · 58×65<br>未跑完</figcaption></figure>
+          <figure class="row-start"><img src="assets/week3/Christmas_tree/nocap_csd.png" alt="Christmas tree：Constrained SD" loading="lazy"><figcaption><b>Constrained SD</b><br>Perler 103 · 58×65<br>46 色 · 2149 颗 · 2149.2s</figcaption></figure>
           <figure class="cmp-pending"><div class="ph" style="aspect-ratio: 58 / 65" role="img" aria-label="Christmas tree：SD-πXL 未跑">未跑</div><figcaption><b>SD-πXL</b><br>Perler 103 · 58×65<br>未跑</figcaption></figure>
         </div>
 
@@ -118,7 +118,7 @@
           <figure><img src="assets/week3/black_and_white/nocap_08_proper_pixel_art.png" alt="black and white：Proper Pixel Art" loading="lazy"><figcaption><b>Proper Pixel Art</b><br>Perler 103 · 58×58<br>9 色 · 3364 颗 · 33.9s</figcaption></figure>
           <figure><img src="assets/week3/black_and_white/nocap_09_papify.png" alt="black and white：PAPify" loading="lazy"><figcaption><b>PAPify</b><br>Perler 103 · 58×58<br>5 色 · 3364 颗 · 22.4s</figcaption></figure>
           <figure><img src="assets/week3/black_and_white/nocap_09_papify_start_s12.png" alt="black and white：PAPify · start_shift 12" loading="lazy"><figcaption><b>PAPify · start_shift 12</b><br>Perler 103 · 58×58<br>6 色 · 3364 颗 · 45.3s</figcaption></figure>
-          <figure class="cmp-pending row-start"><div class="ph" style="aspect-ratio: 58 / 58" role="img" aria-label="black and white：Constrained SD 未跑完">未跑完</div><figcaption><b>Constrained SD</b><br>Perler 103 · 58×58<br>未跑完</figcaption></figure>
+          <figure class="row-start"><img src="assets/week3/black_and_white/nocap_csd.png" alt="black and white：Constrained SD" loading="lazy"><figcaption><b>Constrained SD</b><br>Perler 103 · 58×58<br>11 色 · 3364 颗 · 1257.5s</figcaption></figure>
           <figure class="cmp-pending"><div class="ph" style="aspect-ratio: 58 / 58" role="img" aria-label="black and white：SD-πXL 未跑">未跑</div><figcaption><b>SD-πXL</b><br>Perler 103 · 58×58<br>未跑</figcaption></figure>
         </div>
 
@@ -146,7 +146,7 @@
           <figure><img src="assets/week3/cat/nocap_08_proper_pixel_art.png" alt="cat：Proper Pixel Art" loading="lazy"><figcaption><b>Proper Pixel Art</b><br>Perler 103 · 58×61<br>20 色 · 3538 颗 · 65.6s</figcaption></figure>
           <figure><img src="assets/week3/cat/nocap_09_papify.png" alt="cat：PAPify" loading="lazy"><figcaption><b>PAPify</b><br>Perler 103 · 58×61<br>35 色 · 3538 颗 · 25.4s</figcaption></figure>
           <figure><img src="assets/week3/cat/nocap_09_papify_start_s12.png" alt="cat：PAPify · start_shift 12" loading="lazy"><figcaption><b>PAPify · start_shift 12</b><br>Perler 103 · 58×61<br>34 色 · 3538 颗 · 50.1s</figcaption></figure>
-          <figure class="cmp-pending row-start"><div class="ph" style="aspect-ratio: 58 / 61" role="img" aria-label="cat：Constrained SD 未跑完">未跑完</div><figcaption><b>Constrained SD</b><br>Perler 103 · 58×61<br>未跑完</figcaption></figure>
+          <figure class="row-start"><img src="assets/week3/cat/nocap_csd.png" alt="cat：Constrained SD" loading="lazy"><figcaption><b>Constrained SD</b><br>Perler 103 · 58×61<br>40 色 · 3538 颗 · 1366.3s</figcaption></figure>
           <figure class="cmp-pending"><div class="ph" style="aspect-ratio: 58 / 61" role="img" aria-label="cat：SD-πXL 未跑">未跑</div><figcaption><b>SD-πXL</b><br>Perler 103 · 58×61<br>未跑</figcaption></figure>
         </div>
 
@@ -160,7 +160,7 @@
           <figure><img src="assets/week3/parrot/nocap_08_proper_pixel_art.png" alt="parrot：Proper Pixel Art" loading="lazy"><figcaption><b>Proper Pixel Art</b><br>Perler 103 · 58×81<br>43 色 · 4698 颗 · 94.9s</figcaption></figure>
           <figure><img src="assets/week3/parrot/nocap_09_papify.png" alt="parrot：PAPify" loading="lazy"><figcaption><b>PAPify</b><br>Perler 103 · 58×81<br>46 色 · 4698 颗 · 36.6s</figcaption></figure>
           <figure><img src="assets/week3/parrot/nocap_09_papify_start_s12.png" alt="parrot：PAPify · start_shift 12" loading="lazy"><figcaption><b>PAPify · start_shift 12</b><br>Perler 103 · 58×81<br>54 色 · 4698 颗 · 74.0s</figcaption></figure>
-          <figure class="cmp-pending row-start"><div class="ph" style="aspect-ratio: 58 / 81" role="img" aria-label="parrot：Constrained SD 未跑完">未跑完</div><figcaption><b>Constrained SD</b><br>Perler 103 · 58×81<br>未跑完</figcaption></figure>
+          <figure class="row-start"><img src="assets/week3/parrot/nocap_csd.png" alt="parrot：Constrained SD" loading="lazy"><figcaption><b>Constrained SD</b><br>Perler 103 · 58×81<br>49 色 · 4698 颗 · 2252.7s</figcaption></figure>
           <figure class="cmp-pending"><div class="ph" style="aspect-ratio: 58 / 81" role="img" aria-label="parrot：SD-πXL 未跑">未跑</div><figcaption><b>SD-πXL</b><br>Perler 103 · 58×81<br>未跑</figcaption></figure>
         </div>
 
@@ -174,7 +174,7 @@
           <figure><img src="assets/week3/sunflower/nocap_08_proper_pixel_art.png" alt="sunflower：Proper Pixel Art" loading="lazy"><figcaption><b>Proper Pixel Art</b><br>Perler 103 · 58×72<br>33 色 · 4176 颗 · 291.0s</figcaption></figure>
           <figure><img src="assets/week3/sunflower/nocap_09_papify.png" alt="sunflower：PAPify" loading="lazy"><figcaption><b>PAPify</b><br>Perler 103 · 58×72<br>27 色 · 4176 颗 · 36.4s</figcaption></figure>
           <figure><img src="assets/week3/sunflower/nocap_09_papify_start_s12.png" alt="sunflower：PAPify · start_shift 12" loading="lazy"><figcaption><b>PAPify · start_shift 12</b><br>Perler 103 · 58×72<br>37 色 · 4176 颗 · 63.4s</figcaption></figure>
-          <figure class="cmp-pending row-start"><div class="ph" style="aspect-ratio: 58 / 72" role="img" aria-label="sunflower：Constrained SD 未跑完">未跑完</div><figcaption><b>Constrained SD</b><br>Perler 103 · 58×72<br>未跑完</figcaption></figure>
+          <figure class="row-start"><img src="assets/week3/sunflower/nocap_csd.png" alt="sunflower：Constrained SD" loading="lazy"><figcaption><b>Constrained SD</b><br>Perler 103 · 58×72<br>72 色 · 4176 颗 · 2392.5s</figcaption></figure>
           <figure class="cmp-pending"><div class="ph" style="aspect-ratio: 58 / 72" role="img" aria-label="sunflower：SD-πXL 未跑">未跑</div><figcaption><b>SD-πXL</b><br>Perler 103 · 58×72<br>未跑</figcaption></figure>
         </div>
 
@@ -265,6 +265,18 @@
           <figure><img src="assets/week3/blueberry/kit_triple_csd.png" alt="blueberry Triple 套装 · 40 色：Constrained SD" loading="lazy"><figcaption><b>Constrained SD</b><br>Triple 套装 · 58×58<br>30 色 · 1622 颗 · 2999.0s</figcaption></figure>
         </div>
 
+        <div class="cmp-row">
+          <h4 class="cmp-title">103 色里选 40 色（实际 22 色）</h4>
+          <figure class="orig"><img src="assets/week3/blueberry/kit_k40_palette.png" alt="103 色里选 40 色（实际 22 色） 色卡" loading="lazy"><figcaption>色卡 · 22 色</figcaption></figure>
+          <figure class="row-start"><img src="assets/week3/blueberry/kit_k40_02_gerstner.png" alt="blueberry 103 色里选 40 色（实际 22 色）：Gerstner 2013" loading="lazy"><figcaption><b>Gerstner 2013</b><br>选 40 色（实际 22 色） · 58×58<br>17 色 · 1622 颗 · 125.2s</figcaption></figure>
+          <figure><img src="assets/week3/blueberry/kit_k40_10_apip.png" alt="blueberry 103 色里选 40 色（实际 22 色）：APIP 2021" loading="lazy"><figcaption><b>APIP 2021</b><br>选 40 色（实际 22 色） · 58×58<br>20 色 · 1622 颗</figcaption></figure>
+          <figure><img src="assets/week3/blueberry/kit_k40_04_pixeloe.png" alt="blueberry 103 色里选 40 色（实际 22 色）：PixelOE" loading="lazy"><figcaption><b>PixelOE</b><br>选 40 色（实际 22 色） · 58×58<br>20 色 · 1622 颗</figcaption></figure>
+          <figure><img src="assets/week3/blueberry/kit_k40_05_sprites.png" alt="blueberry 103 色里选 40 色（实际 22 色）：Make Your Own Sprites" loading="lazy"><figcaption><b>Make Your Own Sprites</b><br>选 40 色（实际 22 色） · 58×58<br>20 色 · 1622 颗</figcaption></figure>
+          <figure><img src="assets/week3/blueberry/kit_k40_08_proper_pixel_art.png" alt="blueberry 103 色里选 40 色（实际 22 色）：Proper Pixel Art" loading="lazy"><figcaption><b>Proper Pixel Art</b><br>选 40 色（实际 22 色） · 58×58<br>17 色 · 1622 颗 · 55.6s</figcaption></figure>
+          <figure><img src="assets/week3/blueberry/kit_k40_09_papify.png" alt="blueberry 103 色里选 40 色（实际 22 色）：PAPify" loading="lazy"><figcaption><b>PAPify</b><br>选 40 色（实际 22 色） · 58×58<br>8 色 · 1622 颗 · 23.5s</figcaption></figure>
+          <figure><img src="assets/week3/blueberry/kit_k40_csd.png" alt="blueberry 103 色里选 40 色（实际 22 色）：Constrained SD" loading="lazy"><figcaption><b>Constrained SD</b><br>选 40 色（实际 22 色） · 58×58<br>20 色 · 1622 颗 · 1679.9s</figcaption></figure>
+        </div>
+
         <h3 id="metrics">量化指标</h3>
         <p>Perler 103 色、不限色数的结果。对比对象是把原图盒式下采样到同样格数的图；表中为各图片的平均值。</p>
         <ul class="list">
@@ -288,7 +300,7 @@
               <tr><td>Make Your Own Sprites</td><td class="nowrap">7 张</td><td class="nowrap">38.3</td><td class="nowrap">8.78</td><td class="nowrap">0.756</td><td class="nowrap">0.929</td><td class="nowrap">10.8</td><td class="nowrap">18.9</td><td class="nowrap">13.9</td></tr>
               <tr><td>Proper Pixel Art</td><td class="nowrap">7 张</td><td class="nowrap">19.1</td><td class="nowrap">11.14</td><td class="nowrap">0.547</td><td class="nowrap">0.669</td><td class="nowrap">4.3</td><td class="nowrap">8.9</td><td class="nowrap">3.9</td></tr>
               <tr><td>PAPify</td><td class="nowrap">7 张</td><td class="nowrap">23.6</td><td class="nowrap">15.51</td><td class="nowrap">0.383</td><td class="nowrap">0.503</td><td class="nowrap">2.5</td><td class="nowrap">6.1</td><td class="nowrap">8.3</td></tr>
-              <tr><td>Constrained SD</td><td class="nowrap">1 张（只有蓝莓）</td><td class="nowrap">43.0</td><td class="nowrap">10.93</td><td class="nowrap">0.806</td><td class="nowrap">0.838</td><td class="nowrap">20.1</td><td class="nowrap">35.3</td><td class="nowrap">11.0</td></tr>
+              <tr><td>Constrained SD</td><td class="nowrap">7 张</td><td class="nowrap">43.4</td><td class="nowrap">10.72</td><td class="nowrap">0.602</td><td class="nowrap">0.788</td><td class="nowrap">13.1</td><td class="nowrap">22.6</td><td class="nowrap">12.7</td></tr>
             </tbody>
           </table>
         </div>
@@ -315,7 +327,7 @@
               <li><b>注意："固定 103 色"是我们改出来的。</b>原算法会从图片里学一个调色板，不认识 Perler 色卡。我们的做法：先按作者流程收敛，再把调色板换成 103 色并锁定。所以这不是论文原本的结果，写论文时要说明。</li>
             </ul>
           </li>
-          <li>输出的时间快：7 张图平均每张 250.7 s；扩散方法 Constrained SD 跑蓝莓一张要 2426 s。</li>
+          <li>输出的时间快：7 张图平均每张 250.7 s；扩散方法 Constrained SD 7 张图平均每张 2708 s。</li>
           <li>成品效果好：孤立珠 6.0%、每 100 颗 11.2 个色块，比 Baseline（9.4%、14.9）少（见上方量化指标表）。</li>
         </ol>
         <p class="palette-sub">Gerstner 2013 的不足</p>
@@ -353,7 +365,7 @@
           </table>
         </div>
         <ol class="list" start="2">
-          <li>和我们最相关的是 palette 版，因为我们用的就是固定的 Perler 103 色：只有 2.7% 的人把它的保真度排第 1，76.3% 的人排第 3；美观方面它最好，30.5% 的人排第 1。也就是说，固定调色板后 SD-πXL 明显牺牲了保真度。我们测到的扩散方法也是这样：PAPify 的 ΔE2000 是 15.51，Constrained SD 是 10.93，都比 Gerstner 的 8.60 高。</li>
+          <li>和我们最相关的是 palette 版，因为我们用的就是固定的 Perler 103 色：只有 2.7% 的人把它的保真度排第 1，76.3% 的人排第 3；美观方面它最好，30.5% 的人排第 1。也就是说，固定调色板后 SD-πXL 明显牺牲了保真度。我们测到的扩散方法也是这样：PAPify 的 ΔE2000 是 15.51，Constrained SD 是 10.72，都比 Gerstner 的 8.60 高。</li>
         </ol>
         <div class="tbl-wrap">
           <table class="tbl">

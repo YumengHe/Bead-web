@@ -631,17 +631,17 @@
         </div>
 
 
-        <h4 id="baseline-choice">Baseline：Gerstner 2012 与 SD-πXL</h4>
-        <p><b>结论：选 Gerstner 2012（Pixelated Image Abstraction）作为 baseline。</b>我们用的是 2013 年期刊扩展版的代码，所以上面的图和表写作 Gerstner 2013。</p>
+        <h4 id="baseline-choice">Baseline：Gerstner 2013 与 SD-πXL</h4>
+        <p><b>结论：选 Gerstner 2013（Pixelated Image Abstraction）作为 baseline。</b></p>
         <ol class="list">
-          <li>其他文章把它作为对比方法：Deep Unsupervised Pixelization（2018）、Make Your Own Sprites（2022）、SD-πXL（2024）、PAPify（2026）都和 Gerstner 2012（PIA）做了对比；APIP（2021）沿用了它的超像素位置约束。</li>
+          <li>其他文章把它作为对比方法：Deep Unsupervised Pixelization（2018）、Make Your Own Sprites（2022）、SD-πXL（2024）、PAPify（2026）都和 Gerstner 2013（PIA）做了对比；APIP（2021）沿用了它的超像素位置约束。</li>
           <li>可以固定 Perler 103 色：算法本身是从图片里学调色板，不参考拼豆色卡；作者代码里有锁定颜色的机制，我们用它把调色板固定为 Perler 103 色，每格都是 103 色之一。</li>
           <li>耗时：7 张图平均 250.7 s（CPU）。比 PixelOE、APIP、Make Your Own Sprites（约 1 s）慢，比扩散方法快：Constrained SD 蓝莓 2426 s；SD-πXL 按作者默认的 10,001 步，在这台电脑上估计每张要 4–5 天。</li>
           <li>成品：孤立珠 6.0%、每 100 颗 11.2 个色块，比 Baseline（9.4%、14.9）少；ΔE2000 为 8.60，比 Baseline（7.12）高。</li>
         </ol>
         <div class="tbl-wrap">
           <table class="tbl">
-            <thead><tr><th></th><th>Gerstner 2012</th><th>SD-πXL 2024</th></tr></thead>
+            <thead><tr><th></th><th>Gerstner 2013</th><th>SD-πXL 2024</th></tr></thead>
             <tbody>
               <tr><td>方法</td><td>超像素分割 + 确定性退火，给每格分配调色板颜色</td><td>每格一组调色板 logits，Gumbel-softmax 选色；用 SDXL + ControlNet（canny、depth）的 score distillation 优化，加 FFT 损失</td></tr>
               <tr><td>在 103 色里选色</td><td>可以（锁定 103 色）</td><td>可以（调色板直接是 103 色）</td></tr>
@@ -653,7 +653,7 @@
             </tbody>
           </table>
         </div>
-        <p class="palette-sub">Gerstner 2012 的不足</p>
+        <p class="palette-sub">Gerstner 2013 的不足</p>
         <ul class="list">
           <li>没有语义：眼睛、文字、细线等小结构没有专门保护。</li>
           <li>颜色距离用 CIE76，评估用的是 CIEDE2000；纯黑背景会被选成偏棕的颜色。</li>

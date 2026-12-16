@@ -186,6 +186,11 @@ figcaption b { color: var(--ink); }
 .cmp-row figure { gap: 4px; }
 .cmp-row figure figcaption { font-size: 11px; line-height: 1.35; }
 .cmp-pending .ph { display: flex; align-items: center; justify-content: center; border: 2px dashed var(--muted); background: var(--surface); color: var(--muted); font-family: var(--pixel); font-size: 13px; }
+/* one line per image: original + every finished method side by side */
+@media (min-width: 641px) {
+  .cmp-row.one-line { grid-template-columns: repeat(9, minmax(0, 132px)); }
+  .cmp-row.one-line > figure { grid-row: 2; }
+}
 @media (max-width: 640px) {
   .cmp-row { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .cmp-row .row-start, .cmp-row .orig, .cmp-row .cmp-title { grid-column: auto; grid-row: auto; }

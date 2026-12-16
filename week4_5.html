@@ -318,6 +318,16 @@
           <li>输出的时间快：7 张图平均每张 250.7 s；扩散方法 Constrained SD 跑蓝莓一张要 2426 s。</li>
           <li>成品效果好：孤立珠 6.0%、每 100 颗 11.2 个色块，比 Baseline（9.4%、14.9）少（见上方量化指标表）。</li>
         </ol>
+        <p class="palette-sub">Gerstner 2013 的不足</p>
+        <ol class="list">
+          <li><b>颜色还原不如最简单的做法</b>
+            <ul class="list">
+              <li>Gerstner 的 ΔE2000 是 8.60，比 Baseline（7.12）和 APIP（8.13）都高；SSIM 0.750，也低于 Baseline 的 0.787。</li>
+              <li>它颜色少、色块干净，代价是离原图更远。</li>
+              <li>原因之一：它内部用 CIE76 算颜色距离，我们评估用的是 CIEDE2000。纯黑背景会被选成偏棕的颜色。</li>
+            </ul>
+          </li>
+        </ol>
 
       </section>
     </div>

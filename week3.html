@@ -592,13 +592,13 @@
           <li>孤立珠：四个邻居都不透明、且颜色都和自己不同的珠子，占所有四邻居都不透明的珠子的百分比。</li>
           <li>色块 / 100 颗：四连通同色区域的个数，按每 100 颗珠子计。</li>
           <li>稀有色：用量少于 5 颗的颜色种数。</li>
-          <li>Naive：原图盒式下采样后，每格取 103 色里 CIEDE2000 最近的颜色。</li>
+          <li>Baseline：原图盒式下采样后，每格取 103 色里 CIEDE2000 最近的颜色。</li>
         </ul>
         <div class="tbl-wrap">
           <table class="tbl">
             <thead><tr><th>方法</th><th>图片数</th><th>颜色数</th><th>ΔE2000</th><th>SSIM (L*)</th><th>梯度相关</th><th>孤立珠 %</th><th>色块 / 100 颗</th><th>稀有色</th></tr></thead>
             <tbody>
-              <tr><td>Naive（盒式下采样 + 最近色）</td><td class="nowrap">7 张</td><td class="nowrap">25.0</td><td class="nowrap">7.12</td><td class="nowrap">0.787</td><td class="nowrap">0.939</td><td class="nowrap">9.4</td><td class="nowrap">14.9</td><td class="nowrap">6.1</td></tr>
+              <tr><td>Baseline（盒式下采样 + 最近色）</td><td class="nowrap">7 张</td><td class="nowrap">25.0</td><td class="nowrap">7.12</td><td class="nowrap">0.787</td><td class="nowrap">0.939</td><td class="nowrap">9.4</td><td class="nowrap">14.9</td><td class="nowrap">6.1</td></tr>
               <tr><td>Gerstner 2013</td><td class="nowrap">7 张</td><td class="nowrap">21.7</td><td class="nowrap">8.60</td><td class="nowrap">0.750</td><td class="nowrap">0.903</td><td class="nowrap">6.0</td><td class="nowrap">11.2</td><td class="nowrap">4.1</td></tr>
               <tr><td>APIP 2021</td><td class="nowrap">7 张</td><td class="nowrap">25.0</td><td class="nowrap">8.13</td><td class="nowrap">0.750</td><td class="nowrap">0.911</td><td class="nowrap">10.6</td><td class="nowrap">15.7</td><td class="nowrap">8.4</td></tr>
               <tr><td>PixelOE</td><td class="nowrap">7 张</td><td class="nowrap">28.7</td><td class="nowrap">9.03</td><td class="nowrap">0.692</td><td class="nowrap">0.870</td><td class="nowrap">11.9</td><td class="nowrap">18.8</td><td class="nowrap">8.7</td></tr>

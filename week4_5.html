@@ -56,13 +56,19 @@
 
         <h3 id="sd">Stable Diffusion</h3>
         <p>Stable Diffusion 是在压缩后的潜空间（latent）里做扩散的模型（Latent Diffusion，Rombach et al., CVPR 2022）。</p>
+        <figure style="max-width: 520px"><img src="assets/week4_5/ldm_architecture.png" alt="Latent Diffusion 模型结构图" loading="lazy"><figcaption>Latent Diffusion 模型结构（Rombach et al., CVPR 2022, Fig. 3）</figcaption></figure>
+        <ul class="list">
+          <li>Pixel Space（左）：编码器 ℰ 把图 x 压缩成 latent z，解码器 𝒟 把去噪后的 z 还原成图 x̃。</li>
+          <li>Latent Space（中）：上面一行是加噪（Diffusion Process），z 变成 z<sub>T</sub>；下面是去噪 U-Net ε<sub>θ</sub>，从 z<sub>T</sub> 一步步得到 z（图中 ×(T−1)）。</li>
+          <li>Conditioning（右）：文字、语义图、图片等条件经过编码器 τ<sub>θ</sub>，通过 U-Net 里的 cross-attention（Q、K、V）引导去噪，或者直接拼接（concat）到输入上。</li>
+        </ul>
         <div class="tbl-wrap">
           <table class="tbl">
             <thead><tr><th>组件</th><th>作用</th></tr></thead>
             <tbody>
-              <tr><td>VAE</td><td>编码器把图压缩成 latent（如 512×512×3 → 64×64×4），解码器再还原成图</td></tr>
-              <tr><td>U-Net / Transformer</td><td>在 latent 里一步步预测并去掉噪声；SD 1.5、SDXL 用 U-Net，SD3 起换成 Transformer（MMDiT）、训练改为 rectified flow</td></tr>
-              <tr><td>文本编码器</td><td>把文字 prompt 变成向量，通过 cross-attention 引导去噪</td></tr>
+              <tr><td>VAE（ℰ、𝒟）</td><td>编码器把图压缩成 latent（如 512×512×3 → 64×64×4），解码器再还原成图</td></tr>
+              <tr><td>U-Net / Transformer（ε<sub>θ</sub>）</td><td>在 latent 里一步步预测并去掉噪声；SD 1.5、SDXL 用 U-Net，SD3 起换成 Transformer（MMDiT）、训练改为 rectified flow</td></tr>
+              <tr><td>文本编码器（τ<sub>θ</sub>）</td><td>把文字 prompt 变成向量，通过 cross-attention 引导去噪</td></tr>
             </tbody>
           </table>
         </div>

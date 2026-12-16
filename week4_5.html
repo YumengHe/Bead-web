@@ -47,59 +47,6 @@
       <section id="diffusion" aria-labelledby="d-h">
         <h2 id="d-h"><span class="k">01</span> Stable Diffusion model 学习</h2>
 
-        <h3 id="dm">Diffusion model</h3>
-        <ol class="list">
-          <li>加噪（forward，不需要学习）：给一张图每一步叠加一点高斯噪声，几百到上千步后变成纯噪声。</li>
-          <li>去噪（reverse，需要训练）：训练一个网络，输入"带噪声的图"和"当前是第几步"，预测图里的噪声；减掉这部分噪声，图就干净一点。训练目标是预测噪声和实际噪声之间的均方误差。</li>
-          <li>生成：从纯噪声开始，用这个网络一步步去噪，得到一张新图。起点的噪声不同，生成的图也不同。</li>
-        </ol>
-
-        <h3 id="sd">Stable Diffusion</h3>
-        <p>Stable Diffusion 是在压缩后的潜空间（latent）里做扩散的模型（Latent Diffusion，Rombach et al., CVPR 2022）。</p>
-        <figure style="max-width: 520px"><img src="assets/week4_5/ldm_architecture.png" alt="Latent Diffusion 模型结构图" loading="lazy"><figcaption>Latent Diffusion 模型结构（Rombach et al., CVPR 2022, Fig. 3）</figcaption></figure>
-        <ul class="list">
-          <li>Pixel Space（左）：编码器 ℰ 把图 x 压缩成 latent z，解码器 𝒟 把去噪后的 z 还原成图 x̃。</li>
-          <li>Latent Space（中）：上面一行是加噪（Diffusion Process），z 变成 z<sub>T</sub>；下面是去噪 U-Net ε<sub>θ</sub>，从 z<sub>T</sub> 一步步得到 z（图中 ×(T−1)）。</li>
-          <li>Conditioning（右）：文字、语义图、图片等条件经过编码器 τ<sub>θ</sub>，通过 U-Net 里的 cross-attention（Q、K、V）引导去噪，或者直接拼接（concat）到输入上。</li>
-        </ul>
-        <div class="tbl-wrap">
-          <table class="tbl">
-            <thead><tr><th>组件</th><th>作用</th></tr></thead>
-            <tbody>
-              <tr><td>VAE（ℰ、𝒟）</td><td>编码器把图压缩成 latent（如 512×512×3 → 64×64×4），解码器再还原成图</td></tr>
-              <tr><td>U-Net / Transformer（ε<sub>θ</sub>）</td><td>在 latent 里一步步预测并去掉噪声；SD 1.5、SDXL 用 U-Net，SD3 起换成 Transformer（MMDiT）、训练改为 rectified flow</td></tr>
-              <tr><td>文本编码器（τ<sub>θ</sub>）</td><td>把文字 prompt 变成向量，通过 cross-attention 引导去噪</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <ul class="list">
-          <li>Classifier-free guidance（CFG）：每一步同时算有 prompt 和无 prompt 的预测，放大两者的差，结果更贴合 prompt。</li>
-          <li>Image-to-image（SDEdit）：给原图加一部分噪声再去噪，保留原图结构。本周的 PAPify、Constrained SD 都从照片开始，用的就是这个思路。</li>
-          <li>本周用到的模型：SSD-1B（SDXL 的蒸馏小模型，用于 Constrained SD）、SD 3.5 Medium（用于 PAPify）；SD-πXL 作者默认用 SDXL。</li>
-        </ul>
-
-        <h3 id="sd-project">和项目的联系</h3>
-        <p>拼豆图纸是低分辨率的网格，每格只能是一种颜色，而且只能从色卡（Perler 103 色）里选。Stable Diffusion 直接生成的是任意颜色的高分辨率图片，不满足这些硬约束，所以要把约束加进去。本周跑的三个扩散方法正好是三种加约束的方式：</p>
-        <div class="tbl-wrap">
-          <table class="tbl">
-            <thead><tr><th>方法</th><th>SD 的角色</th><th>约束怎么加</th></tr></thead>
-            <tbody>
-              <tr><td>SD-πXL</td><td>评分器（score distillation）：告诉当前图"往哪个方向改更像一张合理的图"</td><td>要优化的变量就是每格从色卡里选哪种颜色（Gumbel-softmax），所以输出一定只用色卡颜色</td></tr>
-              <tr><td>PAPify</td><td>生成器</td><td>去噪中每 5 步把当前预测投影成色块图（每 8×8 像素块取平均色，再选色卡里最近的颜色），最后再投影一次</td></tr>
-              <tr><td>Constrained SD</td><td>生成器</td><td>每一步去噪后，对 latent 做梯度下降，让图像接近它的色块投影 P(x)；最终输出 P(解码图)</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p>熨烫这一侧：熨烫时塑料熔化、流动、粘合，物理上接近粘性流动和烧结，熔合模型可以看作一个仿真代理模型。扩散模型输出的是分布，可以表示同一图纸、同一熨烫参数下多次熨烫之间的差异。</p>
-
-        <h3 id="sd-apply">是否可以 apply</h3>
-        <ul class="list">
-          <li>图纸生成：可以。三种方法都能保证输出只用 Perler 103 色。</li>
-          <li>实测（Perler 103 色、不限色数）：PAPify 7 张图平均 28.3 s，ΔE2000 15.51，孤立珠 2.5%；起始噪声从 s = 0.818 提高到 0.947 后，ΔE2000 平均升到 27.6。Constrained SD 蓝莓 2426 s，43 色，ΔE2000 10.93，孤立珠 20.1%。SD-πXL 还没有结果，按作者默认的 10,001 步在本机估计每张 4–5 天。作为对比，Baseline 的 ΔE2000 是 7.12，Gerstner 是 8.60。</li>
-          <li>成本：三种方法都要 GPU；这台 Mac 是 18 GB 统一内存，一次只能跑一个扩散任务，SD-πXL 的作者默认配置需要租 GPU。</li>
-          <li>所以本周的 baseline 用 Gerstner 2013（见下方），扩散方法作为对照继续测试。</li>
-          <li>熨烫仿真：扩散模型通常要几千到几万个样本，而每轮实物实验只熨少量板子，数据量差很多；现阶段熔合模型用少参数的物理模型加校准。</li>
-        </ul>
       </section>
 
       <section id="code" aria-labelledby="c-h">
@@ -345,44 +292,8 @@
       <section id="analysis" aria-labelledby="a-h">
         <h2 id="a-h"><span class="k">03</span> 模型分析</h2>
 
-        <h3 id="baseline-choice">Baseline：Gerstner 2013 与 SD-πXL</h3>
-        <p><b>结论：选 Gerstner 2013（Pixelated Image Abstraction）作为 baseline。</b></p>
-        <ol class="list">
-          <li>其他文章把它作为对比方法：Deep Unsupervised Pixelization（2018）、Make Your Own Sprites（2022）、SD-πXL（2024）、PAPify（2026）都和 Gerstner 2013（PIA）做了对比；APIP（2021）沿用了它的超像素位置约束。</li>
-          <li>可以固定 Perler 103 色：算法本身是从图片里学调色板，不参考拼豆色卡；作者代码里有锁定颜色的机制，我们用它把调色板固定为 Perler 103 色，每格都是 103 色之一。</li>
-          <li>耗时：7 张图平均 250.7 s（CPU）。比 PixelOE、APIP、Make Your Own Sprites（约 1 s）慢，比扩散方法快：Constrained SD 蓝莓 2426 s；SD-πXL 按作者默认的 10,001 步，在这台电脑上估计每张要 4–5 天。</li>
-          <li>成品：孤立珠 6.0%、每 100 颗 11.2 个色块，比 Baseline（9.4%、14.9）少；ΔE2000 为 8.60，比 Baseline（7.12）高。</li>
-        </ol>
-        <div class="tbl-wrap">
-          <table class="tbl">
-            <thead><tr><th></th><th>Gerstner 2013</th><th>SD-πXL 2024</th></tr></thead>
-            <tbody>
-              <tr><td>方法</td><td>超像素分割 + 确定性退火，给每格分配调色板颜色</td><td>每格一组调色板 logits，Gumbel-softmax 选色；用 SDXL + ControlNet（canny、depth）的 score distillation 优化，加 FFT 损失</td></tr>
-              <tr><td>在 103 色里选色</td><td>可以（锁定 103 色）</td><td>可以（调色板直接是 103 色）</td></tr>
-              <tr><td>在我们 7 张图上</td><td>7 张都跑完</td><td>还没有结果（只做过 20 步速度测试）</td></tr>
-              <tr><td>运行</td><td>CPU，平均 250.7 s / 张</td><td>本机 MPS 测得约 39 s / 步（ssd1b、small ControlNet，比作者默认配置轻）；默认 10,001 步</td></tr>
-              <tr><td>作者默认调色板</td><td>从图片中学（色数可设）</td><td>4 色（config.yaml 默认的 slowly.hex）</td></tr>
-              <tr><td>随机性</td><td>确定性，同一输入结果相同</td><td>Gumbel 采样、随机 tau、SDS 噪声，需要多个随机种子</td></tr>
-              <tr><td>加拼豆约束</td><td>改 C++ 的能量项；作者留了像素约束、输入权重等接口</td><td>可微，约束可以直接写成损失项</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="palette-sub">Gerstner 2013 的不足</p>
-        <ul class="list">
-          <li>没有语义：眼睛、文字、细线等小结构没有专门保护。</li>
-          <li>颜色距离用 CIE76，评估用的是 CIEDE2000；纯黑背景会被选成偏棕的颜色。</li>
-          <li>作者代码有一处坐标写错（pix.cpp:550，计算 input_y 时用了 x）。</li>
-          <li>锁定 103 色是我们对作者流程的改动，对比时要写明。</li>
-          <li>不考虑颜色数量和套装颗数。</li>
-        </ul>
-        <p class="palette-sub">SD-πXL 还需要验证的问题</p>
-        <ul class="list">
-          <li>还没有在我们的图上出过结果。</li>
-          <li>主要损失让图像接近扩散模型的分布，不是接近原图，ΔE2000、SSIM 这类指标可能偏低。</li>
-          <li>平滑类损失（TV、双边、拉普拉斯）默认关闭。</li>
-          <li>103 色比作者默认的 4 色多很多，收敛情况未知。</li>
-          <li>作者默认配置（SDXL、fp32）的模型约 16 GB，估计在 18 GB 内存的 Mac 上放不下，完整跑需要租 GPU。</li>
-        </ul>
+        <h3 id="baseline-choice">Baseline</h3>
+        <p>对于 baseline，我认为 Gerstner 2013 比较合适：在其他的文章中都会引用这个模型作为 baseline；可以固定我们的 Perler 103 个颜色；输出的时间快，并且成品效果好。</p>
 
       </section>
     </div>

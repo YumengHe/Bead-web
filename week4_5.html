@@ -293,7 +293,20 @@
         <h2 id="a-h"><span class="k">03</span> 模型分析</h2>
 
         <h3 id="baseline-choice">Baseline</h3>
-        <p>对于 baseline，我认为 Gerstner 2013 比较合适：在其他的文章中都会引用这个模型作为 baseline；可以固定我们的 Perler 103 个颜色；输出的时间快，并且成品效果好。</p>
+        <p><b>对于 baseline，我认为 Gerstner 2013（Pixelated Image Abstraction）比较合适。</b></p>
+        <ol class="list">
+          <li>在其他的文章中都会引用这个模型作为 baseline：
+            <ul class="list">
+              <li>Deep Unsupervised Pixelization（Han et al., 2018）：用作者提供的代码跑 Gerstner，和自己的方法做图像对比。</li>
+              <li>Make Your Own Sprites（Wu et al., 2022）：图像对比和 FID / KID 定量对比里都有 Gerstner（Image Abstraction）。</li>
+              <li>SD-πXL（Binninger et al., 2024）：定量对比和感知实验里都和 Gerstner（PIA）比较。</li>
+              <li>PAPify（2026）：Gerstner（PIA）是它像素化部分的 7 个 baseline 之一。</li>
+            </ul>
+          </li>
+          <li>可以固定我们的 Perler 103 个颜色：输出的每一格都是 Perler 103 色之一。</li>
+          <li>输出的时间快：7 张图平均每张 250.7 s；扩散方法 Constrained SD 跑蓝莓一张要 2426 s。</li>
+          <li>成品效果好：孤立珠 6.0%、每 100 颗 11.2 个色块，比 Baseline（9.4%、14.9）少（见上方量化指标表）。</li>
+        </ol>
 
       </section>
     </div>

@@ -401,18 +401,18 @@
 
         <div class="tbl-wrap">
           <table class="tbl">
-            <thead><tr><th>#</th><th>方法</th><th>代码</th><th>怎么在 103 色里选色</th><th>本次设定</th><th>平均耗时</th></tr></thead>
+            <thead><tr><th>#</th><th>方法</th><th>年份</th><th>链接</th><th>怎么在 103 色里选色</th><th>平均耗时</th></tr></thead>
             <tbody>
-              <tr><td class="n">0</td><td>Baseline</td><td>我们写的</td><td>原图盒式下采样到网格大小，每格取 103 色里 CIEDE2000 最近的颜色</td><td>只用于下面的量化指标表</td><td class="nowrap">—</td></tr>
-              <tr><td class="n">1</td><td>Gerstner 2013</td><td>作者代码（期刊版）</td><td>先按作者流程收敛，再把调色板换成 103 色并锁定，超像素重新适应；每格都是 103 色之一</td><td>宽 58</td><td class="nowrap">250.7s</td></tr>
-              <tr><td class="n">2</td><td>APIP 2021</td><td>我们复现（作者没有公开代码）</td><td>用 103 色替换论文的 FISODATA 学调色板这一步：每个超像素取平均色，再取 103 色里 CIEDE2000 最近的颜色</td><td>宽 58；论文没给的参数由我们设定</td><td class="nowrap">1.3s</td></tr>
-              <tr><td class="n">3</td><td>PixelOE</td><td>作者代码</td><td>作者输出后，每颗珠子映射到 103 色里 CIEDE2000 最近的颜色</td><td>作者默认参数</td><td class="nowrap">1.4s</td></tr>
-              <tr><td class="n">4</td><td>Make Your Own Sprites</td><td>作者代码（Test Pro 推理脚本）</td><td>作者输出后，每颗珠子映射到 103 色里 CIEDE2000 最近的颜色</td><td>作者推理脚本</td><td class="nowrap">0.6s</td></tr>
-              <tr><td class="n">5</td><td>Proper Pixel Art</td><td>作者代码 v2.0.0</td><td>用作者的 palette 颜色模式，调色板固定为 103 色：每个像素先取 103 色里 CIEDE2000 最近的颜色，每格再取出现最多的颜色</td><td>网格由作者的边缘检测决定；和 58 宽差几列时，用最近邻重采样到 58 宽</td><td class="nowrap">96.9s</td></tr>
-              <tr><td class="n">6</td><td>PAPify</td><td>我们复现（作者没有公开代码）</td><td>PAP：每 8×8 像素块取平均色，再按论文的颜色得分在 103 色里选最近的颜色；去噪中每 5 步做一次，最后再做一次</td><td>SD 3.5 Medium；从照片开始，起始噪声 s = 0.818（start_shift 3）；文本为图片名；CFG 5</td><td class="nowrap">28.3s</td></tr>
-              <tr><td class="n">7</td><td>PAPify · start_shift 12</td><td>同上</td><td>同上</td><td>起始噪声 s = 0.947（start_shift 12），其余同上</td><td class="nowrap">55.8s</td></tr>
-              <tr><td class="n">8</td><td>Constrained SD</td><td>作者代码 + 我们加的部分</td><td>投影 P：每 16×16 像素块取平均色，取 103 色里 CIEDE2000 最近的颜色；去噪中用作者的修正循环把图像拉向 P，最终输出 P(解码图)</td><td>SSD-1B；从照片开始（第 15 步起去噪）；25 步；图片输入和珠子约束是我们加的</td><td class="nowrap">2426.2s（只有蓝莓）</td></tr>
-              <tr><td class="n">9</td><td>SD-πXL</td><td>作者代码</td><td>每格一组 103 维 logits，通过 Gumbel-softmax 从 103 色里选</td><td>未跑</td><td class="nowrap">—</td></tr>
+              <tr><td class="n">0</td><td>Baseline</td><td class="nowrap">—</td><td class="nowrap">—</td><td>原图盒式下采样到网格大小，每格取 103 色里 CIEDE2000 最近的颜色（只用于下面的量化指标表）</td><td class="nowrap">—</td></tr>
+              <tr><td class="n">1</td><td>Gerstner 2013</td><td class="nowrap">2013</td><td class="nowrap"><a href="https://cragl.cs.gmu.edu/pixelate/journal.html" target="_blank" rel="noopener">paper</a> · <a href="https://cragl.cs.gmu.edu/pixelate/code.zip" target="_blank" rel="noopener">code</a></td><td>先按作者流程收敛，再把调色板换成 103 色并锁定，超像素重新适应；每格都是 103 色之一</td><td class="nowrap">250.7s</td></tr>
+              <tr><td class="n">2</td><td>APIP 2021</td><td class="nowrap">2021</td><td class="nowrap"><a href="https://doi.org/10.1016/j.cag.2021.01.008" target="_blank" rel="noopener">paper</a></td><td>用 103 色替换论文的 FISODATA 学调色板这一步：每个超像素取平均色，再取 103 色里 CIEDE2000 最近的颜色</td><td class="nowrap">1.3s</td></tr>
+              <tr><td class="n">3</td><td>PixelOE</td><td class="nowrap">2024</td><td class="nowrap"><a href="https://github.com/KohakuBlueleaf/PixelOE" target="_blank" rel="noopener">code</a></td><td>作者输出后，每颗珠子映射到 103 色里 CIEDE2000 最近的颜色</td><td class="nowrap">1.4s</td></tr>
+              <tr><td class="n">4</td><td>Make Your Own Sprites</td><td class="nowrap">2022</td><td class="nowrap"><a href="https://dl.acm.org/doi/10.1145/3550454.3555482" target="_blank" rel="noopener">paper</a> · <a href="https://github.com/WuZongWei6/Pixelization" target="_blank" rel="noopener">code</a></td><td>作者输出后，每颗珠子映射到 103 色里 CIEDE2000 最近的颜色</td><td class="nowrap">0.6s</td></tr>
+              <tr><td class="n">5</td><td>Proper Pixel Art</td><td class="nowrap">2025</td><td class="nowrap"><a href="https://github.com/KennethJAllen/proper-pixel-art" target="_blank" rel="noopener">code</a></td><td>用作者的 palette 颜色模式，调色板固定为 103 色：每个像素先取 103 色里 CIEDE2000 最近的颜色，每格再取出现最多的颜色</td><td class="nowrap">96.9s</td></tr>
+              <tr><td class="n">6</td><td>PAPify</td><td class="nowrap">2026</td><td class="nowrap"><a href="https://arxiv.org/abs/2611.40102" target="_blank" rel="noopener">paper</a></td><td>PAP：每 8×8 像素块取平均色，再按论文的颜色得分在 103 色里选最近的颜色；去噪中每 5 步做一次，最后再做一次（起始噪声 s = 0.818）</td><td class="nowrap">28.3s</td></tr>
+              <tr><td class="n">7</td><td>PAPify · start_shift 12</td><td class="nowrap">2026</td><td class="nowrap"><a href="https://arxiv.org/abs/2611.40102" target="_blank" rel="noopener">paper</a></td><td>同 PAPify，起始噪声 s = 0.947</td><td class="nowrap">55.8s</td></tr>
+              <tr><td class="n">8</td><td>Constrained SD</td><td class="nowrap">2025</td><td class="nowrap"><a href="https://arxiv.org/abs/2502.05625" target="_blank" rel="noopener">paper</a> · <a href="https://github.com/RAISELab-atUVA/Constrained-Stable-Diffusion" target="_blank" rel="noopener">code</a></td><td>投影 P：每 16×16 像素块取平均色，取 103 色里 CIEDE2000 最近的颜色；去噪中用作者的修正循环把图像拉向 P，最终输出 P(解码图)</td><td class="nowrap">2426.2s（只有蓝莓）</td></tr>
+              <tr><td class="n">9</td><td>SD-πXL</td><td class="nowrap">2024</td><td class="nowrap"><a href="https://arxiv.org/abs/2410.06236" target="_blank" rel="noopener">paper</a> · <a href="https://github.com/AlexandreBinninger/SD-piXL" target="_blank" rel="noopener">code</a></td><td>每格一组 103 维 logits，通过 Gumbel-softmax 从 103 色里选</td><td class="nowrap">未跑</td></tr>
             </tbody>
           </table>
         </div>

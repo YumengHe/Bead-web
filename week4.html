@@ -44,8 +44,60 @@
   <div class="report">
     <div class="content">
 
+      <section id="diffusion" aria-labelledby="d-h">
+        <h2 id="d-h"><span class="k">01</span> Diffusion model 与项目</h2>
+
+        <h3 id="dm">Diffusion model</h3>
+        <ol class="list">
+          <li>加噪（forward，不需要学习）：给一张图每一步叠加一点高斯噪声，几百到上千步后变成纯噪声。</li>
+          <li>去噪（reverse，需要训练）：训练一个网络，输入"带噪声的图"和"当前是第几步"，预测图里的噪声；减掉这部分噪声，图就干净一点。训练目标是预测噪声和实际噪声之间的均方误差。</li>
+          <li>生成：从纯噪声开始，用这个网络一步步去噪，得到一张新图。起点的噪声不同，生成的图也不同。</li>
+        </ol>
+
+        <h3 id="sd">Stable Diffusion</h3>
+        <p>Stable Diffusion 是在压缩后的潜空间（latent）里做扩散的模型（Latent Diffusion，Rombach et al., CVPR 2022）。</p>
+        <div class="tbl-wrap">
+          <table class="tbl">
+            <thead><tr><th>组件</th><th>作用</th></tr></thead>
+            <tbody>
+              <tr><td>VAE</td><td>编码器把图压缩成 latent（如 512×512×3 → 64×64×4），解码器再还原成图</td></tr>
+              <tr><td>U-Net / Transformer</td><td>在 latent 里一步步预测并去掉噪声；SD 1.5、SDXL 用 U-Net，SD3 起换成 Transformer（MMDiT）、训练改为 rectified flow</td></tr>
+              <tr><td>文本编码器</td><td>把文字 prompt 变成向量，通过 cross-attention 引导去噪</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ul class="list">
+          <li>Classifier-free guidance（CFG）：每一步同时算有 prompt 和无 prompt 的预测，放大两者的差，结果更贴合 prompt。</li>
+          <li>Image-to-image（SDEdit）：给原图加一部分噪声再去噪，保留原图结构。本周的 PAPify、Constrained SD 都从照片开始，用的就是这个思路。</li>
+          <li>本周用到的模型：SSD-1B（SDXL 的蒸馏小模型，用于 Constrained SD）、SD 3.5 Medium（用于 PAPify）；SD-πXL 作者默认用 SDXL。</li>
+        </ul>
+
+        <h3 id="sd-project">和项目的联系</h3>
+        <p>拼豆图纸是低分辨率的网格，每格只能是一种颜色，而且只能从色卡（Perler 103 色）里选。Stable Diffusion 直接生成的是任意颜色的高分辨率图片，不满足这些硬约束，所以要把约束加进去。本周跑的三个扩散方法正好是三种加约束的方式：</p>
+        <div class="tbl-wrap">
+          <table class="tbl">
+            <thead><tr><th>方法</th><th>SD 的角色</th><th>约束怎么加</th></tr></thead>
+            <tbody>
+              <tr><td>SD-πXL</td><td>评分器（score distillation）：告诉当前图"往哪个方向改更像一张合理的图"</td><td>要优化的变量就是每格从色卡里选哪种颜色（Gumbel-softmax），所以输出一定只用色卡颜色</td></tr>
+              <tr><td>PAPify</td><td>生成器</td><td>去噪中每 5 步把当前预测投影成色块图（每 8×8 像素块取平均色，再选色卡里最近的颜色），最后再投影一次</td></tr>
+              <tr><td>Constrained SD</td><td>生成器</td><td>每一步去噪后，对 latent 做梯度下降，让图像接近它的色块投影 P(x)；最终输出 P(解码图)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>熨烫这一侧：熨烫时塑料熔化、流动、粘合，物理上接近粘性流动和烧结，熔合模型可以看作一个仿真代理模型。扩散模型输出的是分布，可以表示同一图纸、同一熨烫参数下多次熨烫之间的差异。</p>
+
+        <h3 id="sd-apply">是否可以 apply</h3>
+        <ul class="list">
+          <li>图纸生成：可以。三种方法都能保证输出只用 Perler 103 色。</li>
+          <li>实测（Perler 103 色、不限色数）：PAPify 7 张图平均 28.3 s，ΔE2000 15.51，孤立珠 2.5%；起始噪声从 s = 0.818 提高到 0.947 后，ΔE2000 平均升到 27.6。Constrained SD 蓝莓 2426 s，43 色，ΔE2000 10.93，孤立珠 20.1%。SD-πXL 还没有结果，按作者默认的 10,001 步在本机估计每张 4–5 天。作为对比，Baseline 的 ΔE2000 是 7.12，Gerstner 是 8.60。</li>
+          <li>成本：三种方法都要 GPU；这台 Mac 是 18 GB 统一内存，一次只能跑一个扩散任务，SD-πXL 的作者默认配置需要租 GPU。</li>
+          <li>所以本周的 baseline 用 Gerstner 2013（见下方），扩散方法作为对照继续测试。</li>
+          <li>熨烫仿真：扩散模型通常要几千到几万个样本，而每轮实物实验只熨少量板子，数据量差很多；现阶段熔合模型用少参数的物理模型加校准。</li>
+        </ul>
+      </section>
+
       <section id="code" aria-labelledby="c-h">
-        <h2 id="c-h"><span class="k">01</span> 跑代码</h2>
+        <h2 id="c-h"><span class="k">02</span> 跑代码</h2>
 
         <h3 id="nocap103">Perler 103 色 · 不限色数</h3>
         <p>研究方法直接在 Perler 103 色里选色（不先学调色板再映射），不限颜色数。宽 58 颗，高按原图比例；随机种子 0；不做抖动；透明度低于 50% 的格子留空。Constrained SD 目前只跑完蓝莓，其余图片在排队；SD-πXL 还没有跑。</p>

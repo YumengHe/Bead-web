@@ -48,6 +48,11 @@
         <h2 id="d-h"><span class="k">01</span> Stable Diffusion model 学习</h2>
 
         <figure style="max-width: 520px"><img src="assets/week4_5/ldm_architecture.png" alt="Latent Diffusion 模型结构图" loading="lazy"><figcaption>Latent Diffusion 模型结构（Rombach et al., CVPR 2022）</figcaption></figure>
+        <ul class="list">
+          <li>Pixel Space（左）：编码器 ℰ 把图 x 压缩成 latent z，解码器 𝒟 把去噪后的 z 还原成图 x̃。</li>
+          <li>Latent Space（中）：上面一行是加噪（Diffusion Process），z 变成 z<sub>T</sub>；下面是去噪 U-Net ε<sub>θ</sub>，从 z<sub>T</sub> 一步步得到 z（图中 ×(T−1)）。</li>
+          <li>Conditioning（右）：文字、语义图、图片等条件经过编码器 τ<sub>θ</sub>，通过 U-Net 里的 cross-attention（Q、K、V）引导去噪，或者直接拼接（concat）到输入上。</li>
+        </ul>
 
       </section>
 

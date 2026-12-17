@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pixel Photos · Bead 研究记录</title>
+<meta name="description" content="拼豆项目所有输出结果，按图片、模型、控制变量分组对照。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Pixelify+Sans:wght@500;600;700&family=VT323&display=swap">
+<link rel="stylesheet" href="style.css?v=20261217">
+<style>
+  .pp-bar { display: grid; gap: 10px; margin: 8px 0 24px; }
+  .pp-line { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .pp-line > b { min-width: 5.5em; font-size: 14px; }
+  .pp-chip { font: inherit; font-size: 12px; padding: 3px 8px; border: 2px solid var(--muted); background: var(--surface); color: var(--muted); cursor: pointer; }
+  .pp-chip[aria-pressed="true"] { border-color: var(--accent-ink, currentColor); color: inherit; background: var(--bg); font-weight: 600; }
+  .pp-chip.pp-all { border-style: dashed; }
+  .pp-group { margin-top: 36px; }
+  .pp-group > h2 { margin-bottom: 4px; }
+  .pp-row { margin-top: 18px; }
+  .pp-row > h4 { margin: 0 0 6px; font-size: 14px; }
+  .pp-strip { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 6px; align-items: flex-start; }
+  .pp-strip figure { flex: 0 0 132px; margin: 0; display: grid; gap: 4px; }
+  .pp-strip figure img { width: 100%; height: auto; image-rendering: pixelated; }
+  .pp-strip figure figcaption { font-size: 11px; line-height: 1.35; }
+  .pp-strip figure.pp-ref figcaption { font-style: italic; }
+  .pp-count { color: var(--muted); font-size: 13px; }
+</style>
+</head>
+<body>
+<a class="skip" href="#content">跳转到正文</a>
+
+<header class="topbar">
+  <div class="wrap wide">
+    <a class="brand" href="index.html" aria-label="Bead 研究记录首页">
+      <svg viewBox="0 0 8 8" aria-hidden="true" shape-rendering="crispEdges">
+        <rect x="2" y="0" width="4" height="1" fill="#b02e26"/><rect x="1" y="1" width="6" height="1" fill="#f9801d"/>
+        <rect x="0" y="2" width="3" height="4" fill="#fed83d"/><rect x="5" y="2" width="3" height="4" fill="#80c71f"/>
+        <rect x="3" y="2" width="2" height="1" fill="#f9801d"/><rect x="3" y="5" width="2" height="1" fill="#3c44aa"/>
+        <rect x="1" y="6" width="6" height="1" fill="#3c44aa"/><rect x="2" y="7" width="4" height="1" fill="#8932b8"/>
+      </svg>
+      BEAD <small>/ 研究记录</small>
+    </a>
+    <nav class="nav" aria-label="主导航">
+      <a href="index.html">Overview</a>
+      <a href="pipeline.html">Pipeline</a>
+      <a href="survey.html">Survey</a>
+      <a href="measurement.html">测量</a>
+      <button type="button" class="px-btn theme-btn" id="themeBtn" aria-label="切换明暗主题">☀/☾</button>
+    </nav>
+  </div>
+</header>
+<div class="beads" role="presentation"></div>
+
+<div class="wrap wide" id="content">
+  <header class="masthead">
+    <span class="eyebrow">Results</span>
+    <h1>Pixel Photos</h1>
+  </header>
+
+  <div class="pp-bar">
+    <div class="pp-line" id="ppGroup" role="group" aria-label="分组"><b>分组</b></div>
+    <div class="pp-line" id="ppF-image" role="group" aria-label="图片"><b>图片</b></div>
+    <div class="pp-line" id="ppF-model" role="group" aria-label="模型"><b>模型</b></div>
+    <div class="pp-line" id="ppF-setting" role="group" aria-label="控制变量"><b>控制变量</b></div>
+    <div class="pp-count" id="ppCount"></div>
+  </div>
+
+  <div id="ppOut"></div>
+</div>
+
+<div class="beads" role="presentation"></div>
+<footer class="wrap wide foot"></footer>
+<script src="data/results.js?v=20261217"></script>
+<script>
+(() => {
+  const D = window.RESULTS;
+  const DIMS = { image: "图片", model: "模型", setting: "控制变量" };
+  // rows inside a group, and order of pictures inside a row
+  const NEST = { image: ["setting", "model"], model: ["setting", "image"], setting: ["image", "model"] };
+  const order = { image: D.images, model: D.models, setting: D.settings };
+  const label = (dim, v) => dim === "setting" ? D.labels[v] : v;
+  const on = { image: new Set(D.images), model: new Set(D.models), setting: new Set(D.settings) };
+  let group = new URLSearchParams(location.search).get("by");
+  if (!DIMS[group]) group = "image";
+
+  const el = (tag, attrs = {}, ...kids) => {
+    const e = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) k === "html" ? (e.innerHTML = v) : e.setAttribute(k, v);
+    e.append(...kids);
+    return e;
+  };
+  const chip = (text, pressed, onclick, extra = "") => {
+    const b = el("button", { type: "button", class: "pp-chip " + extra, "aria-pressed": String(pressed) }, text);
+    b.onclick = onclick;
+    return b;
+  };
+
+  function controls() {
+    const g = document.getElementById("ppGroup");
+    g.querySelectorAll("button").forEach(b => b.remove());
+    for (const [k, t] of Object.entries(DIMS))
+      g.append(chip("按" + t, k === group, () => { group = k; history.replaceState(null, "", "?by=" + k); draw(); }));
+    for (const dim of Object.keys(DIMS)) {
+      const box = document.getElementById("ppF-" + dim);
+      box.querySelectorAll("button").forEach(b => b.remove());
+      const all = on[dim].size === order[dim].length;
+      box.append(chip("全部", all, () => { on[dim] = new Set(all ? [] : order[dim]); draw(); }, "pp-all"));
+      for (const v of order[dim])
+        box.append(chip(label(dim, v), on[dim].has(v), () => { on[dim].has(v) ? on[dim].delete(v) : on[dim].add(v); draw(); }));
+    }
+  }
+
+  function figure(it) {
+    return el("figure", {},
+      el("img", { src: it.src, alt: it.image + "：" + it.name, loading: "lazy" }),
+      el("figcaption", { html: "<b></b><br>" + it.cap }));
+  }
+
+  function draw() {
+    controls();
+    const [rowDim, itemDim] = NEST[group];
+    const items = D.items.filter(i => on.image.has(i.image) && on.model.has(i.model) && on.setting.has(i.setting));
+    document.getElementById("ppCount").textContent = items.length + " 张结果";
+    const out = document.getElementById("ppOut");
+    out.replaceChildren();
+    for (const gv of order[group]) {
+      const gi = items.filter(i => i[group] === gv);
+      if (!gi.length) continue;
+      const sec = el("section", { class: "pp-group" }, el("h2", {}, label(group, gv)));
+      for (const rv of order[rowDim]) {
+        const ri = gi.filter(i => i[rowDim] === rv)
+          .sort((a, b) => order[itemDim].indexOf(a[itemDim]) - order[itemDim].indexOf(b[itemDim]));
+        if (!ri.length) continue;
+        const strip = el("div", { class: "pp-strip" });
+        const img = group === "image" ? gv : rowDim === "image" ? rv : null;
+        const set = group === "setting" ? gv : rowDim === "setting" ? rv : null;
+        if (img && D.originals[img]) strip.append(el("figure", { class: "pp-ref" },
+          el("img", { src: D.originals[img], alt: img + " 原图", loading: "lazy" }), el("figcaption", {}, "原图")));
+        if (set && D.swatches[set]) strip.append(el("figure", { class: "pp-ref" },
+          el("img", { src: D.swatches[set], alt: "色卡", loading: "lazy" }), el("figcaption", {}, "色卡")));
+        for (const it of ri) {
+          const f = figure(it);
+          const who = itemDim === "model" ? it.name : itemDim === "image" ? it.image + " · " + it.name : D.labels[it.setting] + " · " + it.name;
+          f.querySelector("figcaption b").textContent = who;
+          strip.append(f);
+        }
+        sec.append(el("div", { class: "pp-row" }, el("h4", {}, label(rowDim, rv)), strip));
+      }
+      out.append(sec);
+    }
+  }
+  draw();
+})();
+</script>
+<script src="site.js"></script>
+</body>
+</html>

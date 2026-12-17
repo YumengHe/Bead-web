@@ -188,7 +188,7 @@ figcaption b { color: var(--ink); }
 .cmp-pending .ph { display: flex; align-items: center; justify-content: center; border: 2px dashed var(--muted); background: var(--surface); color: var(--muted); font-family: var(--pixel); font-size: 13px; }
 /* one line per image: original + every finished method side by side */
 @media (min-width: 641px) {
-  .cmp-row.one-line { grid-template-columns: repeat(9, minmax(0, 132px)); }
+  .cmp-row.one-line { grid-template-columns: repeat(10, minmax(0, 132px)); }
   .cmp-row.one-line > figure { grid-row: 2; }
 }
 @media (max-width: 640px) {

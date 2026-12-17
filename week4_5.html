@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Pixelify+Sans:wght@500;600;700&family=VT323&display=swap">
-<link rel="stylesheet" href="style.css?v=20261216">
+<link rel="stylesheet" href="style.css?v=20261217">
 </head>
 <body>
 <a class="skip" href="#content">跳转到正文</a>
@@ -60,7 +60,7 @@
         <h2 id="c-h"><span class="k">02</span> 跑代码</h2>
 
         <h3 id="nocap103">Perler 103 色 · 不限色数</h3>
-        <p>研究方法直接在 Perler 103 色里选色（不先学调色板再映射），不限颜色数。宽 58 颗，高按原图比例；随机种子 0；不做抖动；透明度低于 50% 的格子留空。Constrained SD 7 张图都已跑完；SD-πXL 还没有跑。</p>
+        <p>研究方法直接在 Perler 103 色里选色（不先学调色板再映射），不限颜色数。宽 58 颗，高按原图比例；随机种子 0；不做抖动；透明度低于 50% 的格子留空。Constrained SD 7 张图都已跑完；SD-πXL 按 1000 步跑（作者默认 10,001 步），目前跑完蓝莓，其余图片在跑。</p>
 
         <div class="tbl-wrap">
           <table class="tbl">
@@ -75,7 +75,7 @@
               <tr><td class="n">6</td><td>PAPify</td><td class="nowrap">2026</td><td class="nowrap"><a href="https://arxiv.org/abs/2611.40102" target="_blank" rel="noopener">paper</a></td><td>PAP：每 8×8 像素块取平均色，再按论文的颜色得分在 103 色里选最近的颜色；去噪中每 5 步做一次，最后再做一次（起始噪声 s = 0.818）</td><td class="nowrap">28.3s</td></tr>
               <tr><td class="n">7</td><td>PAPify · start_shift 12</td><td class="nowrap">2026</td><td class="nowrap"><a href="https://arxiv.org/abs/2611.40102" target="_blank" rel="noopener">paper</a></td><td>同 PAPify，起始噪声 s = 0.947</td><td class="nowrap">55.8s</td></tr>
               <tr><td class="n">8</td><td>Constrained SD</td><td class="nowrap">2025</td><td class="nowrap"><a href="https://arxiv.org/abs/2502.05625" target="_blank" rel="noopener">paper</a> · <a href="https://github.com/RAISELab-atUVA/Constrained-Stable-Diffusion" target="_blank" rel="noopener">code</a></td><td>投影 P：每 16×16 像素块取平均色，取 103 色里 CIEDE2000 最近的颜色；去噪中用作者的修正循环把图像拉向 P，最终输出 P(解码图)</td><td class="nowrap">2707.6s</td></tr>
-              <tr><td class="n">9</td><td>SD-πXL</td><td class="nowrap">2024</td><td class="nowrap"><a href="https://arxiv.org/abs/2410.06236" target="_blank" rel="noopener">paper</a> · <a href="https://github.com/AlexandreBinninger/SD-piXL" target="_blank" rel="noopener">code</a></td><td>每格一组 103 维 logits，通过 Gumbel-softmax 从 103 色里选</td><td class="nowrap">未跑</td></tr>
+              <tr><td class="n">9</td><td>SD-πXL</td><td class="nowrap">2024</td><td class="nowrap"><a href="https://arxiv.org/abs/2410.06236" target="_blank" rel="noopener">paper</a> · <a href="https://github.com/AlexandreBinninger/SD-piXL" target="_blank" rel="noopener">code</a></td><td>每格一组 103 维 logits，通过 Gumbel-softmax 从 103 色里选</td><td class="nowrap">23531.6s（只有蓝莓）</td></tr>
             </tbody>
           </table>
         </div>
@@ -130,6 +130,7 @@
           <figure><img src="assets/week3/blueberry/nocap_09_papify.png" alt="blueberry：PAPify" loading="lazy"><figcaption><b>PAPify</b><br>Perler 103 · 58×58<br>14 色 · 1622 颗 · 21.8s</figcaption></figure>
           <figure><img src="assets/week3/blueberry/nocap_09_papify_start_s12.png" alt="blueberry：PAPify · start_shift 12" loading="lazy"><figcaption><b>PAPify · start_shift 12</b><br>Perler 103 · 58×58<br>12 色 · 1622 颗 · 45.2s</figcaption></figure>
           <figure><img src="assets/week3/blueberry/nocap_csd.png" alt="blueberry：Constrained SD" loading="lazy"><figcaption><b>Constrained SD</b><br>Perler 103 · 58×58<br>43 色 · 1622 颗 · 2426.2s</figcaption></figure>
+          <figure><img src="assets/week3/blueberry/nocap_sdpixl.png" alt="blueberry：SD-πXL · 1000 步" loading="lazy"><figcaption><b>SD-πXL · 1000 步</b><br>Perler 103 · 58×58<br>63 色 · 1622 颗 · 23531.6s</figcaption></figure>
         </div>
 
         <div class="cmp-row one-line">
@@ -294,6 +295,7 @@
               <tr><td>Proper Pixel Art</td><td class="nowrap">7 张</td><td class="nowrap">19.1</td><td class="nowrap">11.14</td><td class="nowrap">0.547</td><td class="nowrap">0.669</td><td class="nowrap">4.3</td><td class="nowrap">8.9</td><td class="nowrap">3.9</td></tr>
               <tr><td>PAPify</td><td class="nowrap">7 张</td><td class="nowrap">23.6</td><td class="nowrap">15.51</td><td class="nowrap">0.383</td><td class="nowrap">0.503</td><td class="nowrap">2.5</td><td class="nowrap">6.1</td><td class="nowrap">8.3</td></tr>
               <tr><td>Constrained SD</td><td class="nowrap">7 张</td><td class="nowrap">43.4</td><td class="nowrap">10.72</td><td class="nowrap">0.602</td><td class="nowrap">0.788</td><td class="nowrap">13.1</td><td class="nowrap">22.6</td><td class="nowrap">12.7</td></tr>
+              <tr><td>SD-πXL · 1000 步</td><td class="nowrap">1 张（只有蓝莓）</td><td class="nowrap">63.0</td><td class="nowrap">12.64</td><td class="nowrap">0.828</td><td class="nowrap">0.863</td><td class="nowrap">49.8</td><td class="nowrap">66.6</td><td class="nowrap">26.0</td></tr>
             </tbody>
           </table>
         </div>

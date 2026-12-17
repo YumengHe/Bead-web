@@ -74,10 +74,10 @@
     <section id="pipeline" aria-labelledby="pipe-h">
       <h2 id="pipe-h">Pipeline <span class="en">overview</span></h2>
       <div class="flow" role="list">
-        <div class="stage" role="listitem" style="--c: var(--yellow)"><span class="no">STAGE 0</span><span class="nm">熔合模型标定</span><span class="io">离线实验，做一次，之后持续更新</span></div>
-        <div class="stage" role="listitem" style="--c: var(--red)"><span class="no">STAGE 1</span><span class="nm">图纸生成</span><span class="io">纯计算，只管尺寸和颜色</span></div>
-        <div class="stage" role="listitem" style="--c: var(--green)"><span class="no">STAGE 2</span><span class="nm">结构分析与减豆</span><span class="io">纯计算，管连通、强度、豆子数量</span></div>
-        <div class="stage" role="listitem" style="--c: var(--blue)"><span class="no">STAGE 3</span><span class="nm">工艺优化与实物反馈</span><span class="io">计算 + 实物实验，形成闭环</span></div>
+        <div class="stage" role="listitem" style="--c: var(--yellow)"><span class="no">STAGE 0</span><span class="nm">冷启动标定</span><span class="io">实物实验，只做一次</span></div>
+        <div class="stage" role="listitem" style="--c: var(--red)"><span class="no">STAGE 1</span><span class="nm">图纸初始化</span><span class="io">纯计算，只给初值</span></div>
+        <div class="stage" role="listitem" style="--c: var(--green)"><span class="no">STAGE 2</span><span class="nm">联合优化</span><span class="io">纯计算 · ↻ 局部循环</span></div>
+        <div class="stage" role="listitem" style="--c: var(--blue)"><span class="no">STAGE 3</span><span class="nm">实物轮次</span><span class="io">实物实验 + 计算 · ↺ 全局回路，每轮一个新版本</span></div>
       </div>
       <p><a href="pipeline.html">详细 →</a></p>
     </section>

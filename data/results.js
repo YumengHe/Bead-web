@@ -1156,6 +1156,15 @@ window.RESULTS = {
    "page": "week4_5.html"
   },
   {
+   "image": "Albert_Einstein",
+   "model": "SD-πXL · 1000 步",
+   "setting": "w45-nocap",
+   "src": "assets/week3/Albert_Einstein/nocap_sdpixl.png",
+   "name": "SD-πXL · 1000 步",
+   "cap": "Perler 103 · 58×74<br>94 色 · 4292 颗 · 27613.7s",
+   "page": "week4_5.html"
+  },
+  {
    "image": "Christmas tree",
    "model": "Gerstner 2013",
    "setting": "w45-nocap",
@@ -1225,6 +1234,15 @@ window.RESULTS = {
    "src": "assets/week3/Christmas_tree/nocap_csd.png",
    "name": "Constrained SD",
    "cap": "Perler 103 · 58×65<br>46 色 · 2149 颗 · 2149.2s",
+   "page": "week4_5.html"
+  },
+  {
+   "image": "Christmas tree",
+   "model": "SD-πXL · 1000 步",
+   "setting": "w45-nocap",
+   "src": "assets/week3/Christmas_tree/nocap_sdpixl.png",
+   "name": "SD-πXL · 1000 步",
+   "cap": "Perler 103 · 58×65<br>60 色 · 2149 颗 · 18090.0s",
    "page": "week4_5.html"
   },
   {

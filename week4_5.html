@@ -60,7 +60,7 @@
         <h2 id="c-h"><span class="k">02</span> 跑代码</h2>
 
         <h3 id="nocap103">Perler 103 色 · 不限色数</h3>
-        <p>研究方法直接在 Perler 103 色里选色（不先学调色板再映射），不限颜色数。宽 58 颗，高按原图比例；随机种子 0；不做抖动；透明度低于 50% 的格子留空。Constrained SD 7 张图都已跑完；SD-πXL 按 1000 步跑（作者默认 10,001 步），目前跑完 Albert_Einstein、Christmas tree、蓝莓，其余图片在跑。</p>
+        <p>研究方法直接在 Perler 103 色里选色（不先学调色板再映射），不限颜色数。宽 58 颗，高按原图比例；随机种子 0；不做抖动；透明度低于 50% 的格子留空。Constrained SD 7 张图都已跑完；SD-πXL 按 1000 步跑（作者默认 10,001 步），7 张图也都已跑完。</p>
 
         <div class="tbl-wrap">
           <table class="tbl">
@@ -75,7 +75,7 @@
               <tr><td class="n">6</td><td>PAPify</td><td class="nowrap">2026</td><td class="nowrap"><a href="https://arxiv.org/abs/2611.40102" target="_blank" rel="noopener">paper</a></td><td>PAP：每 8×8 像素块取平均色，再按论文的颜色得分在 103 色里选最近的颜色；去噪中每 5 步做一次，最后再做一次（起始噪声 s = 0.818）</td><td class="nowrap">28.3s</td></tr>
               <tr><td class="n">7</td><td>PAPify · start_shift 12</td><td class="nowrap">2026</td><td class="nowrap"><a href="https://arxiv.org/abs/2611.40102" target="_blank" rel="noopener">paper</a></td><td>同 PAPify，起始噪声 s = 0.947</td><td class="nowrap">55.8s</td></tr>
               <tr><td class="n">8</td><td>Constrained SD</td><td class="nowrap">2025</td><td class="nowrap"><a href="https://arxiv.org/abs/2502.05625" target="_blank" rel="noopener">paper</a> · <a href="https://github.com/RAISELab-atUVA/Constrained-Stable-Diffusion" target="_blank" rel="noopener">code</a></td><td>投影 P：每 16×16 像素块取平均色，取 103 色里 CIEDE2000 最近的颜色；去噪中用作者的修正循环把图像拉向 P，最终输出 P(解码图)</td><td class="nowrap">2707.6s</td></tr>
-              <tr><td class="n">9</td><td>SD-πXL</td><td class="nowrap">2024</td><td class="nowrap"><a href="https://arxiv.org/abs/2410.06236" target="_blank" rel="noopener">paper</a> · <a href="https://github.com/AlexandreBinninger/SD-piXL" target="_blank" rel="noopener">code</a></td><td>每格一组 103 维 logits，通过 Gumbel-softmax 从 103 色里选</td><td class="nowrap">23078.4s（跑完的 3 张平均）</td></tr>
+              <tr><td class="n">9</td><td>SD-πXL</td><td class="nowrap">2024</td><td class="nowrap"><a href="https://arxiv.org/abs/2410.06236" target="_blank" rel="noopener">paper</a> · <a href="https://github.com/AlexandreBinninger/SD-piXL" target="_blank" rel="noopener">code</a></td><td>每格一组 103 维 logits，通过 Gumbel-softmax 从 103 色里选</td><td class="nowrap">15273.2s</td></tr>
             </tbody>
           </table>
         </div>
@@ -119,6 +119,7 @@
           <figure><img src="assets/week3/black_and_white/nocap_09_papify.png" alt="black and white：PAPify" loading="lazy"><figcaption><b>PAPify</b><br>Perler 103 · 58×58<br>5 色 · 3364 颗 · 22.4s</figcaption></figure>
           <figure><img src="assets/week3/black_and_white/nocap_09_papify_start_s12.png" alt="black and white：PAPify · start_shift 12" loading="lazy"><figcaption><b>PAPify · start_shift 12</b><br>Perler 103 · 58×58<br>6 色 · 3364 颗 · 45.3s</figcaption></figure>
           <figure><img src="assets/week3/black_and_white/nocap_csd.png" alt="black and white：Constrained SD" loading="lazy"><figcaption><b>Constrained SD</b><br>Perler 103 · 58×58<br>11 色 · 3364 颗 · 1257.5s</figcaption></figure>
+          <figure><img src="assets/week3/black_and_white/nocap_sdpixl.png" alt="black and white：SD-πXL · 1000 步" loading="lazy"><figcaption><b>SD-πXL · 1000 步</b><br>Perler 103 · 58×58<br>27 色 · 3364 颗 · 10438.0s</figcaption></figure>
         </div>
 
         <div class="cmp-row one-line">
@@ -146,6 +147,7 @@
           <figure><img src="assets/week3/cat/nocap_09_papify.png" alt="cat：PAPify" loading="lazy"><figcaption><b>PAPify</b><br>Perler 103 · 58×61<br>35 色 · 3538 颗 · 25.4s</figcaption></figure>
           <figure><img src="assets/week3/cat/nocap_09_papify_start_s12.png" alt="cat：PAPify · start_shift 12" loading="lazy"><figcaption><b>PAPify · start_shift 12</b><br>Perler 103 · 58×61<br>34 色 · 3538 颗 · 50.1s</figcaption></figure>
           <figure><img src="assets/week3/cat/nocap_csd.png" alt="cat：Constrained SD" loading="lazy"><figcaption><b>Constrained SD</b><br>Perler 103 · 58×61<br>40 色 · 3538 颗 · 1366.3s</figcaption></figure>
+          <figure><img src="assets/week3/cat/nocap_sdpixl.png" alt="cat：SD-πXL · 1000 步" loading="lazy"><figcaption><b>SD-πXL · 1000 步</b><br>Perler 103 · 58×61<br>90 色 · 3538 颗 · 8517.4s</figcaption></figure>
         </div>
 
         <div class="cmp-row one-line">
@@ -159,6 +161,7 @@
           <figure><img src="assets/week3/parrot/nocap_09_papify.png" alt="parrot：PAPify" loading="lazy"><figcaption><b>PAPify</b><br>Perler 103 · 58×81<br>46 色 · 4698 颗 · 36.6s</figcaption></figure>
           <figure><img src="assets/week3/parrot/nocap_09_papify_start_s12.png" alt="parrot：PAPify · start_shift 12" loading="lazy"><figcaption><b>PAPify · start_shift 12</b><br>Perler 103 · 58×81<br>54 色 · 4698 颗 · 74.0s</figcaption></figure>
           <figure><img src="assets/week3/parrot/nocap_csd.png" alt="parrot：Constrained SD" loading="lazy"><figcaption><b>Constrained SD</b><br>Perler 103 · 58×81<br>49 色 · 4698 颗 · 2252.7s</figcaption></figure>
+          <figure><img src="assets/week3/parrot/nocap_sdpixl.png" alt="parrot：SD-πXL · 1000 步" loading="lazy"><figcaption><b>SD-πXL · 1000 步</b><br>Perler 103 · 58×81<br>80 色 · 4698 颗 · 9232.7s</figcaption></figure>
         </div>
 
         <div class="cmp-row one-line">
@@ -172,6 +175,7 @@
           <figure><img src="assets/week3/sunflower/nocap_09_papify.png" alt="sunflower：PAPify" loading="lazy"><figcaption><b>PAPify</b><br>Perler 103 · 58×72<br>27 色 · 4176 颗 · 36.4s</figcaption></figure>
           <figure><img src="assets/week3/sunflower/nocap_09_papify_start_s12.png" alt="sunflower：PAPify · start_shift 12" loading="lazy"><figcaption><b>PAPify · start_shift 12</b><br>Perler 103 · 58×72<br>37 色 · 4176 颗 · 63.4s</figcaption></figure>
           <figure><img src="assets/week3/sunflower/nocap_csd.png" alt="sunflower：Constrained SD" loading="lazy"><figcaption><b>Constrained SD</b><br>Perler 103 · 58×72<br>72 色 · 4176 颗 · 2392.5s</figcaption></figure>
+          <figure><img src="assets/week3/sunflower/nocap_sdpixl.png" alt="sunflower：SD-πXL · 1000 步" loading="lazy"><figcaption><b>SD-πXL · 1000 步</b><br>Perler 103 · 58×72<br>91 色 · 4176 颗 · 9489.3s</figcaption></figure>
         </div>
 
         <h3 id="blueberry-kits">蓝莓 · 套装调色板</h3>
@@ -297,7 +301,7 @@
               <tr><td>Proper Pixel Art</td><td class="nowrap">7 张</td><td class="nowrap">19.1</td><td class="nowrap">11.14</td><td class="nowrap">0.547</td><td class="nowrap">0.669</td><td class="nowrap">4.3</td><td class="nowrap">8.9</td><td class="nowrap">3.9</td></tr>
               <tr><td>PAPify</td><td class="nowrap">7 张</td><td class="nowrap">23.6</td><td class="nowrap">15.51</td><td class="nowrap">0.383</td><td class="nowrap">0.503</td><td class="nowrap">2.5</td><td class="nowrap">6.1</td><td class="nowrap">8.3</td></tr>
               <tr><td>Constrained SD</td><td class="nowrap">7 张</td><td class="nowrap">43.4</td><td class="nowrap">10.72</td><td class="nowrap">0.602</td><td class="nowrap">0.788</td><td class="nowrap">13.1</td><td class="nowrap">22.6</td><td class="nowrap">12.7</td></tr>
-              <tr><td>SD-πXL · 1000 步</td><td class="nowrap">3 张</td><td class="nowrap">72.3</td><td class="nowrap">12.16</td><td class="nowrap">0.799</td><td class="nowrap">0.870</td><td class="nowrap">39.7</td><td class="nowrap">52.5</td><td class="nowrap">26.0</td></tr>
+              <tr><td>SD-πXL · 1000 步</td><td class="nowrap">7 张</td><td class="nowrap">72.1</td><td class="nowrap">14.49</td><td class="nowrap">0.642</td><td class="nowrap">0.839</td><td class="nowrap">39.0</td><td class="nowrap">51.5</td><td class="nowrap">21.4</td></tr>
             </tbody>
           </table>
         </div>
@@ -368,9 +372,9 @@
           <table class="tbl">
             <thead><tr><th>运行成本</th><th>Gerstner 2013</th><th>SD-πXL</th></tr></thead>
             <tbody>
-              <tr><td>在我们 7 张图上</td><td>7 张都跑完</td><td>1000 步：跑完 3 张（Albert_Einstein、Christmas tree、蓝莓），其余在跑</td></tr>
+              <tr><td>在我们 7 张图上</td><td>7 张都跑完</td><td>1000 步：7 张都跑完</td></tr>
               <tr><td>硬件</td><td>CPU</td><td>GPU</td></tr>
-              <tr><td>每张时间</td><td>平均 250.7 s</td><td>本机轻量配置、1000 步（作者默认 10,001 步）：Albert_Einstein 27613.7 s（约 7.7 小时），Christmas tree 18090.0 s（约 5.0 小时），蓝莓 23531.6 s（约 6.5 小时）</td></tr>
+              <tr><td>每张时间</td><td>平均 250.7 s</td><td>本机轻量配置、1000 步（作者默认 10,001 步）：平均 15273.2 s（约 4.2 小时）</td></tr>
               <tr><td>作者默认配置</td><td>—</td><td>SDXL、fp32，本机内存放不下，要租 GPU</td></tr>
               <tr><td>随机性</td><td>确定性，每次结果一样</td><td>结果有随机性，要多跑几个随机种子</td></tr>
             </tbody>

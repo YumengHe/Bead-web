@@ -1318,6 +1318,15 @@ window.RESULTS = {
    "page": "week4_5.html"
   },
   {
+   "image": "black and white",
+   "model": "SD-πXL · 1000 步",
+   "setting": "w45-nocap",
+   "src": "assets/week3/black_and_white/nocap_sdpixl.png",
+   "name": "SD-πXL · 1000 步",
+   "cap": "Perler 103 · 58×58<br>27 色 · 3364 颗 · 10438.0s",
+   "page": "week4_5.html"
+  },
+  {
    "image": "blueberry",
    "model": "Gerstner 2013",
    "setting": "w45-nocap",
@@ -1471,6 +1480,15 @@ window.RESULTS = {
    "page": "week4_5.html"
   },
   {
+   "image": "cat",
+   "model": "SD-πXL · 1000 步",
+   "setting": "w45-nocap",
+   "src": "assets/week3/cat/nocap_sdpixl.png",
+   "name": "SD-πXL · 1000 步",
+   "cap": "Perler 103 · 58×61<br>90 色 · 3538 颗 · 8517.4s",
+   "page": "week4_5.html"
+  },
+  {
    "image": "parrot",
    "model": "Gerstner 2013",
    "setting": "w45-nocap",
@@ -1543,6 +1561,15 @@ window.RESULTS = {
    "page": "week4_5.html"
   },
   {
+   "image": "parrot",
+   "model": "SD-πXL · 1000 步",
+   "setting": "w45-nocap",
+   "src": "assets/week3/parrot/nocap_sdpixl.png",
+   "name": "SD-πXL · 1000 步",
+   "cap": "Perler 103 · 58×81<br>80 色 · 4698 颗 · 9232.7s",
+   "page": "week4_5.html"
+  },
+  {
    "image": "sunflower",
    "model": "Gerstner 2013",
    "setting": "w45-nocap",
@@ -1612,6 +1639,15 @@ window.RESULTS = {
    "src": "assets/week3/sunflower/nocap_csd.png",
    "name": "Constrained SD",
    "cap": "Perler 103 · 58×72<br>72 色 · 4176 颗 · 2392.5s",
+   "page": "week4_5.html"
+  },
+  {
+   "image": "sunflower",
+   "model": "SD-πXL · 1000 步",
+   "setting": "w45-nocap",
+   "src": "assets/week3/sunflower/nocap_sdpixl.png",
+   "name": "SD-πXL · 1000 步",
+   "cap": "Perler 103 · 58×72<br>91 色 · 4176 颗 · 9489.3s",
    "page": "week4_5.html"
   },
   {
